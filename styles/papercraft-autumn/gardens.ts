@@ -1,0 +1,70 @@
+import {Card,rng,skin} from './paper';
+
+const grass=['#78874a','#939657','#566d43','#a3a063','#b8a65b'];
+const foliage=['#647d43','#83904a','#506a40','#a2a155'];
+const berry=['#c37455','#a54f49','#b85f50','#c89052'];
+
+// A blade has a raised middle crease; the two halves catch the side light differently.
+function blade(m:Card,x:number,y:number,z:number,angle:number,height:number,width:number,lean:number,col:string){
+ const dx=Math.sin(angle),dz=Math.cos(angle),sx=dz*width,sz=-dx*width;
+ const q=[x+dx*lean*.45,y+height*.63,z+dz*lean*.45];
+ const a=[x,y,z],b=[q[0]+sx,q[1],q[2]+sz],c=[q[0]-sx,q[1],q[2]-sz];
+ const spine=[q[0]+dx*width*.38,q[1]+width*.32,q[2]+dz*width*.38],tip=[x+dx*lean,y+height,z+dz*lean];
+ const color=hexRgb(col);
+ for(const tri of [[a,b,spine],[a,spine,c],[spine,b,tip],[spine,tip,c]]){
+  const u=tri[1].map((v,i)=>v-tri[0][i]),v=tri[2].map((n,i)=>n-tri[0][i]);
+  const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],L=Math.hypot(...normal)||1;
+  for(const p of tri){m.positions.push(...p);m.normals.push(normal[0]/L,normal[1]/L,normal[2]/L);m.colors.push(...color);m.uvs.push(.11,.27);}
+ }
+}
+function hexRgb(col:string){return [1,3,5].map(i=>{const srgb=parseInt(col.slice(i,i+2),16)/255;return srgb<=.04045?srgb/12.92:((srgb+.055)/1.055)**2.4;});}
+function paintedFoot(m:Card,x:number,z:number,r:number,sy:number,color:string){m.cyl(x,.012,z,r,r*1.04,.013,color,11,sy,.3);}
+function bloom(m:Card,x:number,y:number,z:number,size:number,phase:number,color:string){
+ m.beam([x-.018,y*.33,z+.014],[x,y,z],.009,'#687a41');
+ for(let i=0;i<6;i++){
+  const a=i*Math.PI/3+phase,px=x+Math.sin(a)*size*.62,pz=z+Math.cos(a)*size*.62;
+  m.cyl(px,y+.007,pz,size*.59,size*.43,.012,color,5,.68,-a);
+ }
+ m.cyl(x,y+.015,z,size*.30,size*.34,.023,'#dda142',7);
+}
+export function gardenPatch(variant:number){
+ const m=new Card(),random=rng(1999+variant*389);
+ const point=()=>({x:(random()-.5)*.98,z:(random()-.5)*.54});
+ if(variant===4){
+  for(let i=0;i<3;i++){
+   const x=(i-1)*.26,z=.10*(i%2),size=i===0?.77:i===1?1.04:.64,top=.14*size;
+   m.cyl(x,.145*size,z,top,.090*size,.26*size,['#975a3e','#74928c','#ae7245'][i],10);
+   m.cyl(x,.270*size,z,top*1.12,top*1.1,.052*size,'#ca9b71',10);
+   m.cyl(x,.294*size,z,top*.91,top*.91,.012,'#66533f',10);
+   for(let j=0;j<13;j++)blade(m,x,.295*size,z,j*2.4+random(),(.13+random()*.28)*size,.024*size,(.10+random()*.13)*size,foliage[j%4]);
+   if(i===1)for(let j=0;j<7;j++)bloom(m,x+(random()-.5)*.18,.45+random()*.10,z+(random()-.5)*.14,.038,j*.29,'#d59c83');
+  }return m;
+ }
+ for(let i=0;i<6;i++){const p=point();paintedFoot(m,p.x,p.z,.13+random()*.10,.60+random()*.42,['#89915b','#8b9058','#95975e'][i%3]);}
+ for(let i=0;i<95;i++){const p=point(),a=random()*Math.PI*2;blade(m,p.x,.02,p.z,a,.05+random()*.12,.009+random()*.009,.018+random()*.073,grass[i%grass.length]);}
+ if(variant===0||variant===3){
+  const colors=['#697a4a','#7c914e','#8c9955','#617748','#a7a456'];
+  for(let i=0;i<11;i++){
+   const a=i*2.4,r=.24+random()*.70,x=Math.cos(a)*r,z=Math.sin(a)*r*.64,h=.21+random()*.24;
+   m.cyl(x,h*.50,z,.11,.19,h,colors[i%5],7,.91,a);
+   m.cyl(x+.04,h*.88,z-.02,.055,.143,h*.56,colors[(i+2)%5],7,1,a+.4);
+   if(i%3===0)bloom(m,x+.08,h*1.18,z,.045,a,'#eec997');
+  }
+ }
+ if(variant===1){
+  for(let i=0;i<27;i++){const p=point(),y=.11+random()*.17;
+   blade(m,p.x,.02,p.z,i*.82,y*.77,.021,.09,foliage[i%4]);bloom(m,p.x,y,p.z,.035+random()*.019,random()*3,i%4?'#f3e7c8':'#dba644');}
+ }else if(variant===2){
+  for(let i=0;i<20;i++){const p=point(),h=.15+random()*.25;
+   m.beam([p.x,.032,p.z],[p.x+.019,h,p.z],.009,'#686f43');
+   blade(m,p.x,h*.33,p.z,i*.41,h*.44,.027,.085,foliage[i%4]);
+   for(let j=0;j<4;j++)m.cyl(p.x+.019+Math.sin(j+i)*.013,h+j*.020,p.z+(j%2)*.013,.020-j*.003,.032-j*.004,.038,berry[(i+j)%4],6);
+  }
+ }else if(variant===3){
+  for(let i=0;i<3;i++){const p=point(),h=.36+random()*.29;
+   m.cyl(p.x,h*.43,p.z,.022,.043,h*.86,'#90934d',7);
+   for(let j=0;j<9;j++){const a=j*2.4+i*.86;blade(m,p.x,h*.54,p.z,a,h*(.52+random()*.32),.052+random()*.04,.20+random()*.15,foliage[j%4]);}
+  }
+ }else for(let i=0;i<8;i++){const p=point();m.box(p.x,.025,p.z,.054,.012,.033,i%2?'#be964f':'#9b9657',skin.leaf,0,random()*6);}
+ return m;
+}

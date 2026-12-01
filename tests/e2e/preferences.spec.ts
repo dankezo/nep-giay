@@ -1,0 +1,6 @@
+import {test,expect} from '@playwright/test';
+test('late country response preserves manual override and route survives a live style swap',async({page})=>{
+ await page.route('https://api.country.is/**',async route=>{await new Promise(r=>setTimeout(r,900));await route.fulfill({contentType:'application/json',body:'{"country":"VN"}'}).catch(()=>{})});
+ await page.goto('/?style=swap-test&capture=test');await expect(page.locator('body')).toHaveAttribute('data-ready','true');await page.locator('#manual').click();await page.locator('[data-nav="options"]').click();await page.locator('[data-lang="en"]').click();await page.keyboard.press('Escape');await page.waitForTimeout(1600);await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await page.locator('#manual').click();await page.locator('[data-act="directions"]').click();const old=await page.evaluate(()=>(window as any).atlasReview.state());await page.evaluate(()=>(window as any).atlasReview.swap('_placeholder'));await expect(page.locator('body')).toHaveAttribute('data-style','_placeholder');const next=await page.evaluate(()=>(window as any).atlasReview.state());expect(next.pos).toEqual(old.pos);expect(next.target).toBe(old.target);expect(next.stamps).toEqual(old.stamps);await page.keyboard.press('Escape');expect(await page.locator('#remaining').count()).toBe(0);
+});

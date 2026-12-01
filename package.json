@@ -1,0 +1,37 @@
+{
+  "name": "ha-noi-bang-giay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && npm run check:public",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:visual": "node tools/capture.mjs",
+    "check:styles": "node tools/validate_style_pack.mjs",
+    "check:facts": "node tools/verify_sources.mjs",
+    "check:public": "python tools/check_public.py",
+    "build:review": "vite build --mode review --outDir .cache/review-dist",
+    "preview:review": "vite preview --host 127.0.0.1 --outDir .cache/review-dist --port 4179"
+  },
+  "dependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.60.0",
+    "@types/three": "^0.183.0",
+    "ajv": "^8.17.1",
+    "eslint": "^9.39.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.52.0",
+    "vite": "^7.3.0",
+    "vitest": "^4.0.0"
+  }
+}

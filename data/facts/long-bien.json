@@ -1,0 +1,152 @@
+{
+  "id": "long-bien",
+  "name": {
+    "vi": "Cầu Long Biên",
+    "en": "Long Biên Bridge"
+  },
+  "coords": {
+    "lat": 21.0433333,
+    "lon": 105.8588889,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q2670019.json"
+  },
+  "tagline": {
+    "vi": "Một nhịp sắt qua sông Hồng",
+    "en": "An iron span across the Red River"
+  },
+  "body": {
+    "vi": "Từ phía ga Long Biên, lối đi hẹp đưa người qua những nhịp sắt trên sông Hồng. Cây cầu từng là tuyến tiếp tế quan trọng cho Hà Nội thời chiến. Bên dưới giàn cầu là một cảnh khác của thành phố, với bãi trồng trọt và nhà ven sông.",
+    "en": "From Long Biên Station, a narrow walkway leads onto the iron spans over the Red River. The bridge carried vital supplies to Hanoi during wartime. Looking down today, a walker can see cultivated riverbanks and small riverside homes."
+  },
+  "wow": {
+    "vi": "Cây cầu sắt từng là một tuyến tiếp tế quan trọng của Hà Nội trong chiến tranh.",
+    "en": "During wartime, the iron bridge served as a vital supply route for Hanoi."
+  },
+  "claims": [
+    {
+      "id": "long-bien-body",
+      "text_en": "Long Biên Bridge crosses the Red River. From its narrow walkway, look down toward the cultivated riverbanks.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "3 walking tours of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nguồn mô tả lối đi trên cầu và các khoảnh đất canh tác ven sông.",
+          "matchTerms": [
+            "narrow sidewalk",
+            "urban agriculture",
+            "red river"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-bien-wow",
+      "text_en": "During wartime, the iron bridge served as a vital supply route for Hanoi.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "3 walking tours of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài giới thiệu nêu vật liệu và vai trò tiếp tế trong chiến tranh.",
+          "matchTerms": [
+            "iron bridge",
+            "supply lifeline",
+            "wartime"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-bien-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "From Long Biên Station, a narrow walkway leads onto the iron spans over the Red River. The bridge carried vital supplies to Hanoi during wartime. Looking down today, a walker can see cultivated riverbanks and small riverside homes.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "3 walking tours of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Từ phía ga Long Biên, lối đi hẹp đưa người qua những nhịp sắt trên sông Hồng. Cây cầu từng là tuyến tiếp tế quan trọng cho Hà Nội thời chiến. Bên dưới giàn cầu là một cảnh khác của thành phố, với bãi trồng trọt và nhà ven sông.",
+          "matchTerms": [
+            "supply lifeline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-bien-date",
+      "text_en": "1898–1902 · Work began in 1898 and the bridge opened in 1902 under the name Paul Doumer.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Cầu Long Biên",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/cau-long-bien",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1898–1902 · Cầu khởi công năm 1898 và khánh thành năm 1902. Thời ấy cầu mang tên Paul Doumer.",
+          "matchTerms": [
+            "1898",
+            "Paul Doumer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-bien-event-1",
+      "text_en": "1954 · Withdrawing troops crossed Long Biên Bridge as they left Hanoi. The railway bridge witnessed the city changing hands.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Cầu Long Biên",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/cau-long-bien",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1954 · Những đoàn quân rút khỏi Hà Nội qua cầu Long Biên. Cây cầu đường sắt trở thành một chứng tích của ngày chuyển giao thành phố.",
+          "matchTerms": [
+            "1954",
+            "rời Hà Nội"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1898–1902",
+    "vi": "Cầu khởi công năm 1898 và khánh thành năm 1902. Thời ấy cầu mang tên Paul Doumer.",
+    "en": "Work began in 1898 and the bridge opened in 1902 under the name Paul Doumer."
+  },
+  "milestones": [
+    {
+      "date": "1898–1902",
+      "vi": "Cầu khởi công năm 1898 và khánh thành năm 1902. Thời ấy cầu mang tên Paul Doumer.",
+      "en": "Work began in 1898 and the bridge opened in 1902 under the name Paul Doumer.",
+      "claim": "long-bien-date"
+    },
+    {
+      "date": "1954",
+      "vi": "Những đoàn quân rút khỏi Hà Nội qua cầu Long Biên. Cây cầu đường sắt trở thành một chứng tích của ngày chuyển giao thành phố.",
+      "en": "Withdrawing troops crossed Long Biên Bridge as they left Hanoi. The railway bridge witnessed the city changing hands.",
+      "claim": "long-bien-event-1"
+    }
+  ]
+}

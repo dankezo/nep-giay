@@ -1,0 +1,150 @@
+{
+  "id": "hang-dao",
+  "name": {
+    "vi": "Phố Hàng Đào",
+    "en": "Hàng Đào Street"
+  },
+  "coords": {
+    "lat": 21.0325833,
+    "lon": 105.85125,
+    "coordsSource": "https://archive-db.cseas.kyoto-u.ac.jp/hanoidb/E/files/Hanoi%20Places%20of%20Interests%20with%20locations.pdf"
+  },
+  "tagline": {
+    "vi": "Sắc lụa hồng và đỏ",
+    "en": "A street of pink and red silk"
+  },
+  "body": {
+    "vi": "Tên Hàng Đào còn gợi sắc đỏ và hồng của vải nhuộm từng bán ở đây. Dưới thời Pháp thuộc, người ta ví phố này với một con đường tơ lụa. Ngày nay quần áo vẫn bày kín các cửa hiệu, còn lụa lại gắn nhiều với Hàng Gai.",
+    "en": "Hàng Đào was known for fabrics dyed pink and red, including silk. Under French rule it earned a silk-road nickname. Clothing still fills its shopfronts, while nearby Hàng Gai has become the street many shoppers visit for silk."
+  },
+  "wow": {
+    "vi": "Dưới thời Pháp thuộc, phố từng được ví như một con đường tơ lụa.",
+    "en": "In colonial times, the street was nicknamed the Silk Road."
+  },
+  "claims": [
+    {
+      "id": "hang-dao-body",
+      "text_en": "Shops on Hàng Đào once traded in pink and red dyed fabrics, including silk.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Trang du lịch mô tả các mặt hàng vải, lụa nhuộm hồng và đỏ.",
+          "matchTerms": [
+            "red-dyed fabrics",
+            "including silk"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hang-dao-wow",
+      "text_en": "In colonial times, the street was nicknamed the Silk Road.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài viết ghi biệt danh và thời kỳ sử dụng.",
+          "matchTerms": [
+            "Silk Road",
+            "French Colonial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hang-dao-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Hàng Đào was known for fabrics dyed pink and red, including silk. Under French rule it earned a silk-road nickname. Clothing still fills its shopfronts, while nearby Hàng Gai has become the street many shoppers visit for silk.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Tên Hàng Đào còn gợi sắc đỏ và hồng của vải nhuộm từng bán ở đây. Dưới thời Pháp thuộc, người ta ví phố này với một con đường tơ lụa. Ngày nay quần áo vẫn bày kín các cửa hiệu, còn lụa lại gắn nhiều với Hàng Gai.",
+          "matchTerms": [
+            "Hang Gai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hang-dao-date",
+      "text_en": "2004 · Hoàn Kiếm introduced a pedestrian route from Hàng Đào to Đồng Xuân, linking the silk street and the market.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "UBND Thành phố Hà Nội · Phố Hàng Đào",
+          "publisher": "UBND Thành phố Hà Nội",
+          "url": "https://hanoi.gov.vn/thong-tin-chi-dao-cua-ubnd-thanh-pho-ha-noi-chu-tich-ubnd-thanh-pho-ha-noi/nhieu-su-kien-van-hoa-ky-niem-20-nam-pho-co-ha-noi-duoc-xep-hang-di-tich-lich-su-quoc-gia-4241128220132197.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "2004 · Hoàn Kiếm mở không gian đi bộ trên tuyến Hàng Đào – Đồng Xuân, nối phố buôn lụa với chợ.",
+          "matchTerms": [
+            "2004",
+            "Hàng Đào"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hang-dao-event-1",
+      "text_en": "2014 · Ten years after the Hàng Đào–Đồng Xuân pedestrian route opened, Hoàn Kiếm district extended pedestrian access in the Old Quarter.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "UBND Thành phố Hà Nội · Phố Hàng Đào",
+          "publisher": "UBND Thành phố Hà Nội",
+          "url": "https://hanoi.gov.vn/thong-tin-chi-dao-cua-ubnd-thanh-pho-ha-noi-chu-tich-ubnd-thanh-pho-ha-noi/nhieu-su-kien-van-hoa-ky-niem-20-nam-pho-co-ha-noi-duoc-xep-hang-di-tich-lich-su-quoc-gia-4241128220132197.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "2014 · Mười năm sau khi tuyến Hàng Đào – Đồng Xuân mở cho người đi bộ, quận Hoàn Kiếm mở rộng không gian đi bộ trong khu phố cổ.",
+          "matchTerms": [
+            "2014",
+            "không gian đi bộ"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "2004",
+    "vi": "Hoàn Kiếm mở không gian đi bộ trên tuyến Hàng Đào – Đồng Xuân, nối phố buôn lụa với chợ.",
+    "en": "Hoàn Kiếm introduced a pedestrian route from Hàng Đào to Đồng Xuân, linking the silk street and the market."
+  },
+  "milestones": [
+    {
+      "date": "2004",
+      "vi": "Hoàn Kiếm mở không gian đi bộ trên tuyến Hàng Đào – Đồng Xuân, nối phố buôn lụa với chợ.",
+      "en": "Hoàn Kiếm introduced a pedestrian route from Hàng Đào to Đồng Xuân, linking the silk street and the market.",
+      "claim": "hang-dao-date"
+    },
+    {
+      "date": "2014",
+      "vi": "Mười năm sau khi tuyến Hàng Đào – Đồng Xuân mở cho người đi bộ, quận Hoàn Kiếm mở rộng không gian đi bộ trong khu phố cổ.",
+      "en": "Ten years after the Hàng Đào–Đồng Xuân pedestrian route opened, Hoàn Kiếm district extended pedestrian access in the Old Quarter.",
+      "claim": "hang-dao-event-1"
+    }
+  ]
+}

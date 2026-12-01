@@ -1,0 +1,318 @@
+{
+  "origin": {
+    "lat": 21.0279,
+    "lon": 105.8523
+  },
+  "metersPerUnit": 20,
+  "roadToleranceMeters": 5,
+  "frontageWays": [
+    "way/773077657", "way/48035512", "way/773077658", "way/1565424438",
+    "way/1230501513", "way/1563712089", "way/1563712091", "way/1563712092",
+    "way/1563712093", "way/1563712094", "way/1563712095", "way/1573894900",
+    "way/37458955", "way/1573894889", "way/1573894887", "way/946030649",
+    "way/1573892654", "way/11712302"
+  ],
+  "spawn": [
+    105.8511,
+    21.02715
+  ],
+  "sites": [
+    {
+      "id": "thap-rua",
+      "district": "ho-guom",
+      "approach": [
+        105.85117,
+        21.02795
+      ]
+    },
+    {
+      "id": "ngoc-son",
+      "district": "ho-guom",
+      "approach": [
+        105.852548,
+        21.0307039
+      ]
+    },
+    {
+      "id": "nha-tho-lon",
+      "district": "pho-phap",
+      "approach": [
+        105.8495776,
+        21.0288033
+      ]
+    },
+    {
+      "id": "nha-hat-lon",
+      "district": "pho-phap",
+      "approach": [
+        105.8572719,
+        21.0242977
+      ]
+    },
+    {
+      "id": "hang-dao",
+      "district": "pho-co",
+      "approach": [
+        105.8511521,
+        21.0330385
+      ]
+    },
+    {
+      "id": "dong-xuan",
+      "district": "pho-co",
+      "approach": [
+        105.8489157,
+        21.0379679
+      ]
+    },
+    {
+      "id": "o-quan-chuong",
+      "district": "pho-co",
+      "approach": [
+        105.852105,
+        21.0373143
+      ]
+    },
+    {
+      "id": "long-bien",
+      "district": "long-bien",
+      "approach": [
+        105.85889,
+        21.04333
+      ],
+      "approachOnWay": "way/163049860",
+      "routingAnchor": [
+        105.8577775,
+        21.0429649
+      ]
+    },
+    {
+      "id": "doan-mon",
+      "district": "di-san",
+      "approach": [
+        105.84018,
+        21.03509
+      ]
+    },
+    {
+      "id": "van-mieu",
+      "district": "di-san",
+      "approach": [
+        105.8360266,
+        21.0270714
+      ]
+    },
+    {
+      "id": "chua-mot-cot",
+      "district": "di-san",
+      "approach": [
+        105.83371,
+        21.0359
+      ]
+    },
+    {
+      "id": "ba-dinh",
+      "district": "di-san",
+      "approach": [
+        105.83538,
+        21.03686
+      ]
+    },
+    {
+      "id": "hoa-lo",
+      "district": "pho-phap",
+      "approach": [
+        105.8464853,
+        21.0248612
+      ]
+    },
+    {
+      "id": "tran-quoc",
+      "district": "ho-tay",
+      "approach": [
+        105.83698,
+        21.04783
+      ]
+    },
+    {
+      "id": "phu-tay-ho",
+      "district": "ho-tay",
+      "approach": [
+        105.81989,
+        21.05589
+      ]
+    },
+    {
+      "id": "my-thuat",
+      "district": "di-san",
+      "approach": [
+        105.8368876,
+        21.0301823
+      ]
+    },
+    {
+      "id": "lich-su",
+      "pavementOffsetMeters": [4.2, 1.2],
+      "district": "pho-phap",
+      "approach": [
+        105.8590954,
+        21.0244428
+      ]
+    },
+    {
+      "id": "cot-co",
+      "district": "di-san",
+      "approach": [
+        105.8398093,
+        21.0319953
+      ]
+    },
+    {
+      "id": "pho-duong-tau",
+      "pavementOffsetMeters": [-1.1, -4.4],
+      "district": "pho-co",
+      "approach": [
+        105.8441,
+        21.0301
+      ]
+    }
+  ],
+  "waypoints": {
+    "hang-trong-nha-tho": [105.8505856, 21.0291892],
+    "quang-truong-nha-tho": [105.8495631, 21.0288558],
+    "ly-quoc-su-au-trieu": [105.8494419, 21.0291799],
+    "au-trieu-ngo-huyen": [105.8485757, 21.0287723],
+    "au-trieu-phu-doan": [105.8477912, 21.0281196],
+    "phu-doan-trang-thi": [105.8477905, 21.0270442],
+    "nha-chung-trang-thi": [105.850573, 21.0262615],
+    "le-thai-to-trang-thi": [105.8516786, 21.0259447],
+    "trang-tien-hang-khay": [105.8532462, 21.0254887],
+    "trang-tien-nguyen-xi": [105.8544044, 21.0251274],
+    "trang-tien-ngo-quyen": [105.8551509, 21.0249161],
+    "trang-tien-nguyen-khac-can": [105.8558566, 21.0247221],
+    "dinh-le-nguyen-xi": [105.8545573, 21.025672],
+    "dinh-le-ngo-quyen": [105.8553119, 21.0254087],
+    "hai-ba-trung-ngo-quyen": [105.8547547, 21.023716],
+    "hai-ba-trung-nguyen-khac-can": [105.85545, 21.0235114],
+    "lake-south": [
+      105.85245,
+      21.02605
+    ],
+    "lake-east": [
+      105.85385,
+      21.0285
+    ],
+    "lake-north": [
+      105.85175,
+      21.03177
+    ],
+    "phung-hung": [
+      105.84764,
+      21.03595
+    ],
+    "thanh-nien": [
+      105.83639,
+      21.0445
+    ],
+    "long-bien-ramp": [
+      105.8511079,
+      21.0403502
+    ],
+    "long-bien-east": [
+      105.8657202,
+      21.0460787
+    ],
+    "hang-dao-north": [
+      105.8506755,
+      21.0340786
+    ]
+  },
+  "links": [
+    ["thap-rua","hang-trong-nha-tho","quang-truong-nha-tho","nha-tho-lon"],
+    ["quang-truong-nha-tho","ly-quoc-su-au-trieu","au-trieu-ngo-huyen","au-trieu-phu-doan","phu-doan-trang-thi","nha-chung-trang-thi","le-thai-to-trang-thi","lake-south"],
+    ["nha-tho-lon","nha-chung-trang-thi"],
+    ["lake-south","trang-tien-hang-khay","trang-tien-nguyen-xi","trang-tien-ngo-quyen","trang-tien-nguyen-khac-can","nha-hat-lon"],
+    ["trang-tien-nguyen-xi","dinh-le-nguyen-xi","dinh-le-ngo-quyen","trang-tien-ngo-quyen","hai-ba-trung-ngo-quyen","hai-ba-trung-nguyen-khac-can","trang-tien-nguyen-khac-can"],
+    [
+      "spawn",
+      "thap-rua",
+      "lake-north",
+      "ngoc-son",
+      "lake-east",
+      "lake-south",
+      "spawn"
+    ],
+    [
+      "lake-north",
+      "hang-dao",
+      "dong-xuan",
+      "o-quan-chuong",
+      "long-bien"
+    ],
+    [
+      "hang-dao",
+      "o-quan-chuong"
+    ],
+    [
+      "phu-doan-trang-thi",
+      "hoa-lo",
+      "van-mieu",
+      "my-thuat",
+      "cot-co",
+      "doan-mon",
+      "ba-dinh",
+      "chua-mot-cot"
+    ],
+    [
+      "nha-hat-lon",
+      "lich-su",
+      "lake-east"
+    ],
+    [
+      "lake-south",
+      "nha-hat-lon",
+      "hoa-lo"
+    ],
+    [
+      "dong-xuan",
+      "phung-hung",
+      "cot-co"
+    ],
+    [
+      "chua-mot-cot",
+      "my-thuat"
+    ],
+    [
+      "ba-dinh",
+      "thanh-nien",
+      "tran-quoc",
+      "phu-tay-ho"
+    ],
+    [
+      "o-quan-chuong",
+      "thanh-nien"
+    ],
+    [
+      "nha-tho-lon",
+      "hang-dao"
+    ],
+    [
+      "o-quan-chuong",
+      "long-bien-ramp",
+      "long-bien"
+    ],
+    [
+      "long-bien",
+      "long-bien-east"
+    ],
+    [
+      "hang-dao",
+      "hang-dao-north"
+    ],
+    [
+      "hoa-lo",
+      "pho-duong-tau",
+      "phung-hung"
+    ]
+  ]
+}

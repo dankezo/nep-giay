@@ -1,0 +1,149 @@
+{
+  "id": "phu-tay-ho",
+  "name": {
+    "vi": "Phủ Tây Hồ",
+    "en": "Tây Hồ Shrine"
+  },
+  "coords": {
+    "lat": 21.05556,
+    "lon": 105.81972,
+    "coordsSource": "https://mapcarta.com/W941901613"
+  },
+  "tagline": {
+    "vi": "Nơi thờ Mẫu bên hồ",
+    "en": "A lakeside shrine to the Mother Goddess"
+  },
+  "body": {
+    "vi": "Phủ Tây Hồ thờ Thánh Mẫu Liễu Hạnh, một trong Tứ bất tử của tín ngưỡng Việt. Đường vào phủ chạy ra bán đảo, mặt hồ mở ở ba phía. Vào đầu năm và những ngày sóc, vọng âm lịch, người dân thường về đây dâng hương.",
+    "en": "Tây Hồ Palace honours Mother Goddess Liễu Hạnh, one of the Four Immortals of Vietnamese belief. Its peninsula opens onto water on three sides. Worshippers visit in particular at the new year and on the first and fifteenth days of the lunar month."
+  },
+  "wow": {
+    "vi": "Từ khu phủ, mặt nước bao quanh ba phía.",
+    "en": "Water surrounds the shrine on three sides."
+  },
+  "claims": [
+    {
+      "id": "phu-tay-ho-body",
+      "text_en": "A peninsula reaches out into West Lake to the shrine dedicated to the Mother Goddess Liễu Hạnh.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Phủ nằm trên bán đảo và thờ Thánh Mẫu Liễu Hạnh.",
+          "matchTerms": [
+            "peninsula",
+            "Holy Mother Lieu Hanh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phu-tay-ho-wow",
+      "text_en": "Water surrounds the shrine on three sides.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nguồn miêu tả ba phía là hồ.",
+          "matchTerms": [
+            "water on three sides"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phu-tay-ho-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Tây Hồ Palace honours Mother Goddess Liễu Hạnh, one of the Four Immortals of Vietnamese belief. Its peninsula opens onto water on three sides. Worshippers visit in particular at the new year and on the first and fifteenth days of the lunar month.",
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Phủ Tây Hồ thờ Thánh Mẫu Liễu Hạnh, một trong Tứ bất tử của tín ngưỡng Việt. Đường vào phủ chạy ra bán đảo, mặt hồ mở ở ba phía. Vào đầu năm và những ngày sóc, vọng âm lịch, người dân thường về đây dâng hương.",
+          "matchTerms": [
+            "Four Immortals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phu-tay-ho-date",
+      "text_en": "2016 · UNESCO inscribed the Việt practice of worshipping the Mother Goddesses of Three Realms. Liễu Hạnh, honoured at this shrine, is central to that tradition.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "UNESCO · Phủ Tây Hồ",
+          "publisher": "UNESCO",
+          "url": "https://ich.unesco.org/en/RL/practices-related-to-the-viet-beliefs-in-the-mother-goddesses-of-three-realms-01064",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "2016 · UNESCO ghi danh thực hành tín ngưỡng thờ Mẫu Tam phủ của người Việt. Liễu Hạnh, vị Thánh Mẫu được thờ tại phủ, gắn với tín ngưỡng này.",
+          "matchTerms": [
+            "2016",
+            "Liễu Hạnh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phu-tay-ho-event-1",
+      "text_en": "13.02.1996 · Phủ Tây Hồ received national recognition as a historical and cultural monument.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Phường Tây Hồ – các di tích đã xếp hạng",
+          "publisher": "UBND phường Tây Hồ",
+          "url": "https://tayho.hanoi.gov.vn/tin-tieu-diem/phuong-tay-ho-nhung-thong-tin-chi-tiet-sau-sap-xep-2697250706100226578.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "13.02.1996 · Phủ Tây Hồ được cấp bằng di tích lịch sử – văn hóa quốc gia.",
+          "matchTerms": [
+            "1996",
+            "Phủ Tây Hồ"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "2016",
+    "vi": "UNESCO ghi danh thực hành tín ngưỡng thờ Mẫu Tam phủ của người Việt. Liễu Hạnh, vị Thánh Mẫu được thờ tại phủ, gắn với tín ngưỡng này.",
+    "en": "UNESCO inscribed the Việt practice of worshipping the Mother Goddesses of Three Realms. Liễu Hạnh, honoured at this shrine, is central to that tradition."
+  },
+  "milestones": [
+    {
+      "date": "13.02.1996",
+      "vi": "Phủ Tây Hồ được cấp bằng di tích lịch sử – văn hóa quốc gia.",
+      "en": "Phủ Tây Hồ received national recognition as a historical and cultural monument.",
+      "claim": "phu-tay-ho-event-1"
+    },
+    {
+      "date": "2016",
+      "vi": "UNESCO ghi danh thực hành tín ngưỡng thờ Mẫu Tam phủ của người Việt. Liễu Hạnh, vị Thánh Mẫu được thờ tại phủ, gắn với tín ngưỡng này.",
+      "en": "UNESCO inscribed the Việt practice of worshipping the Mother Goddesses of Three Realms. Liễu Hạnh, honoured at this shrine, is central to that tradition.",
+      "claim": "phu-tay-ho-date"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "trails": [
+    {
+      "id": "pho-co",
+      "name": {
+        "vi": "Dạo phố cổ",
+        "en": "Old Quarter walk"
+      },
+      "landmarks": [
+        "hang-dao",
+        "dong-xuan",
+        "o-quan-chuong",
+        "long-bien"
+      ]
+    },
+    {
+      "id": "ven-ho",
+      "name": {
+        "vi": "Những bờ hồ",
+        "en": "Along the lakes"
+      },
+      "landmarks": [
+        "thap-rua",
+        "ngoc-son",
+        "tran-quoc",
+        "phu-tay-ho"
+      ]
+    },
+    {
+      "id": "di-san",
+      "name": {
+        "vi": "Dấu tích kinh thành",
+        "en": "Citadel and temples"
+      },
+      "landmarks": [
+        "van-mieu",
+        "doan-mon",
+        "cot-co",
+        "chua-mot-cot",
+        "ba-dinh"
+      ]
+    },
+    {
+      "id": "thu-ha-noi",
+      "name": {
+        "vi": "Dạo thu Hà Nội",
+        "en": "Autumn city walk"
+      },
+      "landmarks": [
+        "thap-rua",
+        "tran-quoc"
+      ],
+      "evidenceTopic": "autumn"
+    }
+  ]
+}

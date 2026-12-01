@@ -1,0 +1,13 @@
+{
+  "sky": "#c1d9ef",
+  "bounce": "#deb99a",
+  "fill": 1.18,
+  "key": "#ffdcaa",
+  "strength": 3.05,
+  "shadowMap": 2048,
+  "offset": [
+    -14,
+    10.8,
+    8.5
+  ]
+}

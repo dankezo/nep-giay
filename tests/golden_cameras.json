@@ -1,0 +1,44 @@
+[
+  {
+    "id": "thap-rua",
+    "seed": 991,
+    "zoom": 1,
+    "width": 1152,
+    "height": 768
+  },
+  {
+    "id": "hang-dao",
+    "seed": 991,
+    "zoom": 0.95,
+    "width": 1152,
+    "height": 768
+  },
+  {
+    "id": "nha-hat-lon",
+    "seed": 991,
+    "zoom": 0.95,
+    "width": 1152,
+    "height": 768
+  },
+  {
+    "id": "van-mieu",
+    "seed": 991,
+    "zoom": 0.95,
+    "width": 1152,
+    "height": 768
+  },
+  {
+    "id": "tran-quoc",
+    "seed": 991,
+    "zoom": 0.95,
+    "width": 1152,
+    "height": 768
+  },
+  {
+    "id": "long-bien",
+    "seed": 991,
+    "zoom": 0.95,
+    "width": 1152,
+    "height": 768
+  }
+]

@@ -1,0 +1,174 @@
+{
+  "id": "thap-rua",
+  "name": {
+    "vi": "Tháp Rùa",
+    "en": "Turtle Tower"
+  },
+  "coords": {
+    "lat": 21.02785,
+    "lon": 105.8523,
+    "coordsSource": "https://hohoankiem.org/xac-dinh-toa-do-thap-rua-t386/"
+  },
+  "tagline": {
+    "vi": "Một ngọn tháp giữa Hồ Gươm",
+    "en": "A tower in the lake"
+  },
+  "body": {
+    "vi": "Từ bờ Hồ Gươm có thể nhìn thấy tòa tháp nhỏ giữa mặt nước. Tên Tháp Rùa gợi chuyện nhà vua, thanh gươm và rùa thần trong truyền thuyết về hồ. Đến mùa thu, bờ hồ lại thành nơi người Hà Nội đi dạo và chụp ảnh.",
+    "en": "The small tower offshore takes its name from the turtle in the lake legend, a tale of a king and a magic sword. In autumn the lakeside paths draw Hanoi residents out for walks and photographs, with the tower visible across the water."
+  },
+  "wow": {
+    "vi": "Cụ Rùa mang gươm trong sa bàn là cách trò chơi kể lại truyền thuyết Hồ Gươm.",
+    "en": "The sword-bearing turtle in the diorama is the game’s retelling of the lake legend."
+  },
+  "claims": [
+    {
+      "id": "thap-rua-body",
+      "text_en": "Look out from the lakeside path to spot Turtle Tower in Hoàn Kiếm Lake.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Greg Norman’s tour of the Old Quarter",
+          "url": "https://vietnam.travel/things-to-do/greg-normans-tour-old-quarter/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Tháp nằm trong Hồ Hoàn Kiếm, bên hồ có đường tản bộ.",
+          "matchTerms": [
+            "footpaths",
+            "turtle tower"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thap-rua-wow",
+      "text_en": "Its name recalls the legend of a turtle and a magical sword.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Greg Norman’s tour of the Old Quarter",
+          "url": "https://vietnam.travel/things-to-do/greg-normans-tour-old-quarter/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài giới thiệu nối tên tháp với truyền thuyết nhà vua, thanh gươm và rùa.",
+          "matchTerms": [
+            "legend",
+            "sword",
+            "mythical turtle"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thap-rua-autumn",
+      "text_en": "In autumn, people come to the lakeshore to take photographs.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "title": "Romantic beauty of Hanoi in autumn",
+          "publisher": "Đài Tiếng nói Việt Nam",
+          "url": "https://english.vov.vn/en/culture/romantic-beauty-of-hanoi-in-autumn-360076.vov",
+          "tier": 2,
+          "accessed": "2026-11-30",
+          "evidence": "Phóng sự ảnh ghi lại cảnh người dân chụp ảnh Hồ Gươm vào thu.",
+          "matchTerms": [
+            "taking photographs",
+            "Sword Lake",
+            "autumn"
+          ]
+        }
+      ],
+      "topic": "autumn"
+    },
+    {
+      "id": "thap-rua-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "The small tower offshore takes its name from the turtle in the lake legend, a tale of a king and a magic sword. In autumn the lakeside paths draw Hanoi residents out for walks and photographs, with the tower visible across the water.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Greg Norman’s tour of the Old Quarter",
+          "url": "https://vietnam.travel/things-to-do/greg-normans-tour-old-quarter/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Từ bờ Hồ Gươm có thể nhìn thấy tòa tháp nhỏ giữa mặt nước. Tên Tháp Rùa gợi chuyện nhà vua, thanh gươm và rùa thần trong truyền thuyết về hồ. Đến mùa thu, bờ hồ lại thành nơi người Hà Nội đi dạo và chụp ảnh.",
+          "matchTerms": [
+            "magical sword"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thap-rua-date",
+      "text_en": "2016 · On 1 September the pedestrian zone around Hoàn Kiếm Lake opened, giving walkers a lakeside vantage point for Turtle Tower.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Tháp Rùa",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-di-bo-ho-guom",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "2016 · Ngày 1 tháng 9, không gian đi bộ quanh Hồ Gươm chính thức hoạt động. Từ bờ hồ, người đi bộ có thể ngắm Tháp Rùa.",
+          "matchTerms": [
+            "2016",
+            "Tháp Rùa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thap-rua-event-1",
+      "text_en": "09.12.2013 · Hoàn Kiếm Lake and Ngọc Sơn Temple were jointly designated a special national heritage site.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Xếp hạng quần thể Hồ Hoàn Kiếm và đền Ngọc Sơn",
+          "publisher": "Báo Điện tử Chính phủ",
+          "url": "https://thanglong.chinhphu.vn/trung-bay-chuyen-de-hoang-de-le-thai-to-nguoi-khai-sang-vuong-trieu-hau-le-103241118200736386.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "09.12.2013 · Quần thể Hồ Hoàn Kiếm và đền Ngọc Sơn được xếp hạng di tích quốc gia đặc biệt.",
+          "matchTerms": [
+            "2383",
+            "9/12/2013"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "2016",
+    "vi": "Ngày 1 tháng 9, không gian đi bộ quanh Hồ Gươm chính thức hoạt động. Từ bờ hồ, người đi bộ có thể ngắm Tháp Rùa.",
+    "en": "On 1 September the pedestrian zone around Hoàn Kiếm Lake opened, giving walkers a lakeside vantage point for Turtle Tower."
+  },
+  "milestones": [
+    {
+      "date": "09.12.2013",
+      "vi": "Quần thể Hồ Hoàn Kiếm và đền Ngọc Sơn được xếp hạng di tích quốc gia đặc biệt.",
+      "en": "Hoàn Kiếm Lake and Ngọc Sơn Temple were jointly designated a special national heritage site.",
+      "claim": "thap-rua-event-1"
+    },
+    {
+      "date": "2016",
+      "vi": "Ngày 1 tháng 9, không gian đi bộ quanh Hồ Gươm chính thức hoạt động. Từ bờ hồ, người đi bộ có thể ngắm Tháp Rùa.",
+      "en": "On 1 September the pedestrian zone around Hoàn Kiếm Lake opened, giving walkers a lakeside vantage point for Turtle Tower.",
+      "claim": "thap-rua-date"
+    }
+  ]
+}

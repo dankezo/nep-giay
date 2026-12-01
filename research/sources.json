@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "attractions1",
+    "category": "Quảng trường",
+    "publisher": "Vietnam Tourism",
+    "title": "Ho Chi Minh Mausoleum ",
+    "url": "https://images.vietnam.travel/inline-images/Ho%20Chi%20Minh%20Mausoleum.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Hai người gác trong hốc cửa làm lộ rõ tỷ lệ các khối đá. Dùng dải bóng sâu ở chân mặt đứng.",
+    "palette": [
+      "#6E726C",
+      "#929B99",
+      "#1A1914",
+      "#5D584D",
+      "#513E2B"
+    ]
+  },
+  {
+    "id": "attractions2",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "One Pillar Pagoda Hanoi",
+    "url": "https://images.vietnam.travel/inline-images/One%20Pillar%20Pagoda%20Hanoi.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cầu thang dẫn chéo lên mái chùa bên ao. Tách bậc, sàn và mái thành ba lớp giấy dễ đọc từ xa.",
+    "palette": [
+      "#757A40",
+      "#3C3D25",
+      "#DBE1EC",
+      "#97A27E",
+      "#C0B07C"
+    ]
+  },
+  {
+    "id": "attractions4",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "The Old Quarter",
+    "url": "https://images.vietnam.travel/inline-images/Attractions%20Hanoi%20Vietnam%20Tourism-4.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Xích lô hòa trong dòng xe ở giao lộ rộng. Đặt bánh trước sáng hơn mặt đường để người chơi đọc hướng chuyển động.",
+    "palette": [
+      "#6E726E",
+      "#A0A6A0",
+      "#3C3634",
+      "#F4F4F4",
+      "#DDDBD2"
+    ]
+  },
+  {
+    "id": "attractions5",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Vietnam Tourism",
+    "title": "Opera House Hanoi",
+    "url": "https://images.vietnam.travel/inline-images/Attractions%20Hanoi%20Vietnam%20Tourism-3.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cờ trên nóc, nhịp cột sáng và bậc thềm làm rõ hình khối Nhà hát Lớn ngay cả khi có xe chạy phía trước.",
+    "palette": [
+      "#77818C",
+      "#31393C",
+      "#E8EFF9",
+      "#BFCADA",
+      "#E0E6EE"
+    ]
+  },
+  {
+    "id": "attractions9",
+    "category": "Mặt hồ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hoan Kiem Lake Hanoi",
+    "url": "https://images.vietnam.travel/inline-images/Attractions%20Hanoi%20Vietnam%20Tourism-3_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cành sẫm ở gần đóng khung tháp sáng xa. Chừa một ô trống giữa tán cây cho hình tháp lọt vào.",
+    "palette": [
+      "#070603",
+      "#35482E",
+      "#1C2012",
+      "#637349",
+      "#A3B5AA"
+    ]
+  },
+  {
+    "id": "attractions10",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Temple of Literature Vietnam Tourism",
+    "url": "https://images.vietnam.travel/inline-images/Temple%20of%20Literature%20Hanoi.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cổng sáng, hai trụ bên và khoảng tối trong vòm tạo độ sâu. In bóng vòm riêng với màu mặt tường.",
+    "palette": [
+      "#BBC0CC",
+      "#72766D",
+      "#24261D",
+      "#384630",
+      "#53524A"
+    ]
+  },
+  {
+    "id": "attractions12",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "St. Joseph's Cathedral",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20St%20Joseph%20Cathedral.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Hai tháp nhà thờ đứng thành cặp rõ nét. Giữ khoảng trời giữa chúng khi thu nhỏ.",
+    "palette": [
+      "#51503D",
+      "#232417",
+      "#807D6E",
+      "#B3B9C0",
+      "#DADEE3"
+    ]
+  },
+  {
+    "id": "walk0",
+    "category": "Ánh sáng",
+    "publisher": "Vietnam Tourism",
+    "title": "Thân cây hai hàng co dần về điểm tụ",
+    "url": "https://images.vietnam.travel/styles/card_wide_1920w/s3/2021-05/Hanoi%20walking%20tours.jpg?itok=wvM6g1Ox",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Thân cây hai hàng co dần về điểm tụ. Dùng độ sáng mặt đường để mở lối nhìn giữa hàng cây.",
+    "palette": [
+      "#383B1D",
+      "#5F4F2C",
+      "#7A7C48",
+      "#A1A06A",
+      "#BFC094"
+    ]
+  },
+  {
+    "id": "walk1",
+    "category": "Mặt hồ",
+    "publisher": "Vietnam Tourism",
+    "title": "The Huc bridge Hoan Kiem lake Hanoi",
+    "url": "https://images.vietnam.travel/inline-images/The%20Huc%20Bridge%20Hoan%20Kiem%20lake_1.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Chân cầu đỏ tách thành hàng dọc trên mặt nước lục. Giữ nhịp trụ và khe dưới sàn.",
+    "palette": [
+      "#373220",
+      "#615B2D",
+      "#8B2C2B",
+      "#697237",
+      "#85914E"
+    ]
+  },
+  {
+    "id": "walk2",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi coffee shop Ba Trieu street",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20coffee%20shop_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Xe và người xếp sát mép cửa hàng. Dùng cụm yên xe, giỏ hàng, mái che làm ba tầng ở tiền cảnh.",
+    "palette": [
+      "#453429",
+      "#181718",
+      "#6C6155",
+      "#849585",
+      "#CDC1A0"
+    ]
+  },
+  {
+    "id": "walk3",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi market stall",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20local%20market_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Hai dãy sạp để lại lối đi vừa một xe đạp. Cạnh chéo của mái bạt giúp mắt người chơi tìm đường.",
+    "palette": [
+      "#1E2129",
+      "#4F3931",
+      "#6E6759",
+      "#C8B097",
+      "#859684"
+    ]
+  },
+  {
+    "id": "walk4",
+    "category": "Cầu",
+    "publisher": "Vietnam Tourism",
+    "title": "Long Bien bridge Hanoi",
+    "url": "https://images.vietnam.travel/inline-images/Long%20Bien%20bridge_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nhìn dọc, nhịp giàn đỏ nâu tương phản với nhà sát cầu. Để lộ khoảng sáng xuyên qua từng ô giàn.",
+    "palette": [
+      "#665F49",
+      "#92A5B0",
+      "#3C3329",
+      "#B3A189",
+      "#C5C5C1"
+    ]
+  },
+  {
+    "id": "walk5",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "paintings on Phung Hung street",
+    "url": "https://images.vietnam.travel/inline-images/Phung%20Hung%20street%20paintings_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Mảng tranh nằm trong các ô vòm dưới phố Phùng Hưng. Chuyển nhịp vòm thành mảng tường có tiết tấu, tự vẽ họa tiết riêng.",
+    "palette": [
+      "#B5A186",
+      "#907D5E",
+      "#524431",
+      "#D0C0A7",
+      "#EBE5D9"
+    ]
+  },
+  {
+    "id": "walk6",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Quan Thanh Taoist temple",
+    "url": "https://images.vietnam.travel/inline-images/Quan%20Thanh%20Temple_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/3-walking-tours-ha-noi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cây và tường sáng bao quanh một cổng nhiều tầng. Chọn mảng nền tối sau ô cửa để vòm đọc được.",
+    "palette": [
+      "#5D5837",
+      "#34311D",
+      "#8E8361",
+      "#C9BAA0",
+      "#E9E0D3"
+    ]
+  },
+  {
+    "id": "heritage1",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - Thang Long Imperial Citadel",
+    "url": "https://images.vietnam.travel/inline-images/untitled-76_0.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Hai lối sân song song dẫn mắt về công trình trục giữa. Giữ khoảng sân khi nén chiều dài bản đồ.",
+    "palette": [
+      "#4A6047",
+      "#213F39",
+      "#6F7F53",
+      "#C2C1C3",
+      "#95A296"
+    ]
+  },
+  {
+    "id": "heritage2",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - Thang Long Imperial Citadel",
+    "url": "https://images.vietnam.travel/inline-images/untitled-124_0.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ánh xiên làm rõ các ô vòm Đoan Môn dưới vọng lâu. Lỗ vòm phải thật sự khoét xuyên lớp bìa.",
+    "palette": [
+      "#79908A",
+      "#DED6CA",
+      "#495640",
+      "#AEB8BA",
+      "#C1D0DA"
+    ]
+  },
+  {
+    "id": "heritage3",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - The Temple of Literature",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_1261005805_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Lối vào sân nằm giữa tường và hai cột biên. Chừa khoảng trống trước cổng cho nhân vật nhỏ.",
+    "palette": [
+      "#5F5451",
+      "#343938",
+      "#897862",
+      "#9A9E9D",
+      "#DAC9B6"
+    ]
+  },
+  {
+    "id": "heritage4",
+    "category": "Ánh sáng",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - The Temple of Literature",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_589742027_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Kiến trúc vàng ở cuối lối tối nhờ bóng hai hàng cây. Dùng một mảng sáng sau khung tiền cảnh.",
+    "palette": [
+      "#273318",
+      "#091005",
+      "#121B0A",
+      "#495F4C",
+      "#1F2013"
+    ]
+  },
+  {
+    "id": "heritage5",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - The Old Quarter",
+    "url": "https://images.vietnam.travel/inline-images/106724949_156587239269827_5613309877453501886_n_0.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Tán cây che gần kín lối ven tường đỏ. Tách nền cây và người bán hàng bằng sáng tối.",
+    "palette": [
+      "#291F16",
+      "#432819",
+      "#4E3F22",
+      "#67592E",
+      "#8D7E46"
+    ]
+  },
+  {
+    "id": "heritage6",
+    "category": "Quảng trường",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - President Ho Chi Minh Mausoleum",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_2192245481_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cột cờ và nếp ô cỏ tạo thước đo cho khối lăng. Dùng ô cỏ rộng thay cho đạo cụ nhỏ.",
+    "palette": [
+      "#8F842C",
+      "#3A3328",
+      "#FBDDB2",
+      "#FCEACF",
+      "#E1C373"
+    ]
+  },
+  {
+    "id": "heritage7",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - Bach Ma temple",
+    "url": "https://images.vietnam.travel/inline-images/3b42d58f2514e44abd05_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Hệ cột gỗ đỏ chia ánh trong hiên thành nhịp dọc. Giữ một lớp cột trước và một lớp sàn sáng phía sau.",
+    "palette": [
+      "#290D09",
+      "#6A271B",
+      "#9F5F4A",
+      "#BA9B8C",
+      "#DCD8CB"
+    ]
+  },
+  {
+    "id": "heritage8",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi Heritage - Voi Phuc temple",
+    "url": "https://images.vietnam.travel/inline-images/818e714e81d5408b19c4_0.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nhiều cột đỏ bao quanh trục nhìn vào bên trong. Đặt khoảng trống giữa cột theo góc máy đi bộ.",
+    "palette": [
+      "#45170E",
+      "#953F29",
+      "#B4806A",
+      "#C6A396",
+      "#DCCDC3"
+    ]
+  },
+  {
+    "id": "quarter1",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20Old%20Quarter%20streets.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Một thân cây xiên qua chùm dây trước dãy cửa tiệm. Vẽ dây thành cụm lệch tầng để chừa đường nhìn.",
+    "palette": [
+      "#5D4C33",
+      "#342F23",
+      "#7A6C4F",
+      "#92925D",
+      "#BEAC96"
+    ]
+  },
+  {
+    "id": "quarter2",
+    "category": "Đạo cụ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20Old%20Quarter%20street%20craft.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Đèn treo giọt nước chen giữa các hình cầu. Giữ dáng viền trước, giới hạn số màu trên mỗi cụm.",
+    "palette": [
+      "#291819",
+      "#A1102A",
+      "#7C492F",
+      "#9D793A",
+      "#B9AB48"
+    ]
+  },
+  {
+    "id": "quarter3",
+    "category": "Ánh sáng",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-8.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Vệt nắng ở khoảng mở cuối phố để tiền cảnh tối. Đặt nguồn sáng bên sườn nhân vật trong phố hẹp.",
+    "palette": [
+      "#201A15",
+      "#0D0B08",
+      "#3C362B",
+      "#645C4B",
+      "#B2A898"
+    ]
+  },
+  {
+    "id": "quarter4",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-5.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Qua một cửa hẹp nhìn thấy mái sân sâu bên trong. Dùng hai lớp cửa xếp lùi để tăng chiều sâu.",
+    "palette": [
+      "#282320",
+      "#6E473C",
+      "#9E937C",
+      "#DCD9D4",
+      "#C8C8BF"
+    ]
+  },
+  {
+    "id": "quarter5",
+    "category": "Mặt hồ",
+    "publisher": "Vietnam Tourism",
+    "title": " Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-4.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Mặt trời xuyên tán cây trên lối đi quanh hồ. Giữ lối quanh mép hồ sáng hơn gốc cây.",
+    "palette": [
+      "#3F3622",
+      "#242315",
+      "#5C5230",
+      "#80724C",
+      "#B5A682"
+    ]
+  },
+  {
+    "id": "quarter6",
+    "category": "Mặt hồ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-3_0.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nhìn qua nước thấy dãy nhà thẳng phía xa. Ngắt dải nhà bằng tán và vài khoảng trời.",
+    "palette": [
+      "#354A48",
+      "#141B1A",
+      "#4A99CC",
+      "#447992",
+      "#8CAFC2"
+    ]
+  },
+  {
+    "id": "quarter7",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20local%20street%20food.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ghế nhựa thấp màu xanh nổi trước mảng tường vàng. Giảm chiều cao đạo cụ để giữ rõ tư thế người ngồi.",
+    "palette": [
+      "#705944",
+      "#242C45",
+      "#A18A66",
+      "#E7E4E1",
+      "#D1CBC4"
+    ]
+  },
+  {
+    "id": "quarter8",
+    "category": "Đạo cụ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's old quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/Hanoi%20specialty%20dishes.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Hai chiếc đũa và vành nồi tạo đường chéo rõ trên bàn. Dùng vài nét in trên mặt bàn ăn nhỏ.",
+    "palette": [
+      "#C3BF85",
+      "#121213",
+      "#8B7A3D",
+      "#25231B",
+      "#5E4320"
+    ]
+  },
+  {
+    "id": "quarter9",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's Old Quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-11.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nội thất vàng ấm nằm sâu trong một khung cửa tối. In mảng sáng phía trong cửa hàng, giữ phần vỉa hè riêng.",
+    "palette": [
+      "#091B2C",
+      "#78695D",
+      "#402E2B",
+      "#F3B87C",
+      "#B69C7F"
+    ]
+  },
+  {
+    "id": "quarter11",
+    "category": "Mặt hồ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's old quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-13.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ghế có lưng mảnh và lan can cho thấy tỷ lệ của hồ phía sau. Chừa khoảng rộng giữa các thanh.",
+    "palette": [
+      "#31302E",
+      "#76725C",
+      "#B9C3C7",
+      "#E2DDD5",
+      "#F4F2F0"
+    ]
+  },
+  {
+    "id": "quarter12",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "Hanoi's old quarter guide",
+    "url": "https://images.vietnam.travel/inline-images/visit%20old%20quarter%20Hanoi-12.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ban công uốn cong thành nhiều lớp ở ngã phố. Tách mỗi ban công bằng dải bóng mỏng.",
+    "palette": [
+      "#82B3E6",
+      "#4673A1",
+      "#3B202E",
+      "#65362E",
+      "#121834"
+    ]
+  },
+  {
+    "id": "gate1",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "Golfing in Vietnam",
+    "url": "https://images.vietnam.travel/inline-images/Greg%20Norman%20in%20Old%20Quarter-5.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/greg-normans-tour-old-quarter/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Xe chở đầy hoa tạo một bóng dáng lệch hẳn về đuôi. Chia hoa thành cụm nhỏ trên giỏ lớn.",
+    "palette": [
+      "#0C1016",
+      "#2D282C",
+      "#435159",
+      "#637D81",
+      "#BDC5B5"
+    ]
+  },
+  {
+    "id": "gate3",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Golfing in Vietnam",
+    "url": "https://images.vietnam.travel/inline-images/Greg%20Norman%20in%20Old%20Quarter-4.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/greg-normans-tour-old-quarter/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Chiếc lư ở giữa sân che một phần chân cột. Dùng ba cấp gần, giữa, xa quanh mặt tiền.",
+    "palette": [
+      "#191418",
+      "#B9B088",
+      "#7C724E",
+      "#564834",
+      "#432925"
+    ]
+  },
+  {
+    "id": "fine1",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Vietnam Tourism",
+    "title": "mt",
+    "url": "https://images.vietnam.travel/inline-images/anh-truoc-mat-bao-tang.c767f73chon.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/vietnam-national-fine-arts-museum-must-see-destination-hanoi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Dãy cửa vòm sáng, mái đỏ và sân dài có nhịp lặp đều. Tách khối nhô ở giữa của bảo tàng.",
+    "palette": [
+      "#90C5FD",
+      "#746740",
+      "#2D2B1E",
+      "#A3ACAF",
+      "#D2DEE1"
+    ]
+  },
+  {
+    "id": "west0",
+    "category": "Mặt hồ",
+    "publisher": "HanoiGo · Thành phố Hà Nội",
+    "title": "West Lake",
+    "url": "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1791000187410-ho_tay.jpg",
+    "contextUrl": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Bán đảo và đường bờ chia hồ thành nhiều mặt phẳng xanh. Dùng đường bờ làm nét dẫn trên bản đồ nhỏ.",
+    "palette": [
+      "#9BB6DE",
+      "#C7D5EC",
+      "#6D97A9",
+      "#557468",
+      "#88A2BB"
+    ]
+  },
+  {
+    "id": "west3",
+    "category": "Ánh sáng",
+    "publisher": "HanoiGo · Thành phố Hà Nội",
+    "title": "image.png",
+    "url": "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1790999752056-image.png",
+    "contextUrl": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Người đi bộ soi bóng dài dọc bờ hồ dưới nắng thấp. Tô bóng thành một mảng ấm, hẹp dưới chân.",
+    "palette": [
+      "#0B0504",
+      "#F0C985",
+      "#422714",
+      "#BC8D4E",
+      "#FDEDC0"
+    ]
+  },
+  {
+    "id": "west4",
+    "category": "Đạo cụ",
+    "publisher": "HanoiGo · Thành phố Hà Nội",
+    "title": "image.png",
+    "url": "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1790999780461-image.png",
+    "contextUrl": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Bánh tôm màu vàng cam trên nền rau xanh cho thấy tương phản giữa thức ăn và mẹt. Giữ miếng bánh thành nét xoắn đơn.",
+    "palette": [
+      "#241818",
+      "#B9754E",
+      "#D9A56D",
+      "#763C2D",
+      "#E3D2B3"
+    ]
+  },
+  {
+    "id": "west5",
+    "category": "Mặt hồ",
+    "publisher": "HanoiGo · Thành phố Hà Nội",
+    "title": "image.png",
+    "url": "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1790999808599-image.png",
+    "contextUrl": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Trời và chùa có bóng phản chiếu đối xứng qua đường nước. In bóng ngắn, nhạt vào lớp nước.",
+    "palette": [
+      "#2B2D23",
+      "#75656C",
+      "#544439",
+      "#9F7F81",
+      "#C8A69A"
+    ]
+  },
+  {
+    "id": "west6",
+    "category": "Di sản",
+    "publisher": "HanoiGo · Thành phố Hà Nội",
+    "title": "image.png",
+    "url": "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1790999920447-image.png",
+    "contextUrl": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Các vòm cổng dưới hai tầng mái sáng tối khác nhau. Khoét lỗ thật cho tầng dưới, in hoa văn trên tầng trên.",
+    "palette": [
+      "#15150D",
+      "#5C4135",
+      "#948782",
+      "#A7AFC5",
+      "#E0D6D0"
+    ]
+  },
+  {
+    "id": "west7",
+    "category": "Mặt hồ",
+    "publisher": "HanoiGo · Thành phố Hà Nội",
+    "title": "image.png",
+    "url": "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1791000027644-image.png",
+    "contextUrl": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Lá sen lớn gần như che kín mặt nước cạnh người hái. Dùng ít mảng lá bản rộng ở gần bờ.",
+    "palette": [
+      "#104420",
+      "#77984F",
+      "#4E5D30",
+      "#D1D2C7",
+      "#9DBC7B"
+    ]
+  },
+  {
+    "id": "hist-arch3",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Bảo tàng Lịch sử Quốc gia",
+    "title": "Ảnh nhìn từ cao cho thấy bảo tàng nằm trong tán cây",
+    "url": "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/1.jpg",
+    "contextUrl": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ảnh nhìn từ cao cho thấy bảo tàng nằm trong tán cây. Dựng khoảng sân nhỏ tách khỏi dải phố.",
+    "palette": [
+      "#F3F3F3",
+      "#191919",
+      "#9F9F9F",
+      "#595959",
+      "#383838"
+    ]
+  },
+  {
+    "id": "hist-arch4",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Bảo tàng Lịch sử Quốc gia",
+    "title": "Mặt bên dài dần kết thúc ở khối mái nổi",
+    "url": "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/2.jpg",
+    "contextUrl": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Mặt bên dài dần kết thúc ở khối mái nổi. Dựng hai khối chính với cao độ khác nhau.",
+    "palette": [
+      "#F9F5F2",
+      "#5E5D62",
+      "#B4B4B5",
+      "#FAFAF6",
+      "#FBF8F5"
+    ]
+  },
+  {
+    "id": "hist-arch5",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Bảo tàng Lịch sử Quốc gia",
+    "title": "Bản vẽ chính diện cho thấy mái bát giác xếp tầng",
+    "url": "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/3.jpg",
+    "contextUrl": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Bản vẽ chính diện cho thấy mái bát giác xếp tầng. Cắt mỗi tầng mái theo một đường viền riêng.",
+    "palette": [
+      "#F6F7F2",
+      "#717171",
+      "#F8F9F5",
+      "#D4D3D1",
+      "#FAFBF6"
+    ]
+  },
+  {
+    "id": "hist-arch6",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Bảo tàng Lịch sử Quốc gia",
+    "title": "Dải cửa sổ kéo dài bên cạnh khối sảnh cao",
+    "url": "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/4.jpg",
+    "contextUrl": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Dải cửa sổ kéo dài bên cạnh khối sảnh cao. Dùng lưới in cửa đều rồi ngắt hẳn ở khối sảnh.",
+    "palette": [
+      "#666666",
+      "#F5F6EF",
+      "#F3F2ED",
+      "#F8F9F4",
+      "#ADADAC"
+    ]
+  },
+  {
+    "id": "hist-arch7",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Bảo tàng Lịch sử Quốc gia",
+    "title": "Ảnh lịch sử nhìn thẳng sảnh cho thấy mái đua sâu tạo bóng",
+    "url": "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/5.jpg",
+    "contextUrl": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ảnh lịch sử nhìn thẳng sảnh cho thấy mái đua sâu tạo bóng. Mép mái sáng cần đi cùng khoảng tối dưới mái.",
+    "palette": [
+      "#FBFBFB",
+      "#A2A2A2",
+      "#373737",
+      "#606060",
+      "#787878"
+    ]
+  },
+  {
+    "id": "autumn0",
+    "category": "Mùa thu",
+    "publisher": "Vietnam Tourism",
+    "title": "autumn-in-hanoi",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_215696866.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/experience-poetry-autumn-hanoi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Vệt nắng xiên xuyên qua tán xanh tới lòng đường. Để lại nhiều lá xanh cạnh lá vàng trong cảnh thu.",
+    "palette": [
+      "#AFB8A4",
+      "#0B160D",
+      "#5E7053",
+      "#354030",
+      "#1B331C"
+    ]
+  },
+  {
+    "id": "autumn1",
+    "category": "Mùa thu",
+    "publisher": "Vietnam Tourism",
+    "title": "autumn-in-hanoi",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_1665397495.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/experience-poetry-autumn-hanoi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Xe đạp chở bó hoa trước đường cây ngả vàng. Gom hoa thành một mảng có điểm nhấn tím ở giữa tán nóng.",
+    "palette": [
+      "#6B5B3F",
+      "#36362B",
+      "#927E55",
+      "#B0986E",
+      "#D5BA94"
+    ]
+  },
+  {
+    "id": "autumn2",
+    "category": "Đạo cụ",
+    "publisher": "Vietnam Tourism",
+    "title": "autumn-in-hanoi",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_538669939.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/experience-poetry-autumn-hanoi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Đèn đỏ nhiều dáng lấp đầy quầy Trung thu. Dùng vài hình cắt ở quầy, giữ riêng màu nhận diện địa danh.",
+    "palette": [
+      "#4C2B2F",
+      "#B12C3D",
+      "#9F524D",
+      "#B0715E",
+      "#CCA78C"
+    ]
+  },
+  {
+    "id": "autumn3",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "autumn-in-hanoi",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_337849439.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/experience-poetry-autumn-hanoi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Người xem đứng thành vành quanh đội múa lân. Tham khảo khoảng hở cần có quanh điểm thu hút trong quảng trường.",
+    "palette": [
+      "#6B3F2E",
+      "#907F56",
+      "#D8D9CF",
+      "#C3BBA1",
+      "#F2F0E7"
+    ]
+  },
+  {
+    "id": "autumn5",
+    "category": "Mùa thu",
+    "publisher": "Vietnam Tourism",
+    "title": "autumn-in-hanoi",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_749777899.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/experience-poetry-autumn-hanoi/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cốm xanh nhạt nằm giữa chiếc lá xanh sẫm có gân dài. In hai sắc xanh phân biệt gói lá và hạt cốm.",
+    "palette": [
+      "#5A9D41",
+      "#438233",
+      "#81BA4D",
+      "#B1CE58",
+      "#CAE786"
+    ]
+  },
+  {
+    "id": "shopen1",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "hanoi shopping",
+    "url": "https://images.vietnam.travel/inline-images/Hang-Gai-Street.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Các lối vào cửa hiệu hẹp được ngăn bằng cột và bậc. Vẽ mỗi khối nhà có cửa riêng.",
+    "palette": [
+      "#785F50",
+      "#B7A99F",
+      "#201614",
+      "#412A23",
+      "#703027"
+    ]
+  },
+  {
+    "id": "shopen2",
+    "category": "Phố cổ",
+    "publisher": "Vietnam Tourism",
+    "title": "hanoi shopping",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_331906727.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Các vòm mái mặt tiền chợ Đồng Xuân lặp lại trên một đế. Giữ nhịp vòm khi nhìn chợ từ phố.",
+    "palette": [
+      "#3995CF",
+      "#5E554F",
+      "#A1A59D",
+      "#D9D0C1",
+      "#146492"
+    ]
+  },
+  {
+    "id": "shopen3",
+    "category": "Đạo cụ",
+    "publisher": "Vietnam Tourism",
+    "title": "hanoi shopping",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_1234672363.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nhiều tầng hoa bày dưới mái che đỏ. Che phần sát đất bằng giỏ thấp để sạp đọc thành một khối.",
+    "palette": [
+      "#604728",
+      "#DE4C5B",
+      "#C78D66",
+      "#EEE6BE",
+      "#DBC180"
+    ]
+  },
+  {
+    "id": "shopen4",
+    "category": "Đời phố",
+    "publisher": "Vietnam Tourism",
+    "title": "hanoi shopping",
+    "url": "https://images.vietnam.travel/inline-images/shutterstock_1234672294.jpg",
+    "contextUrl": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Người đứng giữa những bó hoa cao ngang vai. Cho hình người ngắt đường ngang của sạp.",
+    "palette": [
+      "#2B221F",
+      "#6E4229",
+      "#9F8D59",
+      "#CABE6C",
+      "#E8DB81"
+    ]
+  },
+  {
+    "id": "shopen5",
+    "category": "Kiến trúc Pháp",
+    "publisher": "Vietnam Tourism",
+    "title": "shopping-in-hanoi",
+    "url": "https://images.vietnam.travel/inline-images/241226819_4741587422540820_3492684271021238592_n_0.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cửa chớp tầng trên tạo các hình chữ nhật đứng trên cửa hàng. Dùng lớp giấy màu xanh gắn lệch mặt tường.",
+    "palette": [
+      "#5E7C83",
+      "#C0B08F",
+      "#262C29",
+      "#6C6251",
+      "#3C5F63"
+    ]
+  },
+  {
+    "id": "kiln1",
+    "category": "Di sản",
+    "publisher": "Vietnam Tourism",
+    "title": "Hoa Lo",
+    "url": "https://images.vietnam.travel/inline-images/hn5.png",
+    "contextUrl": "https://vietnam.travel/things-to-do/prisoner-life-at-hoa-lo/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Vòm cửa tối của Hỏa Lò lọt giữa bức tường vàng. Giữ độ tối trong vòm và khoảng tường trống.",
+    "palette": [
+      "#D3BA47",
+      "#151A0D",
+      "#907F38",
+      "#66461E",
+      "#5D2313"
+    ]
+  },
+  {
+    "id": "kiln2",
+    "category": "Ánh sáng",
+    "publisher": "Vietnam Tourism",
+    "title": "Hoa Lo",
+    "url": "https://images.vietnam.travel/inline-images/316107533_1077676276201255_3274535126941273775_n.jpeg",
+    "contextUrl": "https://vietnam.travel/things-to-do/prisoner-life-at-hoa-lo/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Cửa nối cửa dẫn vào hành lang có đèn ấm. Áp dụng sự lặp và thu nhỏ cho lối hẹp của mô hình.",
+    "palette": [
+      "#2D180D",
+      "#17100A",
+      "#402C1C",
+      "#51452F",
+      "#837969"
+    ]
+  },
+  {
+    "id": "tower0",
+    "category": "Di sản",
+    "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+    "title": "Lá cờ đỏ nhỏ phía trên thân tháp nhô trên đế bậc",
+    "url": "https://hoangthanhthanglong.vn/wp-content/uploads/2023/05/co-co-ha-noi-1.jpg",
+    "contextUrl": "https://hoangthanhthanglong.vn/en/hanoi-flag-tower/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Lá cờ đỏ nhỏ phía trên thân tháp nhô trên đế bậc. Duy trì khoảng trống trời cho cờ.",
+    "palette": [
+      "#8FAEC2",
+      "#45341B",
+      "#BEC9C6",
+      "#E4E7E1",
+      "#6F8182"
+    ]
+  },
+  {
+    "id": "tower1",
+    "category": "Di sản",
+    "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+    "title": "Nhìn qua một vòm tối, thân cột cờ hiện trên nền trời",
+    "url": "https://hoangthanhthanglong.vn/wp-content/uploads/2023/05/co-co-ha-noi-3.jpg",
+    "contextUrl": "https://hoangthanhthanglong.vn/en/hanoi-flag-tower/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nhìn qua một vòm tối, thân cột cờ hiện trên nền trời. Khoét cửa sổ khung cảnh trên tấm cổng tiền cảnh.",
+    "palette": [
+      "#F7F7F7",
+      "#0A0705",
+      "#251B17",
+      "#110D0A",
+      "#6E6660"
+    ]
+  },
+  {
+    "id": "tower2",
+    "category": "Di sản",
+    "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+    "title": "Ánh ngược biến cột cờ thành bóng đứng trên tường ngang",
+    "url": "https://hoangthanhthanglong.vn/wp-content/uploads/2023/05/co-co-ha-noi-2.jpg",
+    "contextUrl": "https://hoangthanhthanglong.vn/en/hanoi-flag-tower/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Ánh ngược biến cột cờ thành bóng đứng trên tường ngang. Dùng góc này để thử độ nhận diện qua đường viền.",
+    "palette": [
+      "#DBDBDC",
+      "#080908",
+      "#C0C0C1",
+      "#141512",
+      "#4E4C4B"
+    ]
+  },
+  {
+    "id": "doan0",
+    "category": "Di sản",
+    "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+    "title": "doanmon1",
+    "url": "https://hoangthanhthanglong.vn/en/wp-content/uploads/sites/2/2013/08/doanmon1.jpg",
+    "contextUrl": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Đoan Môn nhìn chính diện có dãy lỗ vòm trên nền thành và vọng lâu màu vàng. Giữ thứ bậc sáng tối giữa hai tầng.",
+    "palette": [
+      "#D7DFF0",
+      "#45581D",
+      "#585B40",
+      "#36392D",
+      "#9CA399"
+    ]
+  },
+  {
+    "id": "doan1",
+    "category": "Di sản",
+    "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+    "title": "doanmon2",
+    "url": "https://hoangthanhthanglong.vn/en/wp-content/uploads/sites/2/2013/08/doanmon2.jpg",
+    "contextUrl": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Nhìn nghiêng sát chân tường thấy vòm dày và có chiều sâu. Lót một miếng bìa sẫm phía trong ô cổng.",
+    "palette": [
+      "#565445",
+      "#2E2B21",
+      "#CCAF81",
+      "#8C8062",
+      "#C6D5D8"
+    ]
+  },
+  {
+    "id": "doan2",
+    "category": "Di sản",
+    "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+    "title": "doanmon3",
+    "url": "https://hoangthanhthanglong.vn/en/wp-content/uploads/sites/2/2013/08/doanmon3.jpg",
+    "contextUrl": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+    "rights": "Quyền thuộc chủ sở hữu. Chỉ nghiên cứu.",
+    "observed": "2026-11-30",
+    "note": "Góc chéo cho thấy ba khoảng mở cùng lớp sân. Đặt bóng tiếp xúc gọn ở chân tường.",
+    "palette": [
+      "#84816C",
+      "#B3B0A5",
+      "#33332B",
+      "#BADDFB",
+      "#E9EDEC"
+    ]
+  },
+  {
+    "id": "C74",
+    "category": "Mặt hồ",
+    "publisher": "Jakub Hałun",
+    "title": "Turtle Tower, Hanoi, Vietnam, 20240204 1318 5757.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Turtle_Tower,_Hanoi,_Vietnam,_20240204_1318_5757.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Turtle_Tower,_Hanoi,_Vietnam,_20240204_1318_5757.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Tháp Rùa chồng các hàng vòm trên dải cỏ thấp. Độ cao bệ đảo nhỏ hơn rõ rệt so với các tầng tháp.",
+    "palette": [
+      "#737C51",
+      "#3B4237",
+      "#5D644F",
+      "#7F8759",
+      "#9AA46E"
+    ]
+  },
+  {
+    "id": "C75",
+    "category": "Mặt hồ",
+    "publisher": "Jakub Hałun",
+    "title": "Turtle Tower, Hanoi, Vietnam, 20240123 1422 3347.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Turtle_Tower,_Hanoi,_Vietnam,_20240123_1422_3347.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Turtle_Tower,_Hanoi,_Vietnam,_20240123_1422_3347.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Bóng cây xa làm vòm tháp đậm ở mép trong. Đẩy tán gần sang hai bên vào khung mở.",
+    "palette": [
+      "#494E42",
+      "#2F3530",
+      "#686B59",
+      "#E1DDD3",
+      "#A1A489"
+    ]
+  },
+  {
+    "id": "C76",
+    "category": "Mặt hồ",
+    "publisher": "P. Hughes",
+    "title": "Hanoi - Turtle Tower (Tháp Rùa), Hoàn Kiếm Lake.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Hanoi_-_Turtle_Tower_(Th%C3%A1p_R%C3%B9a),_Ho%C3%A0n_Ki%E1%BA%BFm_Lake.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Hanoi_-_Turtle_Tower_(Th%C3%A1p_R%C3%B9a),_Ho%C3%A0n_Ki%E1%BA%BFm_Lake.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Nhìn từ xa, tháp và bóng nước ở dưới dải nhà ngang. Chừa nền sạch ngay sau đỉnh tháp.",
+    "palette": [
+      "#2C3331",
+      "#B1B8C5",
+      "#575B53",
+      "#999A9B",
+      "#C7CAD4"
+    ]
+  },
+  {
+    "id": "C77",
+    "category": "Mặt hồ",
+    "publisher": "Jakub Hałun",
+    "title": "Musical group on The Huc Bridge in Hanoi, 20240123 1402 3331.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Musical_group_on_The_Huc_Bridge_in_Hanoi,_20240123_1402_3331.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Musical_group_on_The_Huc_Bridge_in_Hanoi,_20240123_1402_3331.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Lan can cầu Thê Húc chạy theo hai đường hội tụ. Cho bề rộng lối đi đủ giữ nhân vật trong khoảng giữa.",
+    "palette": [
+      "#202712",
+      "#645C3A",
+      "#592E1D",
+      "#CFBAA8",
+      "#9B8B6D"
+    ]
+  },
+  {
+    "id": "C78",
+    "category": "Mặt hồ",
+    "publisher": "Jakub Hałun",
+    "title": "Huc Bridge in Hanoi, Vietnam, 20240204 1301 5726.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Huc_Bridge_in_Hanoi,_Vietnam,_20240204_1301_5726.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Huc_Bridge_in_Hanoi,_Vietnam,_20240204_1301_5726.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Sắc đỏ của cầu dẫn đến cổng sáng trong tán xanh. Tạo điểm đến có màu và hình khác cầu.",
+    "palette": [
+      "#726B3D",
+      "#49351D",
+      "#9B955A",
+      "#B4B37E",
+      "#CED1A8"
+    ]
+  },
+  {
+    "id": "C79",
+    "category": "Mặt hồ",
+    "publisher": "josh jackson",
+    "title": "Thê Húc bridge with flags.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Th%C3%AA_H%C3%BAc_bridge_with_flags.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Th%C3%AA_H%C3%BAc_bridge_with_flags.jpg",
+    "rights": "CC BY 2.0",
+    "observed": "2026-11-30",
+    "note": "Nhìn ngang thấy các trụ và đường chéo của tay vịn trên sóng nước. Giản họa mặt nước quanh chân trụ.",
+    "palette": [
+      "#4C4F32",
+      "#999483",
+      "#8A443F",
+      "#D9D6D9",
+      "#FCFBFC"
+    ]
+  },
+  {
+    "id": "C81",
+    "category": "Di sản",
+    "publisher": "Buileducanh ( thảo luận )",
+    "title": "O Quan Chuong 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:O_Quan_Chuong_2.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:O_Quan_Chuong_2.jpg",
+    "rights": "CC BY-SA 3.0",
+    "observed": "2026-11-30",
+    "note": "Ô Quan Chưởng có cửa giữa rộng xuyên qua khối gạch dày. Tạo một bóng vòm sắc ở tầm mắt người đi bộ.",
+    "palette": [
+      "#8C8990",
+      "#DDDADB",
+      "#413A3C",
+      "#626164",
+      "#766D72"
+    ]
+  },
+  {
+    "id": "C82",
+    "category": "Di sản",
+    "publisher": "lienyuan lee",
+    "title": "東河門 Cua o Quan Chuong - panoramio.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B2%B3%E9%96%80_Cua_o_Quan_Chuong_-_panoramio.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B2%B3%E9%96%80_Cua_o_Quan_Chuong_-_panoramio.jpg",
+    "rights": "CC BY 3.0",
+    "observed": "2026-11-30",
+    "note": "Cổng nhìn từ chéo lộ ngách nhỏ bên cửa chính và mảng gạch cũ. Giữ kích thước khác nhau giữa các cửa.",
+    "palette": [
+      "#505B63",
+      "#1A1F2C",
+      "#829295",
+      "#ADC0C0",
+      "#D7D7D5"
+    ]
+  },
+  {
+    "id": "C83",
+    "category": "Cầu",
+    "publisher": "Quangpraha",
+    "title": "Long-bien-bridge-3371617.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Long-bien-bridge-3371617.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Long-bien-bridge-3371617.jpg",
+    "rights": "CC0",
+    "observed": "2026-11-30",
+    "note": "Hàng đinh tán và đường ray tạo phối cảnh hẹp giữa giàn thép. Gợi đinh bằng mực in, giàn bằng dải cắt.",
+    "palette": [
+      "#261E1A",
+      "#65584E",
+      "#95877A",
+      "#AAA6A6",
+      "#D1D1D5"
+    ]
+  },
+  {
+    "id": "C85",
+    "category": "Cầu",
+    "publisher": "David McKelvey from Brisbane, Australia",
+    "title": "Crossing the Long Bien Bridge, Urban Discovery Tour, Hanoi (6914648592).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Crossing_the_Long_Bien_Bridge,_Urban_Discovery_Tour,_Hanoi_(6914648592).jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Crossing_the_Long_Bien_Bridge,_Urban_Discovery_Tour,_Hanoi_(6914648592).jpg",
+    "rights": "CC BY 2.0",
+    "observed": "2026-11-30",
+    "note": "Lan can mắt lưới thấp mở tầm nhìn ra sông. Để khoảng rỗng lớn hơn nét giấy ở lan can.",
+    "palette": [
+      "#B4A18C",
+      "#392A23",
+      "#766559",
+      "#F0EDE9",
+      "#D9D2CC"
+    ]
+  },
+  {
+    "id": "C86",
+    "category": "Đời phố",
+    "publisher": "Jakub Hałun",
+    "title": "Street seller of fingered citrons in Old Town of Hanoi, 20240204 1335 5772.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Street_seller_of_fingered_citrons_in_Old_Town_of_Hanoi,_20240204_1335_5772.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Street_seller_of_fingered_citrons_in_Old_Town_of_Hanoi,_20240204_1335_5772.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Mẹt hàng nằm giữa các xe máy đỗ sát nhau. Đặt một giỏ có màu nổi ở tâm cụm.",
+    "palette": [
+      "#1F1815",
+      "#5C342B",
+      "#7A6B5D",
+      "#908577",
+      "#BAB19B"
+    ]
+  },
+  {
+    "id": "C87",
+    "category": "Đời phố",
+    "publisher": "Richard Mortel from Riyadh, Saudi Arabia",
+    "title": "Old Quarter street scene, Hanoi (1) (38464672752).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_Quarter_street_scene,_Hanoi_(1)_(38464672752).jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Old_Quarter_street_scene,_Hanoi_(1)_(38464672752).jpg",
+    "rights": "CC BY 2.0",
+    "observed": "2026-11-30",
+    "note": "Người ngồi thấp dưới nón lá bên ghế nhựa và mẹt tròn. Tập trung tư thế ở đường lưng cong và hai tay gần mặt hàng.",
+    "palette": [
+      "#665D5D",
+      "#161512",
+      "#B4AEAF",
+      "#393431",
+      "#5F3834"
+    ]
+  },
+  {
+    "id": "C88",
+    "category": "Đời phố",
+    "publisher": "Jakub Hałun",
+    "title": "Old Quarter market, Hanoi, 20240123 1811 3411.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_Quarter_market,_Hanoi,_20240123_1811_3411.jpg",
+    "contextUrl": "https://commons.wikimedia.org/wiki/File:Old_Quarter_market,_Hanoi,_20240123_1811_3411.jpg",
+    "rights": "CC BY 4.0",
+    "observed": "2026-11-30",
+    "note": "Các hàng thấp kéo thành dải theo mép bóng cây. Đặt đồ đậm hơn mặt đường và giữ lối ở giữa.",
+    "palette": [
+      "#12160A",
+      "#594E3D",
+      "#3A2E20",
+      "#7C7058",
+      "#AA9F82"
+    ]
+  }
+]

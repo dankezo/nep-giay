@@ -1,0 +1,3 @@
+# Thêm phong cách
+
+Nhận tên phong cách, nguồn thẩm mỹ có giấy phép, mùa, mood và giới hạn thiết bị. Đọc docs/STYLE_PACK_SPEC.md, gói _placeholder và core/catalog.ts. Dựng một gói mới trong styles với palette, vật liệu, chuyển động và phương pháp vẽ riêng. Ghi cách xử lý mọi loại đối tượng hoặc phương án giản lược trong manifest. Tôn trọng reducedMotion. Chọn cảnh bờ Hồ Gươm đầu tiên, so hai tỷ lệ màn hình. Chạy cùng bộ kiểm thử cả hành trình, chụp lại sáu góc cố định và ghép cạnh bản giấy. Gửi URL có ?style=, bảng ảnh và kết quả đo. Nếu hợp đồng thiếu thông tin, đề xuất thay đổi tương thích có ví dụ trước khi áp dụng.

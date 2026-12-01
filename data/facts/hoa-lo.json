@@ -1,0 +1,179 @@
+{
+  "id": "hoa-lo",
+  "name": {
+    "vi": "Di tích Nhà tù Hỏa Lò",
+    "en": "Hỏa Lò Prison Memorial"
+  },
+  "coords": {
+    "lat": 21.0252778,
+    "lon": 105.8463889,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1359941.json"
+  },
+  "tagline": {
+    "vi": "Tên một làng nghề trong tên nhà tù",
+    "en": "A craft village behind a prison name"
+  },
+  "body": {
+    "vi": "Trước khi có nhà tù, người dân nơi đây làm bếp đất và đồ gốm. Trên đất làng nghề, chính quyền thuộc địa dựng nhà tù mang tên Maison Centrale để giam người cách mạng. Một phần công trình còn lại nay là nơi trưng bày ký ức của tù nhân.",
+    "en": "Before the prison, villagers made earthen stoves and cookware here. The French colonial authorities built Maison Centrale on the village site and imprisoned Vietnamese revolutionaries there. Surviving buildings now house a museum devoted to prisoners’ experiences."
+  },
+  "wow": {
+    "vi": "Dòng chữ Maison Centrale trên cổng là tên nhà tù thời thuộc địa. Tên Hỏa Lò lại giữ ký ức về bếp đất của người làng.",
+    "en": "Maison Centrale on the gate recalls the prison’s colonial name. Hỏa Lò preserves a different memory, that of the village potters and their earthen stoves."
+  },
+  "claims": [
+    {
+      "id": "hoa-lo-body",
+      "text_en": "The French colonial authorities built this prison on the site of a craft village. Vietnamese revolutionaries were imprisoned here.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Sacred Night - Unbroken Vietnamese Spirit: A Prisoner’s Life at Hoa Lo",
+          "url": "https://vietnam.travel/things-to-do/prisoner-life-at-hoa-lo/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nguồn kể lịch sử ngôi làng và việc giam giữ người hoạt động cách mạng.",
+          "matchTerms": [
+            "village",
+            "French",
+            "revolutionaries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoa-lo-wow",
+      "text_en": "Villagers once made earthenware stoves. Their craft lives on in the name Hỏa Lò.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Sacred Night - Unbroken Vietnamese Spirit: A Prisoner’s Life at Hoa Lo",
+          "url": "https://vietnam.travel/things-to-do/prisoner-life-at-hoa-lo/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Tên gọi liên quan nghề làm bếp và đồ gốm của làng.",
+          "matchTerms": [
+            "portable earthen stove",
+            "fire kiln"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoa-lo-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Before the prison, villagers made earthen stoves and cookware here. The French colonial authorities built Maison Centrale on the village site and imprisoned Vietnamese revolutionaries there. Surviving buildings now house a museum devoted to prisoners’ experiences.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Sacred Night - Unbroken Vietnamese Spirit: A Prisoner’s Life at Hoa Lo",
+          "url": "https://vietnam.travel/things-to-do/prisoner-life-at-hoa-lo/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Trước khi có nhà tù, người dân nơi đây làm bếp đất và đồ gốm. Trên đất làng nghề, chính quyền thuộc địa dựng nhà tù mang tên Maison Centrale để giam người cách mạng. Một phần công trình còn lại nay là nơi trưng bày ký ức của tù nhân.",
+          "matchTerms": [
+            "Maison Centrale"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoa-lo-date",
+      "text_en": "1896 · Construction of the prison began on the land of Phụ Khánh, a village of potters and stove makers.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Ban Quản lý Di tích Nhà tù Hỏa Lò · Di tích Nhà tù Hỏa Lò",
+          "publisher": "Ban Quản lý Di tích Nhà tù Hỏa Lò",
+          "url": "https://hoalo.vn/Articles/38/48/qua-trinh-hinh-thanh-va-xay-dung.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1896 · Nhà tù Hỏa Lò khởi công trên đất làng Phụ Khánh, nơi người dân từng làm bếp và đồ gốm.",
+          "matchTerms": [
+            "1896",
+            "Phụ Khánh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoa-lo-event-1",
+      "text_en": "1964–1973 · During the war, part of the prison held captured American airmen.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Thông cáo về cuộc giao lưu Hành trình tìm về ký ức",
+          "publisher": "Ban Quản lý Di tích Nhà tù Hỏa Lò",
+          "url": "https://hoalo.vn/Articles/12/2333/Thong-cao-bao-chi.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1964–1973 · Trong những năm chiến tranh, một phần nhà tù được dùng để giam phi công Mỹ bị bắt.",
+          "matchTerms": [
+            "1964",
+            "1973",
+            "phi công Mỹ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoa-lo-event-2",
+      "text_en": "15.08.2016 · The family of former prisoner Walter Eugene Wilber donated keepsakes to the site. They became part of the exhibition on prisoners’ lives.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Thông cáo về cuộc giao lưu Hành trình tìm về ký ức",
+          "publisher": "Ban Quản lý Di tích Nhà tù Hỏa Lò",
+          "url": "https://hoalo.vn/Articles/12/2333/Thong-cao-bao-chi.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "15.08.2016 · Gia đình cựu tù binh Walter Eugene Wilber trao kỷ vật cho di tích. Những hiện vật ấy được đưa vào trưng bày về đời sống của tù binh.",
+          "matchTerms": [
+            "15/8/2016",
+            "Wilber"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1896",
+    "vi": "Nhà tù Hỏa Lò khởi công trên đất làng Phụ Khánh, nơi người dân từng làm bếp và đồ gốm.",
+    "en": "Construction of the prison began on the land of Phụ Khánh, a village of potters and stove makers."
+  },
+  "milestones": [
+    {
+      "date": "1896",
+      "vi": "Nhà tù Hỏa Lò khởi công trên đất làng Phụ Khánh, nơi người dân từng làm bếp và đồ gốm.",
+      "en": "Construction of the prison began on the land of Phụ Khánh, a village of potters and stove makers.",
+      "claim": "hoa-lo-date"
+    },
+    {
+      "date": "1964–1973",
+      "vi": "Trong những năm chiến tranh, một phần nhà tù được dùng để giam phi công Mỹ bị bắt.",
+      "en": "During the war, part of the prison held captured American airmen.",
+      "claim": "hoa-lo-event-1"
+    },
+    {
+      "date": "15.08.2016",
+      "vi": "Gia đình cựu tù binh Walter Eugene Wilber trao kỷ vật cho di tích. Những hiện vật ấy được đưa vào trưng bày về đời sống của tù binh.",
+      "en": "The family of former prisoner Walter Eugene Wilber donated keepsakes to the site. They became part of the exhibition on prisoners’ lives.",
+      "claim": "hoa-lo-event-2"
+    }
+  ]
+}

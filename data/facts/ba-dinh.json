@@ -1,0 +1,165 @@
+{
+  "id": "ba-dinh",
+  "name": {
+    "vi": "Quảng trường Ba Đình",
+    "en": "Ba Đình Square"
+  },
+  "coords": {
+    "lat": 21.03667,
+    "lon": 105.83583,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q2234574.json"
+  },
+  "tagline": {
+    "vi": "Nơi đọc Tuyên ngôn Độc lập",
+    "en": "Where independence was proclaimed"
+  },
+  "body": {
+    "vi": "Ngày 2 tháng 9 năm 1945, tại Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Phía sau khoảng sân rộng là lăng mang tên Người. Quảng trường vẫn có một nhịp sinh hoạt hằng ngày, bắt đầu bằng lễ thượng cờ.",
+    "en": "On 2 September 1945, Hồ Chí Minh read the Declaration of Independence at Ba Đình. His mausoleum stands beyond the broad square. The flag ceremony brings the square to life each morning."
+  },
+  "wow": {
+    "vi": "Nghi lễ thượng cờ buổi sáng và hạ cờ buổi tối diễn ra tại quảng trường.",
+    "en": "The flag is raised here in the morning and lowered in the evening."
+  },
+  "claims": [
+    {
+      "id": "ba-dinh-body",
+      "text_en": "On 2 September 1945, Hồ Chí Minh proclaimed Vietnam’s independence at Ba Đình Square.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Top 10 festivals & holidays in Vietnam",
+          "url": "https://vietnam.travel/things-to-do/top-festivals-vietnam/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nguồn du lịch chính thức ghi ngày và nơi tuyên bố độc lập.",
+          "matchTerms": [
+            "Sept. 2",
+            "1945",
+            "Ba Dinh Square"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ba-dinh-wow",
+      "text_en": "The flag is raised here in the morning and lowered in the evening.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nguồn mô tả hai nghi lễ vào sáng và tối.",
+          "matchTerms": [
+            "Flag-raising",
+            "flag-lowering",
+            "Ba Dinh Square"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ba-dinh-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "On 2 September 1945, Hồ Chí Minh read the Declaration of Independence at Ba Đình. His mausoleum stands beyond the broad square. The flag ceremony brings the square to life each morning.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Ngày 2 tháng 9 năm 1945, tại Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Phía sau khoảng sân rộng là lăng mang tên Người. Quảng trường vẫn có một nhịp sinh hoạt hằng ngày, bắt đầu bằng lễ thượng cờ.",
+          "matchTerms": [
+            "flag"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ba-dinh-date",
+      "text_en": "1973–1975 · Construction of the mausoleum began in 1973. It was inaugurated in 1975, thirty years after the Declaration of Independence was read in the square.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Kho dữ liệu Văn hóa số Quốc gia · Quảng trường Ba Đình",
+          "publisher": "Kho dữ liệu Văn hóa số Quốc gia",
+          "url": "https://dt.gov.vn/data/lang-chu-tich-ho-chi-minh",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1973–1975 · Lăng Chủ tịch Hồ Chí Minh khởi công năm 1973 và khánh thành năm 1975, ba thập niên sau ngày Tuyên ngôn Độc lập được đọc ở quảng trường.",
+          "matchTerms": [
+            "1973",
+            "1975"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ba-dinh-event-1",
+      "text_en": "1970 · Design proposals for the mausoleum went on display so the public could comment before construction.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Lăng Chủ tịch Hồ Chí Minh, nơi hội tụ tình cảm và niềm tin của nhân dân cả nước",
+          "publisher": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/lang-chu-tich-ho-chi-minh-noi-hoi-tu-tinh-cam-va-niem-tin-cua-nhan-dan-ca-nuoc-post502946.html",
+          "tier": 2,
+          "accessed": "2026-12-01",
+          "evidence": "1970 · Các phương án thiết kế Lăng được trưng bày để người dân góp ý trước khi xây dựng.",
+          "matchTerms": [
+            "1970",
+            "phương án",
+            "lấy ý kiến"
+          ]
+        },
+        {
+          "title": "Lăng Chủ tịch Hồ Chí Minh",
+          "publisher": "Cơ sở dữ liệu văn hóa",
+          "url": "https://dt.gov.vn/data/lang-chu-tich-ho-chi-minh",
+          "tier": 2,
+          "accessed": "2026-12-01",
+          "evidence": "1970 · Các phương án thiết kế Lăng được trưng bày để người dân góp ý trước khi xây dựng.",
+          "matchTerms": [
+            "1970",
+            "trưng bày"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1973–1975",
+    "vi": "Lăng Chủ tịch Hồ Chí Minh khởi công năm 1973 và khánh thành năm 1975, ba thập niên sau ngày Tuyên ngôn Độc lập được đọc ở quảng trường.",
+    "en": "Construction of the mausoleum began in 1973. It was inaugurated in 1975, thirty years after the Declaration of Independence was read in the square."
+  },
+  "milestones": [
+    {
+      "date": "1970",
+      "vi": "Các phương án thiết kế Lăng được trưng bày để người dân góp ý trước khi xây dựng.",
+      "en": "Design proposals for the mausoleum went on display so the public could comment before construction.",
+      "claim": "ba-dinh-event-1"
+    },
+    {
+      "date": "1973–1975",
+      "vi": "Lăng Chủ tịch Hồ Chí Minh khởi công năm 1973 và khánh thành năm 1975, ba thập niên sau ngày Tuyên ngôn Độc lập được đọc ở quảng trường.",
+      "en": "Construction of the mausoleum began in 1973. It was inaugurated in 1975, thirty years after the Declaration of Independence was read in the square.",
+      "claim": "ba-dinh-date"
+    }
+  ]
+}

@@ -1,0 +1,731 @@
+{
+  "units": "Kích thước là đơn vị sa bàn. Mô hình Hàng Đào đo một nhà đại diện. Chiều sâu cầu Long Biên là chiều dài tim cầu đã dựng. Khoảng cách tuyến tính bằng mét OSM.",
+  "surveyNodes": 294,
+  "surveyEdges": 309,
+  "displayNodes": 302,
+  "displayEdges": 317,
+  "alleys": 68,
+  "courts": 22,
+  "blockedEdges": 0,
+  "sites": [
+    {
+      "id": "thap-rua",
+      "name": "Tháp Rùa",
+      "description": "Trên đảo giữa hồ, nhận dấu ở bờ tây. Nhìn qua mặt nước để thấy các tầng và nhịp vòm.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Turtle_Tower,_Hanoi,_Vietnam,_20240204_1318_5757.jpg",
+        "https://commons.wikimedia.org/wiki/File:Turtle_Tower,_Hanoi,_Vietnam,_20240123_1422_3347.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.02785,
+        "lon": 105.8523,
+        "coordsSource": "https://hohoankiem.org/xac-dinh-toa-do-thap-rua-t386/"
+      },
+      "surveyedStamp": {
+        "lat": 21.027897,
+        "lon": 105.851162
+      },
+      "center": {
+        "x": 0,
+        "z": 0.278
+      },
+      "stamp": {
+        "x": -5.907,
+        "z": 0.019
+      },
+      "kind": "island",
+      "model": {
+        "width": 5.309,
+        "depth": 3.612,
+        "height": 3.322
+      },
+      "apronDepth": 0,
+      "routeMeters": 77
+    },
+    {
+      "id": "ngoc-son",
+      "name": "Đền Ngọc Sơn",
+      "description": "Qua Tháp Bút và cầu Thê Húc, đi qua cổng vào sân trên đảo. Bậc đá tách sân khỏi mặt hồ.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Musical_group_on_The_Huc_Bridge_in_Hanoi,_20240123_1402_3331.jpg",
+        "https://images.vietnam.travel/inline-images/The%20Huc%20Bridge%20Hoan%20Kiem%20lake_1.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0306944,
+        "lon": 105.8523917,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q3517494.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.030704,
+        "lon": 105.852548
+      },
+      "center": {
+        "x": -2.328,
+        "z": -16.432
+      },
+      "stamp": {
+        "x": -1.015,
+        "z": -16.201
+      },
+      "kind": "island",
+      "model": {
+        "width": 5.461,
+        "depth": 3.933,
+        "height": 2.507
+      },
+      "apronDepth": 0,
+      "routeMeters": 857
+    },
+    {
+      "id": "nha-tho-lon",
+      "name": "Nhà thờ Lớn Hà Nội",
+      "description": "Đường mở ra khoảng sân trước hai tháp chuông. Cửa hoa và vòm nhọn cùng hướng về phía người đến.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/Hanoi%20St%20Joseph%20Cathedral.jpg",
+        "https://commons.wikimedia.org/wiki/File:St_Joseph_Cathedral_Hanoi_2025-10-26.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0286,
+        "lon": 105.849,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1923783.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.028803,
+        "lon": 105.849578
+      },
+      "center": {
+        "x": -47.121,
+        "z": 0.121
+      },
+      "stamp": {
+        "x": -35.583,
+        "z": -4.23
+      },
+      "kind": "court",
+      "model": {
+        "width": 5.765,
+        "depth": 7.558,
+        "height": 6.307
+      },
+      "apronDepth": 2.45,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 2.246,
+        "nearestBank": "hoan-kiem",
+        "bankClearance": 34.752
+      },
+      "routeMeters": 352
+    },
+    {
+      "id": "nha-hat-lon",
+      "name": "Nhà hát Lớn Hà Nội",
+      "description": "Chừa quảng trường trước bậc thềm và hàng cột. Hai cánh nhà và mái xanh nằm sau mặt sảnh.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/Attractions%20Hanoi%20Vietnam%20Tourism-3.jpg",
+        "https://commons.wikimedia.org/wiki/File:Hanoi_-_Opera_House.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0241667,
+        "lon": 105.8577778,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1186043.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.024298,
+        "lon": 105.857272
+      },
+      "center": {
+        "x": 86.994,
+        "z": 45.396
+      },
+      "stamp": {
+        "x": 77.807,
+        "z": 42.848
+      },
+      "kind": "court",
+      "model": {
+        "width": 6.802,
+        "depth": 4.607,
+        "height": 4.718
+      },
+      "apronDepth": 2.2,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 0.049,
+        "nearestBank": "song-hong-1",
+        "bankClearance": 80.513
+      },
+      "routeMeters": 812
+    },
+    {
+      "id": "hang-dao",
+      "name": "Phố Hàng Đào",
+      "description": "Đi giữa hai dãy nhà ống, nhận dấu trên phố. Hai lề có cửa hàng, mái hiên và những cuộn vải.",
+      "references": [
+        "https://hanoionline.vn/dau-an-hang-dao-xua-va-nay-246268792.htm",
+        "https://hanoionline.vn/song-o-pho-hang-dao-246269949.htm"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0325833,
+        "lon": 105.85125,
+        "coordsSource": "https://archive-db.cseas.kyoto-u.ac.jp/hanoidb/E/files/Hanoi%20Places%20of%20Interests%20with%20locations.pdf"
+      },
+      "surveyedStamp": {
+        "lat": 21.033039,
+        "lon": 105.851152
+      },
+      "center": {
+        "x": -10.457,
+        "z": -27.769
+      },
+      "stamp": {
+        "x": -5.957,
+        "z": -28.569
+      },
+      "kind": "street",
+      "model": {
+        "width": 2.387,
+        "depth": 3.648,
+        "height": 3.591
+      },
+      "apronDepth": 0,
+      "routeMeters": 674
+    },
+    {
+      "id": "dong-xuan",
+      "name": "Chợ Đồng Xuân",
+      "description": "Ba vòm mặt chợ hướng ra sân. Hàng quán nằm ở hai bên, chừa đường vào trước mặt tiền.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/shutterstock_331906727.jpg",
+        "https://commons.wikimedia.org/wiki/File:Cho_Dong_Xuan.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.038164,
+        "lon": 105.850031,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1094375.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.037968,
+        "lon": 105.848916
+      },
+      "center": {
+        "x": -16.55,
+        "z": -59.13
+      },
+      "stamp": {
+        "x": -28.126,
+        "z": -56.95
+      },
+      "kind": "court",
+      "model": {
+        "width": 7.206,
+        "depth": 3.657,
+        "height": 3.002
+      },
+      "apronDepth": 3.1,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 1.093,
+        "nearestBank": "song-hong-0",
+        "bankClearance": 34.393
+      },
+      "routeMeters": 1270
+    },
+    {
+      "id": "o-quan-chuong",
+      "name": "Ô Quan Chưởng",
+      "description": "Tim đường qua cửa vòm. Hai bên vọng lâu chừa khoảng cho đường dẫn vào cửa.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:O_Quan_Chuong_2.jpg",
+        "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E6%B2%B3%E9%96%80_Cua_o_Quan_Chuong_-_panoramio.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0373333,
+        "lon": 105.8521111,
+        "coordsSource": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong"
+      },
+      "surveyedStamp": {
+        "lat": 21.037314,
+        "lon": 105.852105
+      },
+      "center": {
+        "x": 4.976,
+        "z": -49.682
+      },
+      "stamp": {
+        "x": 4.976,
+        "z": -49.682
+      },
+      "kind": "gate",
+      "model": {
+        "width": 4.533,
+        "depth": 2.76,
+        "height": 3.91
+      },
+      "apronDepth": 0,
+      "routeMeters": 1327
+    },
+    {
+      "id": "long-bien",
+      "name": "Cầu Long Biên",
+      "description": "Các nhịp giàn lặp theo cầu trên sông Hồng. Điểm nhận dấu nằm trên mặt cầu ở phía bờ Hà Nội.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Long-bien-bridge-3371617.jpg",
+        "https://commons.wikimedia.org/wiki/File:Crossing_the_Long_Bien_Bridge,_Urban_Discovery_Tour,_Hanoi_(6914648592).jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0433333,
+        "lon": 105.8588889,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q2670019.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.04339,
+        "lon": 105.858863
+      },
+      "center": {
+        "x": 34.193,
+        "z": -85.805
+      },
+      "stamp": {
+        "x": 34.058,
+        "z": -86.122
+      },
+      "kind": "bridge",
+      "model": {
+        "width": 1.757,
+        "depth": 79.402,
+        "height": 2.206,
+        "spans": 14
+      },
+      "apronDepth": 0,
+      "routeMeters": 2786
+    },
+    {
+      "id": "doan-mon",
+      "name": "Đoan Môn",
+      "description": "Cụm cửa vòm bằng đá và lầu mái ngói quay về sân trước. Cây, hoa và người dừng ở mép sân.",
+      "references": [
+        "https://hoangthanhthanglong.vn/en/wp-content/uploads/sites/2/2013/08/doanmon1.jpg",
+        "https://hoangthanhthanglong.vn/en/wp-content/uploads/sites/2/2013/08/doanmon2.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.03526,
+        "lon": 105.84025,
+        "coordsSource": "https://mapcarta.com/W696389268"
+      },
+      "surveyedStamp": {
+        "lat": 21.035112,
+        "lon": 105.840241
+      },
+      "center": {
+        "x": -109.712,
+        "z": -46.871
+      },
+      "stamp": {
+        "x": -111.028,
+        "z": -40.099
+      },
+      "kind": "court",
+      "model": {
+        "width": 6.919,
+        "depth": 2.967,
+        "height": 4.866
+      },
+      "apronDepth": 3.6,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 8.285,
+        "nearestBank": "truc-bach",
+        "bankClearance": 37.415
+      },
+      "routeMeters": 3368
+    },
+    {
+      "id": "van-mieu",
+      "name": "Văn Miếu – Quốc Tử Giám",
+      "description": "Lối gạch giữa hai vạt cây dẫn đến Khuê Văn Các. Bốn trụ đỡ gác đỏ có cửa tròn và mái kép.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/shutterstock_1261005805_0.jpg",
+        "https://images.vietnam.travel/inline-images/shutterstock_589742027_0.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.028611,
+        "lon": 105.835556,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1202019.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.027071,
+        "lon": 105.836027
+      },
+      "center": {
+        "x": -135.021,
+        "z": -5.993
+      },
+      "stamp": {
+        "x": -132.901,
+        "z": 4.607
+      },
+      "kind": "court",
+      "model": {
+        "width": 4.109,
+        "depth": 3.597,
+        "height": 5.199
+      },
+      "apronDepth": 5.45,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 0.4,
+        "nearestBank": "ho-tay",
+        "bankClearance": 79.52
+      },
+      "routeMeters": 2439
+    },
+    {
+      "id": "chua-mot-cot",
+      "name": "Chùa Một Cột",
+      "description": "Bậc thang dẫn từ sân qua mép ao tới Liên Hoa Đài. Mặt nước để lộ trụ đỡ dưới sàn.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/One%20Pillar%20Pagoda%20Hanoi.jpg",
+        "https://commons.wikimedia.org/wiki/File:Chua_mot_cot_2.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0358845,
+        "lon": 105.833631,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1186292.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.035905,
+        "lon": 105.833736
+      },
+      "center": {
+        "x": -157.15,
+        "z": -42.247
+      },
+      "stamp": {
+        "x": -150.122,
+        "z": -41.008
+      },
+      "kind": "court",
+      "model": {
+        "width": 5.063,
+        "depth": 5.375,
+        "height": 4.227
+      },
+      "apronDepth": 2.85,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 1.837,
+        "nearestBank": "ho-tay",
+        "bankClearance": 37.451
+      },
+      "routeMeters": 3365
+    },
+    {
+      "id": "ba-dinh",
+      "name": "Quảng trường Ba Đình",
+      "description": "Lưới ô cỏ, trục cờ và khoảng đi bộ phía trước Lăng tách khỏi nhà dân.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/shutterstock_2192245481_0.jpg",
+        "https://images.vietnam.travel/inline-images/Ho%20Chi%20Minh%20Mausoleum.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.03667,
+        "lon": 105.83583,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q2234574.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.036779,
+        "lon": 105.835554
+      },
+      "center": {
+        "x": -141.756,
+        "z": -48.926
+      },
+      "stamp": {
+        "x": -131.256,
+        "z": -50.726
+      },
+      "kind": "court",
+      "model": {
+        "width": 5.732,
+        "depth": 3.871,
+        "height": 3.817
+      },
+      "apronDepth": 5.4,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 3.843,
+        "nearestBank": "ho-tay",
+        "bankClearance": 32.693
+      },
+      "routeMeters": 3778
+    },
+    {
+      "id": "hoa-lo",
+      "name": "Di tích Nhà tù Hỏa Lò",
+      "description": "Đặt cổng vào trên trục sân hẹp. Hai cánh tường màu vàng tiếp nối từ khối cổng.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/hn5.png",
+        "https://images.vietnam.travel/inline-images/316107533_1077676276201255_3274535126941273775_n.jpeg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0252778,
+        "lon": 105.8463889,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1359941.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.024861,
+        "lon": 105.846485
+      },
+      "center": {
+        "x": -84.669,
+        "z": 35.677
+      },
+      "stamp": {
+        "x": -78.625,
+        "z": 31.121
+      },
+      "kind": "court",
+      "model": {
+        "width": 5.886,
+        "depth": 2.121,
+        "height": 3.04
+      },
+      "apronDepth": 1,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 1.301,
+        "nearestBank": "hoan-kiem",
+        "bankClearance": 81.773
+      },
+      "routeMeters": 1035
+    },
+    {
+      "id": "tran-quoc",
+      "name": "Chùa Trấn Quốc",
+      "description": "Bảo tháp nhiều tầng dựng ở mép Hồ Tây. Lối từ phía đường đi vào khoảng sân cạnh chùa.",
+      "references": [
+        "https://cdn.hanoigo.com.vn/cdn-cgi/image/width=1920,quality=85,format=auto,fit=scale-down/portal/locations/20261003/WH3smbNpDjbuUNg0hESftrrBvHF3/1790999808599-image.png",
+        "https://commons.wikimedia.org/wiki/File:Tran_Quoc_Pagoda%2C_Hanoi%2C_Vietnam%2C_20240123_1212_3310.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0479,
+        "lon": 105.837,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q864770.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.047845,
+        "lon": 105.837041
+      },
+      "center": {
+        "x": -132.035,
+        "z": -110.734
+      },
+      "stamp": {
+        "x": -127.636,
+        "z": -110.888
+      },
+      "kind": "shore",
+      "model": {
+        "width": 4.174,
+        "depth": 3.211,
+        "height": 5.973
+      },
+      "apronDepth": 2.7,
+      "routeMeters": 3533
+    },
+    {
+      "id": "phu-tay-ho",
+      "name": "Phủ Tây Hồ",
+      "description": "Chừa khoảng sân ở đầu bán đảo, mặt nước bao quanh phía sau các nếp mái.",
+      "references": [
+        "https://commons.wikimedia.org/wiki/File:Ph%E1%BB%A7_T%C3%A2y_H%E1%BB%93.jpg",
+        "https://commons.wikimedia.org/wiki/File:Phu_Tay_Ho_in_2015_09.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.05556,
+        "lon": 105.81972,
+        "coordsSource": "https://mapcarta.com/W941901613"
+      },
+      "surveyedStamp": {
+        "lat": 21.055937,
+        "lon": 105.820017
+      },
+      "center": {
+        "x": -219.185,
+        "z": -152.06
+      },
+      "stamp": {
+        "x": -215.981,
+        "z": -155.878
+      },
+      "kind": "shore",
+      "model": {
+        "width": 5.417,
+        "depth": 3.611,
+        "height": 3.232
+      },
+      "apronDepth": 3.1,
+      "routeMeters": 6900
+    },
+    {
+      "id": "my-thuat",
+      "name": "Bảo tàng Mỹ thuật Việt Nam",
+      "description": "Bậc vào sân hướng tới sảnh nhô ra giữa hai dãy cửa chớp và mái ngói.",
+      "references": [
+        "https://images.vietnam.travel/inline-images/anh-truoc-mat-bao-tang.c767f73chon.jpg",
+        "https://commons.wikimedia.org/wiki/File:C%C6%A1_s%E1%BB%9F_1_c%E1%BB%A7a_B%E1%BA%A3o_t%C3%A0ng_M%E1%BB%B9_thu%E1%BA%ADt_Vi%E1%BB%87t_Nam.png"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0306,
+        "lon": 105.837,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q3654706.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.030182,
+        "lon": 105.836888
+      },
+      "center": {
+        "x": -126.606,
+        "z": -21.508
+      },
+      "stamp": {
+        "x": -128.433,
+        "z": -12.689
+      },
+      "kind": "court",
+      "model": {
+        "width": 6.524,
+        "depth": 3.112,
+        "height": 3.899
+      },
+      "apronDepth": 3.1,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 0.7,
+        "nearestBank": "truc-bach",
+        "bankClearance": 63.993
+      },
+      "routeMeters": 2407
+    },
+    {
+      "id": "lich-su",
+      "name": "Bảo tàng Lịch sử Quốc gia",
+      "description": "Hai cánh nhà thấp nhường tầm nhìn cho khối sảnh mái bát giác xếp tầng.",
+      "references": [
+        "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/1.jpg",
+        "https://baotanglichsu.vn/DataFiles/Uploaded/image/data%20Hung/thang%208%20nam%202014/bao%20tang%20lich%20su%20quoc%20gia%20an%20tuong%20kien%20truc%20phap/3.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.0247222,
+        "lon": 105.8597222,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q5370414.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.024432,
+        "lon": 105.859136
+      },
+      "center": {
+        "x": 121.888,
+        "z": 38.483
+      },
+      "stamp": {
+        "x": 113.303,
+        "z": 39.385
+      },
+      "kind": "court",
+      "model": {
+        "width": 7.294,
+        "depth": 3.728,
+        "height": 4.929
+      },
+      "apronDepth": 4.1,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 2.491,
+        "nearestBank": "song-hong-1",
+        "bankClearance": 86.075
+      },
+      "routeMeters": 1026
+    },
+    {
+      "id": "cot-co",
+      "name": "Cột cờ Hà Nội",
+      "description": "Ba lớp đế, thân tháp nhiều cạnh và cán cờ đọc được từ đường vào sân.",
+      "references": [
+        "https://hoangthanhthanglong.vn/wp-content/uploads/2023/05/co-co-ha-noi-1.jpg",
+        "https://hoangthanhthanglong.vn/wp-content/uploads/2023/05/co-co-ha-noi-3.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.032558,
+        "lon": 105.839772,
+        "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q864752.json"
+      },
+      "surveyedStamp": {
+        "lat": 21.031995,
+        "lon": 105.839809
+      },
+      "center": {
+        "x": -108.466,
+        "z": -32.93
+      },
+      "stamp": {
+        "x": -113.271,
+        "z": -22.769
+      },
+      "kind": "court",
+      "model": {
+        "width": 3.11,
+        "depth": 3.27,
+        "height": 5.653
+      },
+      "apronDepth": 3.1,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 0.7,
+        "nearestBank": "truc-bach",
+        "bankClearance": 51.155
+      },
+      "routeMeters": 2881
+    },
+    {
+      "id": "pho-duong-tau",
+      "name": "Phố đường tàu",
+      "description": "Nhìn qua lan can sân quan sát vào đường ray giữa hai khối phố. Đầu máy và toa xe đi qua theo chu kỳ của sa bàn.",
+      "references": [
+        "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+        "https://commons.wikimedia.org/wiki/File:Train_Street%2C_Hanoi.jpg"
+      ],
+      "landmarkCoordinates": {
+        "lat": 21.030116,
+        "lon": 105.844107,
+        "coordsSource": "https://commons.wikimedia.org/wiki/File:Train_Street,_Hanoi.jpg"
+      },
+      "surveyedStamp": {
+        "lat": 21.03015,
+        "lon": 105.844074
+      },
+      "center": {
+        "x": -95.089,
+        "z": -21.264
+      },
+      "stamp": {
+        "x": -92.361,
+        "z": -16.779
+      },
+      "kind": "court",
+      "model": {
+        "width": 13.96,
+        "depth": 3.223,
+        "height": 3.09
+      },
+      "apronDepth": 2.95,
+      "parcel": {
+        "housesOnParcel": 0,
+        "roadClearance": 0.4,
+        "nearestBank": "truc-bach",
+        "bankClearance": 62.261
+      },
+      "routeMeters": 1789
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "van-mieu",
+  "name": {
+    "vi": "Văn Miếu – Quốc Tử Giám",
+    "en": "Temple of Literature"
+  },
+  "coords": {
+    "lat": 21.028611,
+    "lon": 105.835556,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1202019.json"
+  },
+  "tagline": {
+    "vi": "Bia đá trên lưng rùa",
+    "en": "Stone tablets on tortoises"
+  },
+  "body": {
+    "vi": "Văn Miếu là nơi thờ Khổng Tử, gắn với truyền thống đào tạo nho sĩ của Quốc Tử Giám. Bên giếng Thiên Quang, bia đá ghi lại các kỳ thi và tên người đỗ tiến sĩ. Những con rùa đội bia giữ ký ức khoa cử ngay giữa khu vườn.",
+    "en": "The Temple of Literature honours Confucius and shares its grounds with the old academy that trained scholars. Beside Thiên Quang Well, stone stelae record examinations and the names of successful doctoral candidates. Each rests on a stone tortoise in the garden."
+  },
+  "wow": {
+    "vi": "Trong truyền thống Việt Nam, rùa tượng trưng cho sự trường thọ.",
+    "en": "In Vietnamese tradition the tortoise stands for longevity."
+  },
+  "claims": [
+    {
+      "id": "van-mieu-body",
+      "text_en": "Beside Thiên Quang Well, stone tortoises carry tablets recording the imperial examinations.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Six heritage sites that capture the story and spirit of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài viết đặt giếng và bia rùa cùng sân, giải thích bia ghi khoa thi.",
+          "matchTerms": [
+            "Thien Quang Well",
+            "stone tortoises",
+            "exams"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van-mieu-wow",
+      "text_en": "In Vietnamese tradition the tortoise stands for longevity.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Six heritage sites that capture the story and spirit of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Rùa được giải thích là biểu tượng của trường thọ.",
+          "matchTerms": [
+            "tortoise",
+            "longevity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van-mieu-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "The Temple of Literature honours Confucius and shares its grounds with the old academy that trained scholars. Beside Thiên Quang Well, stone stelae record examinations and the names of successful doctoral candidates. Each rests on a stone tortoise in the garden.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Six heritage sites that capture the story and spirit of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Văn Miếu là nơi thờ Khổng Tử, gắn với truyền thống đào tạo nho sĩ của Quốc Tử Giám. Bên giếng Thiên Quang, bia đá ghi lại các kỳ thi và tên người đỗ tiến sĩ. Những con rùa đội bia giữ ký ức khoa cử ngay giữa khu vườn.",
+          "matchTerms": [
+            "Confucius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van-mieu-date",
+      "text_en": "1070 · Emperor Lý Thánh Tông founded the Temple of Literature to honour Confucius and other Confucian sages.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "UBND Thành phố Hà Nội · Văn Miếu – Quốc Tử Giám",
+          "publisher": "UBND Thành phố Hà Nội",
+          "url": "https://hanoi.gov.vn/tin-tuc-su-kien-noi-bat/di-san-nghin-nam-tren-dat-thang-long-ha-noi-40002840817.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1070 · Vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc tiên thánh của Nho giáo.",
+          "matchTerms": [
+            "1070",
+            "Lý Thánh Tông"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van-mieu-event-1",
+      "text_en": "1076 · King Lý Nhân Tông founded the Imperial Academy beside the Temple of Literature, bringing teaching and the commemoration of scholars together.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "UBND Thành phố Hà Nội · Văn Miếu – Quốc Tử Giám",
+          "publisher": "UBND Thành phố Hà Nội",
+          "url": "https://hanoi.gov.vn/tin-tuc-su-kien-noi-bat/di-san-nghin-nam-tren-dat-thang-long-ha-noi-40002840817.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1076 · Vua Lý Nhân Tông cho lập Quốc Tử Giám cạnh Văn Miếu. Từ đây, việc thờ các bậc hiền triết gắn với việc đào tạo người học.",
+          "matchTerms": [
+            "1076",
+            "Lý Nhân Tông"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1070",
+    "vi": "Vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc tiên thánh của Nho giáo.",
+    "en": "Emperor Lý Thánh Tông founded the Temple of Literature to honour Confucius and other Confucian sages."
+  },
+  "milestones": [
+    {
+      "date": "1070",
+      "vi": "Vua Lý Thánh Tông cho dựng Văn Miếu để thờ Khổng Tử và các bậc tiên thánh của Nho giáo.",
+      "en": "Emperor Lý Thánh Tông founded the Temple of Literature to honour Confucius and other Confucian sages.",
+      "claim": "van-mieu-date"
+    },
+    {
+      "date": "1076",
+      "vi": "Vua Lý Nhân Tông cho lập Quốc Tử Giám cạnh Văn Miếu. Từ đây, việc thờ các bậc hiền triết gắn với việc đào tạo người học.",
+      "en": "King Lý Nhân Tông founded the Imperial Academy beside the Temple of Literature, bringing teaching and the commemoration of scholars together.",
+      "claim": "van-mieu-event-1"
+    }
+  ]
+}

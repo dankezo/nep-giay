@@ -1,0 +1,152 @@
+{
+  "id": "dong-xuan",
+  "name": {
+    "vi": "Chợ Đồng Xuân",
+    "en": "Đồng Xuân Market"
+  },
+  "coords": {
+    "lat": 21.038164,
+    "lon": 105.850031,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1094375.json"
+  },
+  "tagline": {
+    "vi": "Một khu chợ tràn ra những ngõ nhỏ",
+    "en": "A market that spills into the lanes"
+  },
+  "body": {
+    "vi": "Chợ Đồng Xuân gom nhiều ngành hàng bán buôn giữa khu phố vốn quen gọi tên phố theo từng món hàng. Vải, giày dép và quần áo nối tiếp nhau trong nhà chợ. Hàng hóa còn tràn ra những ngõ nhỏ, nơi người mua tìm cả chăn đệm lẫn đồ thủy tinh.",
+    "en": "Đồng Xuân brings many wholesale trades under one roof in the Old Quarter, where neighbouring streets traditionally specialised in individual wares. Cloth, shoes and clothes fill the market halls. Trade continues in the alleys, where shoppers can find bedding and glassware."
+  },
+  "wow": {
+    "vi": "Đi hết nhà chợ vẫn chưa hết chợ. Những ngõ bên cạnh còn bán cả đồ thủy tinh.",
+    "en": "The market continues beyond the hall. Glassware is among the goods sold in the surrounding lanes."
+  },
+  "claims": [
+    {
+      "id": "dong-xuan-body",
+      "text_en": "In the Old Quarter, Đồng Xuân wholesalers trade in textiles, shoes and other goods.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài viết xác định vị trí và các nhóm hàng bán buôn.",
+          "matchTerms": [
+            "Dong Xuan Market",
+            "wholesale",
+            "fabric",
+            "shoes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dong-xuan-wow",
+      "text_en": "The market continues beyond the hall. Glassware is among the goods sold in the surrounding lanes.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Các ngõ quanh chợ có quầy bán đồ thủy tinh.",
+          "matchTerms": [
+            "alleys",
+            "glassware"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dong-xuan-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Đồng Xuân brings many wholesale trades under one roof in the Old Quarter, where neighbouring streets traditionally specialised in individual wares. Cloth, shoes and clothes fill the market halls. Trade continues in the alleys, where shoppers can find bedding and glassware.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Chợ Đồng Xuân gom nhiều ngành hàng bán buôn giữa khu phố vốn quen gọi tên phố theo từng món hàng. Vải, giày dép và quần áo nối tiếp nhau trong nhà chợ. Hàng hóa còn tràn ra những ngõ nhỏ, nơi người mua tìm cả chăn đệm lẫn đồ thủy tinh.",
+          "matchTerms": [
+            "bedding"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dong-xuan-date",
+      "text_en": "1889 · Đồng Xuân Market was built near the old Cầu Đông market and the Red River landing.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Chợ Đồng Xuân",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/cho-dong-xuan",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1889 · Chợ Đồng Xuân được xây gần chợ Cầu Đông cũ và bến sông Hồng.",
+          "matchTerms": [
+            "1889",
+            "Cầu Đông"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dong-xuan-event-1",
+      "text_en": "1804 · As the citadel was rebuilt, Governor Nguyễn Văn Thành established a market by its east gate, near Đồng Xuân ward.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Chợ Đồng Xuân",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/cho-dong-xuan",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1804 · Khi xây lại thành Thăng Long, Tổng trấn Nguyễn Văn Thành cho lập chợ bên cửa Đông, gần phường Đồng Xuân.",
+          "matchTerms": [
+            "1804",
+            "Nguyễn Văn Thành"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1889",
+    "vi": "Chợ Đồng Xuân được xây gần chợ Cầu Đông cũ và bến sông Hồng.",
+    "en": "Đồng Xuân Market was built near the old Cầu Đông market and the Red River landing."
+  },
+  "milestones": [
+    {
+      "date": "1804",
+      "vi": "Khi xây lại thành Thăng Long, Tổng trấn Nguyễn Văn Thành cho lập chợ bên cửa Đông, gần phường Đồng Xuân.",
+      "en": "As the citadel was rebuilt, Governor Nguyễn Văn Thành established a market by its east gate, near Đồng Xuân ward.",
+      "claim": "dong-xuan-event-1"
+    },
+    {
+      "date": "1889",
+      "vi": "Chợ Đồng Xuân được xây gần chợ Cầu Đông cũ và bến sông Hồng.",
+      "en": "Đồng Xuân Market was built near the old Cầu Đông market and the Red River landing.",
+      "claim": "dong-xuan-date"
+    }
+  ]
+}

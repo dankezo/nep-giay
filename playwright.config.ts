@@ -1,0 +1,2 @@
+const port=Number(process.env.PLAY_PORT||4179),baseURL='http://127.0.0.1:'+port;
+import {defineConfig} from '@playwright/test';export default defineConfig({testDir:'./tests/e2e',timeout:240000,expect:{timeout:10000},fullyParallel:false,workers:1,reporter:'list',use:{baseURL,viewport:{width:1365,height:900},launchOptions:{channel:process.env.PW_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader','--no-sandbox']}},webServer:{command:'npm run build:review && npm run preview:review -- --port '+port+' --strictPort',url:baseURL,reuseExistingServer:true,timeout:120000}});

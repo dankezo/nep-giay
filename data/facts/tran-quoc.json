@@ -1,0 +1,173 @@
+{
+  "id": "tran-quoc",
+  "name": {
+    "vi": "Chùa Trấn Quốc",
+    "en": "Trấn Quốc Pagoda"
+  },
+  "coords": {
+    "lat": 21.0479,
+    "lon": 105.837,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q864770.json"
+  },
+  "tagline": {
+    "vi": "Bảo tháp bên Hồ Tây",
+    "en": "A stupa by West Lake"
+  },
+  "body": {
+    "vi": "Trấn Quốc nằm trên một đảo nhỏ ở phía đông Hồ Tây. Chùa từng mang tên Khai Quốc trước khi đổi thành Trấn Quốc dưới triều Lê. Từ bờ, hãy nhìn các tầng bảo tháp xếp dần lên cao. Trong sân còn có cây bồ đề do Tổng thống Ấn Độ tặng.",
+    "en": "Trấn Quốc stands on a small island on the eastern side of West Lake. Once called Khai Quốc, the pagoda received its present name under the Lê dynasty. Its tiered stupa rises above the water, and a bodhi tree given by India’s president grows in the grounds."
+  },
+  "wow": {
+    "vi": "Trong sân chùa có cây bồ đề do Tổng thống Ấn Độ tặng.",
+    "en": "A bodhi tree in the grounds was a gift from the President of India."
+  },
+  "claims": [
+    {
+      "id": "tran-quoc-body",
+      "text_en": "Trấn Quốc occupies a small island in the eastern part of West Lake. Its tiered stupa is reflected in the water.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Trang thành phố xác định hòn đảo và hình ảnh bảo tháp soi bóng.",
+          "matchTerms": [
+            "small island in the east",
+            "stupa reflected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tran-quoc-wow",
+      "text_en": "A bodhi tree in the grounds was a gift from the President of India.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bồ đề trong sân là quà tặng của Tổng thống Ấn Độ.",
+          "matchTerms": [
+            "bodhi tree",
+            "President of India"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tran-quoc-autumn",
+      "text_en": "Late autumn brings milkwood blossoms to Thanh Niên Road.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "title": "Beautiful Hanoi in Autumn",
+          "publisher": "Thông tấn xã Việt Nam",
+          "url": "https://en.vietnamplus.vn/beautiful-hanoi-in-autumn-post209598.vnp",
+          "tier": 2,
+          "accessed": "2026-11-30",
+          "evidence": "Phóng sự ảnh ghi nhận hoa sữa cuối thu và tuyến đường Thanh Niên.",
+          "matchTerms": [
+            "late autumn",
+            "Thanh Nien",
+            "Milk flowers"
+          ]
+        }
+      ],
+      "topic": "autumn"
+    },
+    {
+      "id": "tran-quoc-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Trấn Quốc stands on a small island on the eastern side of West Lake. Once called Khai Quốc, the pagoda received its present name under the Lê dynasty. Its tiered stupa rises above the water, and a bodhi tree given by India’s president grows in the grounds.",
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Trấn Quốc nằm trên một đảo nhỏ ở phía đông Hồ Tây. Chùa từng mang tên Khai Quốc trước khi đổi thành Trấn Quốc dưới triều Lê. Từ bờ, hãy nhìn các tầng bảo tháp xếp dần lên cao. Trong sân còn có cây bồ đề do Tổng thống Ấn Độ tặng.",
+          "matchTerms": [
+            "Khai Quoc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tran-quoc-date",
+      "text_en": "1998 · The lotus stupa was built in the pagoda grounds. This date belongs to the tower, while the pagoda itself is much older.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Chùa Trấn Quốc",
+          "publisher": "Bảo tàng Lịch sử quốc gia",
+          "url": "https://baotanglichsu.vn/vi/Articles/3096/6463/chua-tran-quoc-ngoi-chua-co-nhat-thang-long.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1998 · Bảo tháp Lục độ đài sen được xây trong khuôn viên chùa. Mốc này ghi tuổi của bảo tháp, còn lịch sử chùa lâu đời hơn nhiều.",
+          "matchTerms": [
+            "1998",
+            "bảo tháp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tran-quoc-event-1",
+      "text_en": "1615 · When the Red River bank eroded, residents moved the pagoda to Kim Ngư island on West Lake, its present site.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Chùa Trấn Quốc",
+          "publisher": "Bảo tàng Lịch sử quốc gia",
+          "url": "https://baotanglichsu.vn/vi/Articles/3096/6463/chua-tran-quoc-ngoi-chua-co-nhat-thang-long.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1615 · Bãi sông Hồng bị lở. Người dân chuyển chùa sang đảo Kim Ngư trên Hồ Tây, nơi chùa tọa lạc ngày nay.",
+          "matchTerms": [
+            "1615",
+            "Kim Ngư"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1998",
+    "vi": "Bảo tháp Lục độ đài sen được xây trong khuôn viên chùa. Mốc này ghi tuổi của bảo tháp, còn lịch sử chùa lâu đời hơn nhiều.",
+    "en": "The lotus stupa was built in the pagoda grounds. This date belongs to the tower, while the pagoda itself is much older."
+  },
+  "milestones": [
+    {
+      "date": "1615",
+      "vi": "Bãi sông Hồng bị lở. Người dân chuyển chùa sang đảo Kim Ngư trên Hồ Tây, nơi chùa tọa lạc ngày nay.",
+      "en": "When the Red River bank eroded, residents moved the pagoda to Kim Ngư island on West Lake, its present site.",
+      "claim": "tran-quoc-event-1"
+    },
+    {
+      "date": "1998",
+      "vi": "Bảo tháp Lục độ đài sen được xây trong khuôn viên chùa. Mốc này ghi tuổi của bảo tháp, còn lịch sử chùa lâu đời hơn nhiều.",
+      "en": "The lotus stupa was built in the pagoda grounds. This date belongs to the tower, while the pagoda itself is much older.",
+      "claim": "tran-quoc-date"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "atlasWidth": 1024,
+  "atlasHeight": 512,
+  "cellSize": 256,
+  "fibresPerCell": 4000,
+  "anisotropy": 4
+}

@@ -1,0 +1,151 @@
+{
+  "id": "lich-su",
+  "name": {
+    "vi": "Bảo tàng Lịch sử Quốc gia",
+    "en": "Vietnam National Museum of History"
+  },
+  "coords": {
+    "lat": 21.0247222,
+    "lon": 105.8597222,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q5370414.json"
+  },
+  "tagline": {
+    "vi": "Mái bát giác ở phố Tràng Tiền",
+    "en": "An octagonal roof on Tràng Tiền"
+  },
+  "body": {
+    "vi": "Sau Nhà hát Lớn là tòa bảo tàng từng mang tên Louis Finot. Sảnh tám cạnh nối với những gian trưng bày dài. Nhìn lên mái sảnh sẽ thấy các tầng tách nhau bằng ô cửa, một cách đưa sáng và gió vào công trình giữa khí hậu Hà Nội.",
+    "en": "Behind the Opera House stands the former Louis Finot Museum. Its octagonal entrance hall opens into long galleries. Windows divide the tiers of its steep roof, part of the building’s response to Hanoi’s heat and daylight."
+  },
+  "wow": {
+    "vi": "Giữa hai lớp mái của các gian trưng bày có khe lấy gió.",
+    "en": "Air passes through a gap between the overlapping roofs above the galleries."
+  },
+  "claims": [
+    {
+      "id": "lich-su-body",
+      "text_en": "The Tràng Tiền building brings French and local architecture together beneath the octagonal roof of its entrance hall.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "The Vietnam National Museum of History - an impression of Indochinese architectural style",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bảo tàng mô tả ngôn ngữ kiến trúc kết hợp và khối sảnh bát giác.",
+          "matchTerms": [
+            "french architectural",
+            "octagonal roofing",
+            "lobby hall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lich-su-wow",
+      "text_en": "Air passes through a gap between the overlapping roofs above the galleries.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "The Vietnam National Museum of History - an impression of Indochinese architectural style",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Khoảng hở giữa hai lớp mái giúp thông gió.",
+          "matchTerms": [
+            "two layers overlapped",
+            "ventilation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lich-su-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Behind the Opera House stands the former Louis Finot Museum. Its octagonal entrance hall opens into long galleries. Windows divide the tiers of its steep roof, part of the building’s response to Hanoi’s heat and daylight.",
+      "sources": [
+        {
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "The Vietnam National Museum of History - an impression of Indochinese architectural style",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Sau Nhà hát Lớn là tòa bảo tàng từng mang tên Louis Finot. Sảnh tám cạnh nối với những gian trưng bày dài. Nhìn lên mái sảnh sẽ thấy các tầng tách nhau bằng ô cửa, một cách đưa sáng và gió vào công trình giữa khí hậu Hà Nội.",
+          "matchTerms": [
+            "Louis Finot Museum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lich-su-date",
+      "text_en": "1932 · The Louis Finot Museum was inaugurated. Its Tràng Tiền building now belongs to the Vietnam National Museum of History.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Bảo tàng Lịch sử quốc gia · Bảo tàng Lịch sử Quốc gia",
+          "publisher": "Bảo tàng Lịch sử quốc gia",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1932 · Bảo tàng Louis Finot khánh thành. Tòa nhà ở Tràng Tiền hiện thuộc Bảo tàng Lịch sử quốc gia.",
+          "matchTerms": [
+            "1932",
+            "Louis Finot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lich-su-event-1",
+      "text_en": "1925 · Charles Batteur and Ernest Hébrard designed the Louis Finot Museum building, now the museum’s Tràng Tiền exhibition site.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Bảo tàng Lịch sử quốc gia · Bảo tàng Lịch sử Quốc gia",
+          "publisher": "Bảo tàng Lịch sử quốc gia",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1925 · Charles Batteur và Ernest Hébrard thiết kế tòa nhà Bảo tàng Louis Finot, nay là cơ sở trưng bày ở phố Tràng Tiền.",
+          "matchTerms": [
+            "Batteur",
+            "1925"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1932",
+    "vi": "Bảo tàng Louis Finot khánh thành. Tòa nhà ở Tràng Tiền hiện thuộc Bảo tàng Lịch sử quốc gia.",
+    "en": "The Louis Finot Museum was inaugurated. Its Tràng Tiền building now belongs to the Vietnam National Museum of History."
+  },
+  "milestones": [
+    {
+      "date": "1925",
+      "vi": "Charles Batteur và Ernest Hébrard thiết kế tòa nhà Bảo tàng Louis Finot, nay là cơ sở trưng bày ở phố Tràng Tiền.",
+      "en": "Charles Batteur and Ernest Hébrard designed the Louis Finot Museum building, now the museum’s Tràng Tiền exhibition site.",
+      "claim": "lich-su-event-1"
+    },
+    {
+      "date": "1932",
+      "vi": "Bảo tàng Louis Finot khánh thành. Tòa nhà ở Tràng Tiền hiện thuộc Bảo tàng Lịch sử quốc gia.",
+      "en": "The Louis Finot Museum was inaugurated. Its Tràng Tiền building now belongs to the Vietnam National Museum of History.",
+      "claim": "lich-su-date"
+    }
+  ]
+}

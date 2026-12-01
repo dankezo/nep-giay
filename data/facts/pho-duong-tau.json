@@ -1,0 +1,150 @@
+{
+  "id": "pho-duong-tau",
+  "name": {
+    "vi": "Phố đường tàu",
+    "en": "Hanoi Train Street"
+  },
+  "coords": {
+    "lat": 21.030116,
+    "lon": 105.844107,
+    "coordsSource": "https://commons.wikimedia.org/wiki/File:Train_Street,_Hanoi.jpg"
+  },
+  "tagline": {
+    "vi": "Đợi chuyến tàu qua phố",
+    "en": "Watch a train thread the street"
+  },
+  "body": {
+    "vi": "Đường sắt qua Phùng Hưng, Trần Phú và Cửa Đông chạy sát những căn nhà có cửa sổ, ban công hướng ra ray. Tuyến qua trung tâm gắn với lịch sử ga Hà Nội và cầu Long Biên. Từ sân ngoài hàng rào trong game, bạn có thể đợi đủ cả đoàn tàu.",
+    "en": "The railway through Phùng Hưng, Trần Phú and Cửa Đông runs beside houses whose windows and balconies overlook the tracks. The line shares a history with Hanoi Station and Long Biên Bridge. In the game, the courtyard outside the fence offers a view of the train."
+  },
+  "wow": {
+    "vi": "Tuyến đường sắt xuyên trung tâm gắn với cả ga Hà Nội và cầu Long Biên.",
+    "en": "The railway through the centre connects the story of Hanoi Station with Long Biên Bridge."
+  },
+  "claims": [
+    {
+      "id": "pho-duong-tau-body",
+      "text_en": "Around Phùng Hưng and Trần Phú, trains pass between old houses. Watch from the courtyard outside the railway corridor.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Phố đường tàu Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Trang chỉ rõ đoạn phố và vị trí ngắm ngoài hành lang đường sắt.",
+          "matchTerms": [
+            "Phùng Hưng",
+            "bên ngoài hành lang đường sắt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pho-duong-tau-wow",
+      "text_en": "The railway through the centre connects the story of Hanoi Station with Long Biên Bridge.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Phố đường tàu Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Trang mô tả quan hệ với ga Hà Nội và cầu Long Biên.",
+          "matchTerms": [
+            "ga Hà Nội",
+            "cầu Long Biên"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pho-duong-tau-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "The railway through Phùng Hưng, Trần Phú and Cửa Đông runs beside houses whose windows and balconies overlook the tracks. The line shares a history with Hanoi Station and Long Biên Bridge. In the game, the courtyard outside the fence offers a view of the train.",
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Phố đường tàu Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Đường sắt qua Phùng Hưng, Trần Phú và Cửa Đông chạy sát những căn nhà có cửa sổ, ban công hướng ra ray. Tuyến qua trung tâm gắn với lịch sử ga Hà Nội và cầu Long Biên. Từ sân ngoài hàng rào trong game, bạn có thể đợi đủ cả đoàn tàu.",
+          "matchTerms": [
+            "Cửa Đông"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pho-duong-tau-date",
+      "text_en": "1902 · Hanoi Station opened. The railway through the neighbourhood belonged to the network connecting the station and Long Biên Bridge.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Phố đường tàu",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1902 · Ga Hà Nội khánh thành. Đoạn đường sắt qua phố gắn với mạng lưới nối ga và cầu Long Biên thời ấy.",
+          "matchTerms": [
+            "1902",
+            "ga Hà Nội"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pho-duong-tau-event-1",
+      "text_en": "≈ 2017 · Images of the tracks running past doorsteps began circulating widely in the press and on social media, bringing the street international attention.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Phố đường tàu",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "≈ 2017 · Hình ảnh đường ray chạy sát cửa nhà bắt đầu lan rộng trên báo chí và mạng xã hội, khiến đoạn phố được nhiều người nước ngoài biết tới.",
+          "matchTerms": [
+            "2017",
+            "mạng xã hội"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1902",
+    "vi": "Ga Hà Nội khánh thành. Đoạn đường sắt qua phố gắn với mạng lưới nối ga và cầu Long Biên thời ấy.",
+    "en": "Hanoi Station opened. The railway through the neighbourhood belonged to the network connecting the station and Long Biên Bridge."
+  },
+  "milestones": [
+    {
+      "date": "1902",
+      "vi": "Ga Hà Nội khánh thành. Đoạn đường sắt qua phố gắn với mạng lưới nối ga và cầu Long Biên thời ấy.",
+      "en": "Hanoi Station opened. The railway through the neighbourhood belonged to the network connecting the station and Long Biên Bridge.",
+      "claim": "pho-duong-tau-date"
+    },
+    {
+      "date": "≈ 2017",
+      "vi": "Hình ảnh đường ray chạy sát cửa nhà bắt đầu lan rộng trên báo chí và mạng xã hội, khiến đoạn phố được nhiều người nước ngoài biết tới.",
+      "en": "Images of the tracks running past doorsteps began circulating widely in the press and on social media, bringing the street international attention.",
+      "claim": "pho-duong-tau-event-1"
+    }
+  ]
+}

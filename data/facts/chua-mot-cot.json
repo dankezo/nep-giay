@@ -1,0 +1,179 @@
+{
+  "id": "chua-mot-cot",
+  "name": {
+    "vi": "Chùa Một Cột",
+    "en": "One Pillar Pagoda"
+  },
+  "coords": {
+    "lat": 21.0358845,
+    "lon": 105.833631,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1186292.json"
+  },
+  "tagline": {
+    "vi": "Đóa sen trên cột đá",
+    "en": "A lotus on a stone stem"
+  },
+  "body": {
+    "vi": "Điện thờ nhỏ bằng gỗ nằm giữa hồ sen, cả sàn điện tựa trên một trụ đá. Truyền thuyết xây chùa gắn với lời cầu tự của một vị vua nhà Lý. Nhìn từ bờ, phần điện như đài sen vươn khỏi nước.",
+    "en": "A single stone pillar carries the little wooden shrine above its lotus pond. The founding story tells of a Lý emperor who prayed for a son. From the bank, the shrine looks like a lotus held above the water."
+  },
+  "wow": {
+    "vi": "Hình dáng ngôi chùa gợi một bông sen nở khỏi bùn.",
+    "en": "Its shape evokes a lotus rising in bloom from the mud."
+  },
+  "claims": [
+    {
+      "id": "chua-mot-cot-body",
+      "text_en": "A single stone pillar lifts the wooden shrine above a lotus pond.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Mô tả vật liệu và trụ đỡ giữa hồ sen.",
+          "matchTerms": [
+            "wooden pagoda",
+            "lotus pond",
+            "single stone pillar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chua-mot-cot-wow",
+      "text_en": "Its shape evokes a lotus rising in bloom from the mud.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Ý tưởng tạo hình là hoa sen mọc từ bùn.",
+          "matchTerms": [
+            "lotus flower blossoming",
+            "muddy waters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chua-mot-cot-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "A single stone pillar carries the little wooden shrine above its lotus pond. The founding story tells of a Lý emperor who prayed for a son. From the bank, the shrine looks like a lotus held above the water.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Điện thờ nhỏ bằng gỗ nằm giữa hồ sen, cả sàn điện tựa trên một trụ đá. Truyền thuyết xây chùa gắn với lời cầu tự của một vị vua nhà Lý. Nhìn từ bờ, phần điện như đài sen vươn khỏi nước.",
+          "matchTerms": [
+            "lotus pond"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chua-mot-cot-date",
+      "text_en": "1049–1955 · The pagoda dates to the Lý dynasty in 1049. The shrine visitors see today was rebuilt in 1955.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Kho dữ liệu Văn hóa số Quốc gia · Chùa Một Cột",
+          "publisher": "Kho dữ liệu Văn hóa số Quốc gia",
+          "url": "https://dt.gov.vn/data/chua-mot-cot",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1049–1955 · Chùa có nguồn gốc từ thời Lý, năm 1049. Ngôi điện nhìn thấy ngày nay được dựng lại năm 1955.",
+          "matchTerms": [
+            "1049",
+            "1955"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chua-mot-cot-event-1",
+      "text_en": "1105 · King Lý Nhân Tông had the pond around the Lotus Pavilion dredged. The historical account names it Linh Chiểu.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Chùa Một Cột, cơ sở dữ liệu điểm đến",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=54",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1105 · Vua Lý Nhân Tông cho vét hồ bao quanh Liên Hoa Đài. Sử liệu chép tên hồ là Linh Chiểu.",
+          "matchTerms": [
+            "1105",
+            "Linh Chiểu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chua-mot-cot-foundation",
+      "text_en": "1049 · King Lý Thái Tông founded Diên Hựu Pagoda. Its Lotus Pavilion was a lotus-shaped shrine on a stone pillar in a pond.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Chùa Một Cột, cơ sở dữ liệu điểm đến",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=54",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Vua Lý Thái Tông cho dựng chùa Diên Hựu. Liên Hoa Đài là điện thờ hình hoa sen trên cột đá giữa hồ.",
+          "matchTerms": [
+            "1049",
+            "Lý Thái Tông",
+            "Diên Hựu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1049–1955",
+    "vi": "Chùa có nguồn gốc từ thời Lý, năm 1049. Ngôi điện nhìn thấy ngày nay được dựng lại năm 1955.",
+    "en": "The pagoda dates to the Lý dynasty in 1049. The shrine visitors see today was rebuilt in 1955."
+  },
+  "milestones": [
+    {
+      "date": "1049",
+      "vi": "Vua Lý Thái Tông cho dựng chùa Diên Hựu. Liên Hoa Đài là điện thờ hình hoa sen trên cột đá giữa hồ.",
+      "en": "King Lý Thái Tông founded Diên Hựu Pagoda. Its Lotus Pavilion was a lotus-shaped shrine on a stone pillar in a pond.",
+      "claim": "chua-mot-cot-foundation"
+    },
+    {
+      "date": "1105",
+      "vi": "Vua Lý Nhân Tông cho vét hồ bao quanh Liên Hoa Đài. Sử liệu chép tên hồ là Linh Chiểu.",
+      "en": "King Lý Nhân Tông had the pond around the Lotus Pavilion dredged. The historical account names it Linh Chiểu.",
+      "claim": "chua-mot-cot-event-1"
+    },
+    {
+      "date": "1955",
+      "vi": "Liên Hoa Đài được dựng lại theo kiến trúc cũ. Đây là ngôi điện người đến thăm nhìn thấy ngày nay.",
+      "en": "The pavilion was rebuilt in its earlier form. This is the shrine visitors see today.",
+      "claim": "chua-mot-cot-date"
+    }
+  ]
+}

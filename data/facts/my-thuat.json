@@ -1,0 +1,175 @@
+{
+  "id": "my-thuat",
+  "name": {
+    "vi": "Bảo tàng Mỹ thuật Việt Nam",
+    "en": "Vietnam National Fine Arts Museum"
+  },
+  "coords": {
+    "lat": 21.0306,
+    "lon": 105.837,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q3654706.json"
+  },
+  "tagline": {
+    "vi": "Những câu chuyện kể bằng màu",
+    "en": "Stories told through colour"
+  },
+  "body": {
+    "vi": "Trên phố Nguyễn Thái Học, bảo tàng kể lịch sử mỹ thuật Việt Nam qua tranh, tượng, đồ họa và gốm. Trong phần nghệ thuật dân gian, tranh Đông Hồ đứng bên các dòng tranh Kim Hoàng và làng Sình. Hình ảnh thờ cúng, lời chúc và sinh hoạt cùng hiện diện.",
+    "en": "On Nguyễn Thái Học Street, paintings, sculpture, prints and ceramics trace Vietnamese art across successive periods. The folk galleries bring Đông Hồ prints together with works from Kim Hoàng and Sình village, showing images made for worship, celebrations and everyday life."
+  },
+  "wow": {
+    "vi": "Hãy tìm tranh dân gian Đông Hồ trong bộ sưu tập mỹ thuật dân gian.",
+    "en": "Look for Đông Hồ prints in the folk art collection."
+  },
+  "claims": [
+    {
+      "id": "my-thuat-body",
+      "text_en": "The museum brings together Vietnamese painting, sculpture and graphic art.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Vietnam National Fine Arts Museum: A must-see destination in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/vietnam-national-fine-arts-museum-must-see-destination-hanoi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Trang du lịch nêu các loại hình nghệ thuật của bảo tàng.",
+          "matchTerms": [
+            "painting",
+            "sculpture",
+            "graphic arts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-thuat-wow",
+      "text_en": "Look for Đông Hồ prints in the folk art collection.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Vietnam National Fine Arts Museum: A must-see destination in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/vietnam-national-fine-arts-museum-must-see-destination-hanoi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bộ sưu tập dân gian gồm tranh Đông Hồ.",
+          "matchTerms": [
+            "folk art",
+            "Dong Ho paintings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-thuat-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "On Nguyễn Thái Học Street, paintings, sculpture, prints and ceramics trace Vietnamese art across successive periods. The folk galleries bring Đông Hồ prints together with works from Kim Hoàng and Sình village, showing images made for worship, celebrations and everyday life.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Vietnam National Fine Arts Museum: A must-see destination in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/vietnam-national-fine-arts-museum-must-see-destination-hanoi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Trên phố Nguyễn Thái Học, bảo tàng kể lịch sử mỹ thuật Việt Nam qua tranh, tượng, đồ họa và gốm. Trong phần nghệ thuật dân gian, tranh Đông Hồ đứng bên các dòng tranh Kim Hoàng và làng Sình. Hình ảnh thờ cúng, lời chúc và sinh hoạt cùng hiện diện.",
+          "matchTerms": [
+            "Kim Hoang"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-thuat-date",
+      "text_en": "1966 · The museum dates its foundation to 24 June 1966 and celebrated its sixtieth anniversary in 2026.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Báo Điện tử Chính phủ · 60 năm thành lập Bảo tàng Mỹ thuật Việt Nam",
+          "publisher": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/bao-tang-my-thuat-viet-nam-khang-dinh-vi-the-dau-nganh-lan-toa-gia-tri-tinh-hoa-my-thuat-nuoc-nha-10226062413385634.htm",
+          "tier": 2,
+          "accessed": "2026-12-01",
+          "evidence": "1966 · Ngày 24 tháng 6 là ngày thành lập Bảo tàng Mỹ thuật Việt Nam. Bảo tàng lấy mốc này để kỷ niệm sáu mươi năm vào năm 2026.",
+          "matchTerms": [
+            "1966",
+            "2026"
+          ]
+        },
+        {
+          "title": "Thông tấn xã Việt Nam · 60 năm thành lập Bảo tàng Mỹ thuật Việt Nam",
+          "publisher": "Thông tấn xã Việt Nam",
+          "url": "https://www.vietnamplus.vn/bao-tang-my-thuat-viet-nam-ky-niem-60-nam-thanh-lap-nhan-huan-chuong-lao-dong-post1120208.vnp",
+          "tier": 2,
+          "accessed": "2026-12-01",
+          "evidence": "1966 · Ngày 24 tháng 6 là ngày thành lập Bảo tàng Mỹ thuật Việt Nam. Bảo tàng lấy mốc này để kỷ niệm sáu mươi năm vào năm 2026.",
+          "matchTerms": [
+            "1966",
+            "2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-thuat-event-1",
+      "text_en": "2026 · An anniversary exhibition presented 60 works acquired over ten years, including gifts to the museum.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Báo Điện tử Chính phủ · 60 năm thành lập Bảo tàng Mỹ thuật Việt Nam",
+          "publisher": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/bao-tang-my-thuat-viet-nam-khang-dinh-vi-the-dau-nganh-lan-toa-gia-tri-tinh-hoa-my-thuat-nuoc-nha-10226062413385634.htm",
+          "tier": 2,
+          "accessed": "2026-12-01",
+          "evidence": "2026 · Triển lãm kỷ niệm của bảo tàng giới thiệu 60 tác phẩm sưu tầm trong mười năm, gồm cả những tác phẩm được hiến tặng.",
+          "matchTerms": [
+            "60 tác phẩm",
+            "2026"
+          ]
+        },
+        {
+          "title": "Chiêm ngưỡng 60 tác phẩm mới của Bảo tàng Mỹ thuật Việt Nam",
+          "publisher": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/chiem-nguong-60-tac-pham-moi-cua-bao-tang-my-thuat-viet-nam-post971116.html",
+          "tier": 2,
+          "accessed": "2026-12-01",
+          "evidence": "2026 · Triển lãm kỷ niệm của bảo tàng giới thiệu 60 tác phẩm sưu tầm trong mười năm, gồm cả những tác phẩm được hiến tặng.",
+          "matchTerms": [
+            "60 tác phẩm",
+            "2026"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1966",
+    "vi": "Ngày 24 tháng 6 là ngày thành lập Bảo tàng Mỹ thuật Việt Nam. Bảo tàng lấy mốc này để kỷ niệm sáu mươi năm vào năm 2026.",
+    "en": "The museum dates its foundation to 24 June 1966 and celebrated its sixtieth anniversary in 2026."
+  },
+  "milestones": [
+    {
+      "date": "1966",
+      "vi": "Ngày 24 tháng 6 là ngày thành lập Bảo tàng Mỹ thuật Việt Nam. Bảo tàng lấy mốc này để kỷ niệm sáu mươi năm vào năm 2026.",
+      "en": "The museum dates its foundation to 24 June 1966 and celebrated its sixtieth anniversary in 2026.",
+      "claim": "my-thuat-date"
+    },
+    {
+      "date": "2026",
+      "vi": "Triển lãm kỷ niệm của bảo tàng giới thiệu 60 tác phẩm sưu tầm trong mười năm, gồm cả những tác phẩm được hiến tặng.",
+      "en": "An anniversary exhibition presented 60 works acquired over ten years, including gifts to the museum.",
+      "claim": "my-thuat-event-1"
+    }
+  ]
+}

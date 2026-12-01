@@ -1,0 +1,150 @@
+{
+  "id": "nha-tho-lon",
+  "name": {
+    "vi": "Nhà thờ Lớn Hà Nội",
+    "en": "St Joseph’s Cathedral"
+  },
+  "coords": {
+    "lat": 21.0286,
+    "lon": 105.849,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1923783.json"
+  },
+  "tagline": {
+    "vi": "Dấu Gothic giữa phố",
+    "en": "Gothic lines above the street"
+  },
+  "body": {
+    "vi": "Hai tháp chuông của Nhà thờ Lớn nhô lên giữa những mái nhà phố cổ. Những vòm nhọn tạo dáng Tân Gothic cho mặt đứng. Dấu ấn kiến trúc Pháp ở Hà Nội hiện rõ trong cách nhà thờ lấy cảm hứng từ Nhà thờ Đức Bà Paris.",
+    "en": "The twin bell towers of St Joseph’s rise above the Old Quarter. Pointed arches give its façade a Gothic Revival profile. The influence of Notre-Dame in Paris can be seen here in the heart of Hanoi’s old trading streets."
+  },
+  "wow": {
+    "vi": "Nhà thờ lấy cảm hứng từ Nhà thờ Đức Bà Paris.",
+    "en": "Notre-Dame in Paris helped inspire its design."
+  },
+  "claims": [
+    {
+      "id": "nha-tho-lon-body",
+      "text_en": "From the street, the cathedral’s Gothic Revival outline rises above the surrounding houses.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Explore the Old Quarter your way",
+          "url": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Mặt đứng Tân Gothic nhô lên giữa phố và nhà ở.",
+          "matchTerms": [
+            "neo-gothic",
+            "above surrounding"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-tho-lon-wow",
+      "text_en": "Notre-Dame in Paris helped inspire its design.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài giới thiệu ghi nhận ảnh hưởng kiến trúc của Notre-Dame de Paris.",
+          "matchTerms": [
+            "Notre Dame de Paris",
+            "Neo-Gothic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-tho-lon-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "The twin bell towers of St Joseph’s rise above the Old Quarter. Pointed arches give its façade a Gothic Revival profile. The influence of Notre-Dame in Paris can be seen here in the heart of Hanoi’s old trading streets.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Explore the Old Quarter your way",
+          "url": "https://vietnam.travel/things-to-do/explore-old-quarter-your-way/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Hai tháp chuông của Nhà thờ Lớn nhô lên giữa những mái nhà phố cổ. Những vòm nhọn tạo dáng Tân Gothic cho mặt đứng. Dấu ấn kiến trúc Pháp ở Hà Nội hiện rõ trong cách nhà thờ lấy cảm hứng từ Nhà thờ Đức Bà Paris.",
+          "matchTerms": [
+            "Gothic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-tho-lon-date",
+      "text_en": "1886–1887 · The first Mass took place on Christmas Eve 1886. The cathedral was formally inaugurated in late 1887.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Tổng Giáo phận Hà Nội · Nhà thờ Lớn Hà Nội",
+          "publisher": "Tổng Giáo phận Hà Nội",
+          "url": "https://www.tonggiaophanhanoi.org/thanh-le-ta-on-ki-niem-135-nam-xay-dung-nha-tho-chinh-toa-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1886–1887 · Thánh lễ đầu tiên diễn ra đêm Giáng sinh 1886. Nhà thờ chính thức khánh thành cuối năm 1887.",
+          "matchTerms": [
+            "1886",
+            "Thánh lễ đầu tiên"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-tho-lon-event-1",
+      "text_en": "1882 · Bishop Paul-François Puginier, known in Vietnamese as Phước, began construction of the new cathedral.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Tổng Giáo phận Hà Nội · Nhà thờ Lớn Hà Nội",
+          "publisher": "Tổng Giáo phận Hà Nội",
+          "url": "https://www.tonggiaophanhanoi.org/thanh-le-ta-on-ki-niem-135-nam-xay-dung-nha-tho-chinh-toa-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1882 · Giám mục Paul-François Puginier, tên Việt là Phước, cho khởi công nhà thờ chính tòa mới.",
+          "matchTerms": [
+            "1882",
+            "Puginier"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1886–1887",
+    "vi": "Thánh lễ đầu tiên diễn ra đêm Giáng sinh 1886. Nhà thờ chính thức khánh thành cuối năm 1887.",
+    "en": "The first Mass took place on Christmas Eve 1886. The cathedral was formally inaugurated in late 1887."
+  },
+  "milestones": [
+    {
+      "date": "1882",
+      "vi": "Giám mục Paul-François Puginier, tên Việt là Phước, cho khởi công nhà thờ chính tòa mới.",
+      "en": "Bishop Paul-François Puginier, known in Vietnamese as Phước, began construction of the new cathedral.",
+      "claim": "nha-tho-lon-event-1"
+    },
+    {
+      "date": "1886–1887",
+      "vi": "Thánh lễ đầu tiên diễn ra đêm Giáng sinh 1886. Nhà thờ chính thức khánh thành cuối năm 1887.",
+      "en": "The first Mass took place on Christmas Eve 1886. The cathedral was formally inaugurated in late 1887.",
+      "claim": "nha-tho-lon-date"
+    }
+  ]
+}

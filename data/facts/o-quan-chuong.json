@@ -1,0 +1,151 @@
+{
+  "id": "o-quan-chuong",
+  "name": {
+    "vi": "Ô Quan Chưởng",
+    "en": "Ô Quan Chưởng Gate"
+  },
+  "coords": {
+    "lat": 21.0373333,
+    "lon": 105.8521111,
+    "coordsSource": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong"
+  },
+  "tagline": {
+    "vi": "Dưới vọng lâu của một cửa ô",
+    "en": "Beneath the gatehouse"
+  },
+  "body": {
+    "vi": "Ở đầu Hàng Chiếu, người qua phố vẫn đi dưới những vòm cổng của Đông Hà Môn. Vọng lâu phía trên từng dùng để canh gác. Một tấm bia do Tổng đốc Hoàng Diệu cho lập còn ghi lệnh cấm lính cửa ô sách nhiễu dân qua lại.",
+    "en": "At the end of Hàng Chiếu, people still pass beneath the arches of Đông Hà Gate. A watchtower looks down on the crossing. A surviving stele commissioned by Governor Hoàng Diệu records an order forbidding guards to harass people passing through."
+  },
+  "wow": {
+    "vi": "Nhìn lên cổng vòm, bạn sẽ thấy tên cũ của cửa ô là Đông Hà Môn.",
+    "en": "Above the arch is the gate’s older name, Đông Hà Môn."
+  },
+  "claims": [
+    {
+      "id": "o-quan-chuong-body",
+      "text_en": "At Hàng Chiếu, the central gateway sits between two side passages. A watch pavilion stands above.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Trưng bày online: Hà Nội và những cửa ô - Trưng bày online Hoàng Thành Thăng Long - Online exhibition of The Imperial Citadel of Thang Long",
+          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Triển lãm ghi vị trí, cửa chính và hai cửa phụ dưới vọng lâu.",
+          "matchTerms": [
+            "Hàng Chiếu",
+            "02 cửa phụ",
+            "vọng lâu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-quan-chuong-wow",
+      "text_en": "Above the arch is the gate’s older name, Đông Hà Môn.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Trưng bày online: Hà Nội và những cửa ô - Trưng bày online Hoàng Thành Thăng Long - Online exhibition of The Imperial Citadel of Thang Long",
+          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Tên Đông Hà Môn nằm trên cổng vòm.",
+          "matchTerms": [
+            "Đông Hà Môn",
+            "cổng vòm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-quan-chuong-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "At the end of Hàng Chiếu, people still pass beneath the arches of Đông Hà Gate. A watchtower looks down on the crossing. A surviving stele commissioned by Governor Hoàng Diệu records an order forbidding guards to harass people passing through.",
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Trưng bày online: Hà Nội và những cửa ô - Trưng bày online Hoàng Thành Thăng Long - Online exhibition of The Imperial Citadel of Thang Long",
+          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Ở đầu Hàng Chiếu, người qua phố vẫn đi dưới những vòm cổng của Đông Hà Môn. Vọng lâu phía trên từng dùng để canh gác. Một tấm bia do Tổng đốc Hoàng Diệu cho lập còn ghi lệnh cấm lính cửa ô sách nhiễu dân qua lại.",
+          "matchTerms": [
+            "Hoàng Diệu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-quan-chuong-date",
+      "text_en": "1749 · The gate was built east of Thăng Long Citadel in the tenth year of the Cảnh Hưng era.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội · Ô Quan Chưởng",
+          "publisher": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội",
+          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1749 · Cửa ô được xây năm Cảnh Hưng thứ mười, ở phía đông thành Thăng Long.",
+          "matchTerms": [
+            "1749",
+            "Cảnh Hưng"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-quan-chuong-event-1",
+      "text_en": "1882 · Governor Hoàng Diệu ordered a stone inscription forbidding guards to harass people passing through the gate. The stele survives here.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội · Ô Quan Chưởng",
+          "publisher": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội",
+          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1882 · Tổng đốc Hoàng Diệu cho khắc bia cấm lính gác sách nhiễu người qua cửa ô. Tấm bia còn được lưu giữ tại đây.",
+          "matchTerms": [
+            "1882",
+            "Hoàng Diệu"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1749",
+    "vi": "Cửa ô được xây năm Cảnh Hưng thứ mười, ở phía đông thành Thăng Long.",
+    "en": "The gate was built east of Thăng Long Citadel in the tenth year of the Cảnh Hưng era."
+  },
+  "milestones": [
+    {
+      "date": "1749",
+      "vi": "Cửa ô được xây năm Cảnh Hưng thứ mười, ở phía đông thành Thăng Long.",
+      "en": "The gate was built east of Thăng Long Citadel in the tenth year of the Cảnh Hưng era.",
+      "claim": "o-quan-chuong-date"
+    },
+    {
+      "date": "1882",
+      "vi": "Tổng đốc Hoàng Diệu cho khắc bia cấm lính gác sách nhiễu người qua cửa ô. Tấm bia còn được lưu giữ tại đây.",
+      "en": "Governor Hoàng Diệu ordered a stone inscription forbidding guards to harass people passing through the gate. The stele survives here.",
+      "claim": "o-quan-chuong-event-1"
+    }
+  ]
+}

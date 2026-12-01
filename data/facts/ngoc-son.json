@@ -1,0 +1,151 @@
+{
+  "id": "ngoc-son",
+  "name": {
+    "vi": "Đền Ngọc Sơn",
+    "en": "Ngọc Sơn Temple"
+  },
+  "coords": {
+    "lat": 21.0306944,
+    "lon": 105.8523917,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q3517494.json"
+  },
+  "tagline": {
+    "vi": "Qua cầu đỏ, tới đảo xanh",
+    "en": "A red bridge to a leafy island"
+  },
+  "body": {
+    "vi": "Qua cầu Thê Húc ở phía bắc Hồ Gươm, bạn tới hòn đảo có đền Ngọc Sơn. Việc thờ Văn Xương và Trần Hưng Đạo đặt truyền thống học hành cạnh ký ức giữ nước. Những câu đối trên tường là chi tiết đáng dừng chân đọc khi vào đền.",
+    "en": "Cross the red Thê Húc Bridge to the wooded island at the north end of the lake. The shrine honours Văn Xương, associated with learning, and General Trần Hưng Đạo. Paired inscriptions on the walls give visitors another reason to pause inside."
+  },
+  "wow": {
+    "vi": "Tên đền gợi một ngọn núi ngọc, dù lối vào lại bắt đầu từ một cây cầu đỏ sát mặt hồ.",
+    "en": "The temple’s name means Jade Mountain. Its approach begins with a low red bridge just above the lake."
+  },
+  "claims": [
+    {
+      "id": "ngoc-son-body",
+      "text_en": "Cross the red Thê Húc Bridge to reach the temple island at the northern end of Hoàn Kiếm Lake.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Đền đứng trên đảo phía bắc hồ và có cầu đỏ nối sang.",
+          "matchTerms": [
+            "tree-sheltered island",
+            "north side",
+            "scarlet bridge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngoc-son-wow",
+      "text_en": "Among those honoured here are General Trần Hưng Đạo and Văn Xương, a patron of literature.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Bài giới thiệu nêu tên hai vị được thờ tại đền.",
+          "matchTerms": [
+            "Van Xuong",
+            "Tran Hung Dao"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngoc-son-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Cross the red Thê Húc Bridge to the wooded island at the north end of the lake. The shrine honours Văn Xương, associated with learning, and General Trần Hưng Đạo. Paired inscriptions on the walls give visitors another reason to pause inside.",
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Qua cầu Thê Húc ở phía bắc Hồ Gươm, bạn tới hòn đảo có đền Ngọc Sơn. Việc thờ Văn Xương và Trần Hưng Đạo đặt truyền thống học hành cạnh ký ức giữ nước. Những câu đối trên tường là chi tiết đáng dừng chân đọc khi vào đền.",
+          "matchTerms": [
+            "parallel sentences"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngoc-son-date",
+      "text_en": "1865 · Scholar Nguyễn Văn Siêu oversaw a major renovation of the temple complex.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Đền Ngọc Sơn",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1865 · Nguyễn Văn Siêu đứng ra lo liệu đợt tu sửa lớn cho khu đền Ngọc Sơn.",
+          "matchTerms": [
+            "1865",
+            "Nguyen Van Sieu"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ngoc-son-event-1",
+      "text_en": "09.12.2013 · Hoàn Kiếm Lake and Ngọc Sơn Temple were jointly designated a special national heritage site.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Xếp hạng quần thể Hồ Hoàn Kiếm và đền Ngọc Sơn",
+          "publisher": "Báo Điện tử Chính phủ",
+          "url": "https://thanglong.chinhphu.vn/trung-bay-chuyen-de-hoang-de-le-thai-to-nguoi-khai-sang-vuong-trieu-hau-le-103241118200736386.htm",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "09.12.2013 · Quần thể Hồ Hoàn Kiếm và đền Ngọc Sơn được xếp hạng di tích quốc gia đặc biệt.",
+          "matchTerms": [
+            "2383",
+            "9/12/2013"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1865",
+    "vi": "Nguyễn Văn Siêu đứng ra lo liệu đợt tu sửa lớn cho khu đền Ngọc Sơn.",
+    "en": "Scholar Nguyễn Văn Siêu oversaw a major renovation of the temple complex."
+  },
+  "milestones": [
+    {
+      "date": "1865",
+      "vi": "Nguyễn Văn Siêu đứng ra lo liệu đợt tu sửa lớn cho khu đền Ngọc Sơn.",
+      "en": "Scholar Nguyễn Văn Siêu oversaw a major renovation of the temple complex.",
+      "claim": "ngoc-son-date"
+    },
+    {
+      "date": "09.12.2013",
+      "vi": "Quần thể Hồ Hoàn Kiếm và đền Ngọc Sơn được xếp hạng di tích quốc gia đặc biệt.",
+      "en": "Hoàn Kiếm Lake and Ngọc Sơn Temple were jointly designated a special national heritage site.",
+      "claim": "ngoc-son-event-1"
+    }
+  ]
+}

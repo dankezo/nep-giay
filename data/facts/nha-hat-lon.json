@@ -1,0 +1,177 @@
+{
+  "id": "nha-hat-lon",
+  "name": {
+    "vi": "Nhà hát Lớn Hà Nội",
+    "en": "Hanoi Opera House"
+  },
+  "coords": {
+    "lat": 21.0241667,
+    "lon": 105.8577778,
+    "coordsSource": "https://www.wikidata.org/wiki/Special:EntityData/Q1186043.json"
+  },
+  "tagline": {
+    "vi": "Một sân khấu giữa Hà Nội",
+    "en": "A stage in the city"
+  },
+  "body": {
+    "vi": "Quảng trường trước Nhà hát Lớn từng là điểm tập hợp của cuộc mít tinh ngày 19 tháng 8 năm 1945 ở Hà Nội. Sau hàng cột và các phù điêu là khán phòng biểu diễn. Chính tòa nhà này cũng từng đón kỳ họp đầu tiên của Quốc hội Việt Nam.",
+    "en": "The square outside the Opera House was a gathering place in Hanoi’s August Revolution on 19 August 1945. Beyond its columns and sculpted decoration lies the auditorium. The building later hosted the first session of Vietnam’s National Assembly."
+  },
+  "wow": {
+    "vi": "Nhà hát trải qua một đợt trùng tu vào năm 1997.",
+    "en": "A restoration in 1997 gave the building a new chapter."
+  },
+  "claims": [
+    {
+      "id": "nha-hat-lon-body",
+      "text_en": "The Opera House took shape around the turn of the twentieth century. Musicians still perform here.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Trang du lịch nêu thời kỳ xây dựng và vai trò biểu diễn.",
+          "matchTerms": [
+            "turn of the 20th century",
+            "performers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-hat-lon-wow",
+      "text_en": "A restoration in 1997 gave the building a new chapter.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "11 must-see attractions in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/11-must-see-attractions-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nhà hát được trùng tu năm 1997.",
+          "matchTerms": [
+            "refurbished",
+            "1997"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-hat-lon-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "The square outside the Opera House was a gathering place in Hanoi’s August Revolution on 19 August 1945. Beyond its columns and sculpted decoration lies the auditorium. The building later hosted the first session of Vietnam’s National Assembly.",
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Nhà hát Lớn Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Quảng trường trước Nhà hát Lớn từng là điểm tập hợp của cuộc mít tinh ngày 19 tháng 8 năm 1945 ở Hà Nội. Sau hàng cột và các phù điêu là khán phòng biểu diễn. Chính tòa nhà này cũng từng đón kỳ họp đầu tiên của Quốc hội Việt Nam.",
+          "matchTerms": [
+            "Quốc hội"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-hat-lon-date",
+      "text_en": "1901–1911 · Construction began in 1901. Ten years later the theatre at the end of Tràng Tiền Street was complete.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Nhà hát Lớn Hà Nội",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1901–1911 · Nhà hát khởi công năm 1901. Mười năm sau, công trình ở đầu phố Tràng Tiền hoàn thành.",
+          "matchTerms": [
+            "1901",
+            "Nhà hát"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-hat-lon-event-1",
+      "text_en": "02.03.1946 · The first National Assembly of Vietnam convened its opening session inside the theatre.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Nhà hát Lớn Hà Nội",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "02.03.1946 · Các đại biểu Quốc hội khóa I họp kỳ đầu tiên ngay trong nhà hát.",
+          "matchTerms": [
+            "2/3/1946",
+            "Quốc hội"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-hat-lon-event-2",
+      "text_en": "1994–1997 · The theatre underwent a major restoration more than eight decades after its completion.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Nhà hát Lớn Hà Nội",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "1994–1997 · Nhà hát được trùng tu quy mô lớn, hơn tám thập niên sau ngày hoàn thành.",
+          "matchTerms": [
+            "1994",
+            "1997"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "1901–1911",
+    "vi": "Nhà hát khởi công năm 1901. Mười năm sau, công trình ở đầu phố Tràng Tiền hoàn thành.",
+    "en": "Construction began in 1901. Ten years later the theatre at the end of Tràng Tiền Street was complete."
+  },
+  "milestones": [
+    {
+      "date": "1901–1911",
+      "vi": "Nhà hát khởi công năm 1901. Mười năm sau, công trình ở đầu phố Tràng Tiền hoàn thành.",
+      "en": "Construction began in 1901. Ten years later the theatre at the end of Tràng Tiền Street was complete.",
+      "claim": "nha-hat-lon-date"
+    },
+    {
+      "date": "02.03.1946",
+      "vi": "Các đại biểu Quốc hội khóa I họp kỳ đầu tiên ngay trong nhà hát.",
+      "en": "The first National Assembly of Vietnam convened its opening session inside the theatre.",
+      "claim": "nha-hat-lon-event-1"
+    },
+    {
+      "date": "1994–1997",
+      "vi": "Nhà hát được trùng tu quy mô lớn, hơn tám thập niên sau ngày hoàn thành.",
+      "en": "The theatre underwent a major restoration more than eight decades after its completion.",
+      "claim": "nha-hat-lon-event-2"
+    }
+  ]
+}

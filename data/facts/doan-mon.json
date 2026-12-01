@@ -1,0 +1,150 @@
+{
+  "id": "doan-mon",
+  "name": {
+    "vi": "Đoan Môn",
+    "en": "Đoan Môn Gate"
+  },
+  "coords": {
+    "lat": 21.03526,
+    "lon": 105.84025,
+    "coordsSource": "https://mapcarta.com/W696389268"
+  },
+  "tagline": {
+    "vi": "Lối giữa dành cho vua",
+    "en": "The king’s central gateway"
+  },
+  "body": {
+    "vi": "Đoan Môn là cửa dẫn vào Cấm thành từ phía nam. Cổng còn thấy ngày nay mang dấu kiến trúc thời Lê, được tu sửa dưới triều Nguyễn. Cửa giữa rộng hơn từng dành cho vua đi tới điện Kính Thiên.",
+    "en": "Đoan Môn guarded the southern approach to the Forbidden City. The surviving gateway dates to the Lê dynasty and was restored under the Nguyễn. Its broad central passage was reserved for the emperor on his way to Kính Thiên Palace."
+  },
+  "wow": {
+    "vi": "Đoan Môn và Cột cờ Hà Nội cùng nằm trên một trục.",
+    "en": "The gate lines up with the Hanoi Flag Tower."
+  },
+  "claims": [
+    {
+      "id": "doan-mon-body",
+      "text_en": "Đoan Môn stands south of Kính Thiên Palace. The king used the broad central passage.",
+      "appearsIn": [
+        "body"
+      ],
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Doan Mon (Main Gate) - Imperial Citadel of Thang Long",
+          "url": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Nguồn nêu vị trí và lối giữa dành cho nhà vua.",
+          "matchTerms": [
+            "south of Kinh Thien Palace",
+            "middle door dedicated to the king"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doan-mon-wow",
+      "text_en": "The gate lines up with the Hanoi Flag Tower.",
+      "appearsIn": [
+        "wow"
+      ],
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Doan Mon (Main Gate) - Imperial Citadel of Thang Long",
+          "url": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+          "tier": 1,
+          "accessed": "2026-11-30",
+          "evidence": "Hai công trình nằm thẳng trục.",
+          "matchTerms": [
+            "same axis",
+            "Hanoi Flag Tower"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doan-mon-context",
+      "appearsIn": [
+        "body"
+      ],
+      "text_en": "Đoan Môn guarded the southern approach to the Forbidden City. The surviving gateway dates to the Lê dynasty and was restored under the Nguyễn. Its broad central passage was reserved for the emperor on his way to Kính Thiên Palace.",
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Doan Mon (Main Gate) - Imperial Citadel of Thang Long",
+          "url": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "Đoan Môn là cửa dẫn vào Cấm thành từ phía nam. Cổng còn thấy ngày nay mang dấu kiến trúc thời Lê, được tu sửa dưới triều Nguyễn. Cửa giữa rộng hơn từng dành cho vua đi tới điện Kính Thiên.",
+          "matchTerms": [
+            "Le Dynasty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doan-mon-date",
+      "text_en": "2000 · Archaeologists excavated the Đoan Môn area to investigate traces of the imperial citadel.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội · Đoan Môn",
+          "publisher": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội",
+          "url": "https://hoangthanhthanglong.vn/hoang-thanh-o-dau/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "2000 · Các nhà khảo cổ khai quật khu vực Đoan Môn để tìm dấu tích Hoàng thành Thăng Long.",
+          "matchTerms": [
+            "2000",
+            "Đoan Môn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doan-mon-event-1",
+      "text_en": "2010 · The Central Sector of the Imperial Citadel, which includes Đoan Môn, was inscribed on the World Heritage List.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Khu Trung tâm Hoàng thành Thăng Long – di sản văn hóa thế giới",
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "url": "https://hoangthanhthanglong.vn/khu-trung-tam-hoang-thanh-thang-long-di-san-van-hoa-the-gioi/",
+          "tier": 1,
+          "accessed": "2026-12-01",
+          "evidence": "2010 · Khu trung tâm Hoàng thành Thăng Long, nơi có Đoan Môn, được ghi vào Danh mục Di sản thế giới.",
+          "matchTerms": [
+            "2010",
+            "di sản văn hóa thế giới"
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewed": true,
+  "history": {
+    "date": "2000",
+    "vi": "Các nhà khảo cổ khai quật khu vực Đoan Môn để tìm dấu tích Hoàng thành Thăng Long.",
+    "en": "Archaeologists excavated the Đoan Môn area to investigate traces of the imperial citadel."
+  },
+  "milestones": [
+    {
+      "date": "2000",
+      "vi": "Các nhà khảo cổ khai quật khu vực Đoan Môn để tìm dấu tích Hoàng thành Thăng Long.",
+      "en": "Archaeologists excavated the Đoan Môn area to investigate traces of the imperial citadel.",
+      "claim": "doan-mon-date"
+    },
+    {
+      "date": "2010",
+      "vi": "Khu trung tâm Hoàng thành Thăng Long, nơi có Đoan Môn, được ghi vào Danh mục Di sản thế giới.",
+      "en": "The Central Sector of the Imperial Citadel, which includes Đoan Môn, was inscribed on the World Heritage List.",
+      "claim": "doan-mon-event-1"
+    }
+  ]
+}
