@@ -6,7 +6,7 @@ import type {Point,World,StreetSurface} from './contract';
 import type {Site} from './contract';
 import {onParcel,groundCoordinates,jadeAxis} from './site-layout';
 const rng=(seed:number)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-export type Placement=Point & {key:string;rot:number;size:number;y?:number};
+export type Placement=Point & {key:string;rot:number;size:number;y?:number;footprint?:{halfWidth:number;halfDepth:number}};
 export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z);
 function projection(p:Point,a:Point,b:Point){
  const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
