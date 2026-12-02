@@ -4,6 +4,7 @@ import './page.css';
 import {nearPlaces} from '../core/nearby';
 import type {Daylight} from '../render/contract';
 import {composeDistricts} from '../render/site-layout';
+import {authorNote} from './author';
 import {coverMark, compassRose} from './bindings';
 import vi from '../core/i18n/vi.json';import en from '../core/i18n/en.json';
 import type {Fact,Lang,Point,StyleInstance,World,Pair} from '../render/contract';
@@ -103,12 +104,13 @@ const numberOf=(id:string)=>String(world.landmarks.findIndex(l=>l.id===id)+1).pa
 const routeTo=(id:string)=>walker.route(landmark(id).arrival);
 function actionButton(act:string,ic:string,label:string,cls='primary'){return '<button class="'+cls+'" data-act="'+act+'">'+icon(ic,17)+esc(label)+'</button>'}
 function initShell(){
- $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true">[I]</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
+ $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true">[I]</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><button type="button" id="author-key" data-act="author" aria-haspopup="dialog">'+icon('leaf',15)+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
 }
 function paintLabels(){
  document.documentElement.lang=lang;document.title=t('title')+' '+t('season')+' · Nếp Giấy';
  $('#place-title').innerHTML='<i></i><span>'+t('title')+' <em>'+t('season')+'</em></span>';
  $('#manual span').textContent=t('journal')+' [B]';$('#manual').setAttribute('aria-label',t('journal')+' [B]');
+ $('#author-key span').textContent=t('author');
  $('#mini span').textContent=t('openMap');$('#mini').setAttribute('aria-labelledby','mini-caption');
  $('#scene').setAttribute('aria-label',t('scene'));
  const tool=(sel:string,ic:string,label:string)=>{const b=$(sel);const key=ic==='home'?'H':'C';b.innerHTML=icon(ic,20)+'<kbd aria-hidden="true">['+key+']</kbd>';b.setAttribute('aria-keyshortcuts',key);b.setAttribute('aria-label',label+' ['+key+']');b.title=label+' ['+key+']';};
@@ -251,6 +253,7 @@ function renderModal(){
   content='<div class="factintro">'+stampPlate(cardId,true)+'<strong>'+esc(f.tagline[lang])+'</strong></div><p>'+esc(f.body[lang])+'</p>'+(f.background?'<p>'+esc(f.background[lang])+'</p>':'')+historyRows(f)+'<div class="factwow"><h3>'+icon('sun',17)+t('wow')+'</h3><p>'+esc(f.wow[lang])+'</p></div><h4>'+(lang==='vi'?'Nhìn kỹ':'Look closely')+'</h4><p>'+esc(observations[cardId][lang])+'</p><div class="study-links">'+(instance?.inspectLandmark?actionButton('study','compass',lang==='vi'?'Xoay mô hình':'Rotate the model','ink-button'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(observations[cardId].url)+'">'+(lang==='vi'?'Xem tư liệu gốc':'View the reference')+' ↗</a></div>'+(['ba-dinh','thap-rua','pho-duong-tau'].includes(cardId)?'<p class="scene-note">'+(lang==='vi'?({'ba-dinh':'Pháo hoa là hiệu ứng của trò chơi.','thap-rua':'Cảnh rùa ngậm gươm minh họa truyền thuyết.','pho-duong-tau':'Cơ cấu nâng hạ tàu là chi tiết tưởng tượng của sa bàn.'}[cardId]):({'ba-dinh':'The fireworks are a game effect.','thap-rua':'The turtle carrying a sword illustrates the legend.','pho-duong-tau':'The train lifts are an imagined diorama mechanism.'}[cardId]))+'</p>':'')+'<h4>'+t('source')+'</h4><div class="sources">'+[...sources.values()].map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.publisher)+' ↗</a>').join('')+'</div>';
  }
  if(modalType==='help'){title=t('help');cap=t('scene');content='<p>'+t('guideHelp')+'</p><p>'+t('tip')+'</p>'+actionButton('explore','compass',t('dismiss'))}
+ if(modalType==='author'){title='Danny Phan';cap=t('author')+' · Nếp Giấy';content=authorNote(lang)}
  if(modalType==='credits'){title=t('credits');cap='Nếp Giấy';content='<p>'+t('paperNote')+'</p><div class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Shikhar · papercraft ↗</a><a href="https://fonts.google.com" target="_blank" rel="noopener">Playfair Display · Source Sans 3 ↗</a></div>'}
  if(modalType==='complete'){title=t('complete');cap=t('passport');content=stampPlate('thap-rua',true)+'<p>'+t('finishDetail')+'</p>'+actionButton('passport','book',t('passport'))}
  const tabs:[string,string,keyof typeof vi][]=[['journal','leaf','fieldbook'],['list','list','all'],['map','map','openMap'],['passport','stamp','passport'],['options','sun','options'],['help','help','help']];
@@ -286,6 +289,7 @@ function act(action:string){
  chosenTravel=mode;hideDialog();pin(id);refreshRoute();if(guide.length){auto=true;
  if(mode!=='foot'){ride=mode;document.body.dataset.ride=mode;showCab(roadForCab());pickupUntil=performance.now()+(reduce.matches?100:720);if(mode!=='cyclo')sound.play('horn');}
  renderAction();}break;}
+ case 'author':showDialog('author',$<HTMLButtonElement>('#author-key'));break;
  case 'phone':case 'journal':case 'options':case 'list':case 'passport':case 'help':case 'credits':case 'map':showDialog(action);break;
  case 'close':hideDialog();break;
  case 'read':openFact(target??selected);break;case 'near-read':if(arrivalId)openFact(arrivalId);break;

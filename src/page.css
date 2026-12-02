@@ -73,3 +73,62 @@ body[data-ride] #arrival{visibility:hidden}
 body[data-ride="ufo"] #scene::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#fff9d9,#e3d9b7);opacity:var(--beam-wash,0);pointer-events:none}
 
 .fact-year ol{list-style:none;padding:0 0 0 .85em;margin:.45em 0 0;border-left:1px solid #aa9165}.fact-year li+li{margin-top:.8em}.fact-year li strong{font-variant-numeric:tabular-nums}.fact-year li a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}.fact-year li p{margin:.16em 0 0}
+
+#author-key {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(max(13px, env(safe-area-inset-top)) + 100px);
+  inset-inline-end: max(19px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 9px;
+  color: #304839;
+  font: 650 14px var(--serif);
+  isolation: isolate;
+}
+#author-key::before {
+  content: '';
+  position: absolute;
+  inset: 7px 0;
+  z-index: -1;
+  background: #f3e6c6;
+  border-block: 1px solid #a18e64;
+  box-shadow: 0 2px 3px #34241848;
+  transform: rotate(-2deg);
+}
+#author-key:hover::before, #author-key:focus-visible::before { background: #fff4d9; }
+.author-letter { display: flow-root; overflow-wrap: anywhere; }
+.author-portrait {
+  float: left;
+  width: clamp(106px, 35%, 173px);
+  height: auto;
+  margin: 4px 17px 6px 2px;
+  background: #f4e9ce;
+  transform: rotate(-2deg);
+  box-shadow: 1px 3px 5px #49382740;
+}
+.author-letter p { margin: 3px 0 12px; }
+.author-letter a { color: #2d5341; text-decoration: underline; text-underline-offset: 3px; }
+.author-letter a:focus-visible { outline-offset: 2px; }
+.author-letter .author-sign { color: #664534; }
+.author-sign i { font: italic 550 23px var(--serif); }
+.author-letter footer {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 9px;
+  border-top: 1px solid #b7a37d;
+}
+.author-letter footer a { padding: 4px 0; }
+@media (max-width: 680px) {
+  #author-key {
+    inset-block-start: calc(max(7px, env(safe-area-inset-top)) + 77px);
+    inset-inline-end: max(9px, env(safe-area-inset-right));
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .author-portrait { width: 32%; margin-right: 12px; }
+}
