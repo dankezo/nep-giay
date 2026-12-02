@@ -132,3 +132,51 @@ body[data-ride="ufo"] #scene::after{content:"";position:absolute;inset:0;backgro
   }
   .author-portrait { width: 32%; margin-right: 12px; }
 }
+
+/* A separate first page, before the phone requests the 3D pack. */
+@media (pointer: coarse) and (max-width: 600px) and (orientation: portrait) {
+  html, body { background: #f1e6c9; }
+  #stage { visibility: hidden; }
+}
+#turn-phone {
+  text-align: center;
+  width: min(87vw, 370px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  color: #30493c;
+  background: transparent;
+  outline: 0;
+  padding: 12px;
+  box-sizing: border-box;
+}
+#turn-phone::backdrop {
+  background: repeating-linear-gradient(9deg, #9673430c 0 .6px, transparent .6px 6px), #f3e8cd;
+  backdrop-filter: none;
+}
+.turn-print { position: relative; width: 155px; margin: 14px auto 28px; }
+.turn-stamp {
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 79px;
+  margin-inline: auto;
+  border: 3px solid #546856;
+  border-radius: 10px;
+  background: #e3dfb9;
+  box-shadow: 2px 3px #bfaf88;
+  transform: rotate(-6deg);
+}
+.turn-stamp svg { width: 85%; height: 95%; }
+.turn-arrow { position: absolute; width: 57px; right: -9px; top: -24px; color: #944934; }
+.turn-imprint { font: 650 13px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #7e533a; }
+#turn-title { margin: 6px auto 12px; font: 550 clamp(27px, 8vw, 36px)/1.18 var(--serif); text-wrap: balance; }
+#turn-note { margin: 0 auto; max-width: 28ch; font: 400 16px/1.45 var(--sans); color: #5e5340; }
+@media (pointer: coarse) {
+  #head-read { width: 44px; height: 44px; pointer-events: auto; padding: 0; place-items: center; }
+  #head-read span { min-width: 0; padding: 1px 4px; border-radius: 4px; font-size: 11px; box-shadow: 0 1px 2px #3e281f30; }
+  #head-read span::after { bottom: -3px; width: 4px; height: 4px; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .navigator { bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100% - 290px); }
+  #head-read:not([hidden]) ~ .navigator #arrival { display: none; }
+}

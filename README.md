@@ -43,7 +43,7 @@ The streets draw from 27 house models. Hàng Đào pairs shopfronts with family 
 
 ![Hàng Đào and the cathedral square before and after the street material update](docs/media/street-surfaces.jpg)
 
-Look down on Hàng Đào. Fine aggregate catches the sun on the asphalt, a narrow course of drain stones runs beside the kerb, and staggered granite slabs lead into the square. Footsteps, horns and the passport chime make up the soundtrack. The four street prints are baked from [the material generator](tools/print-street-stock.py) using NumPy and Pillow.
+Look down on Hàng Đào. Fine aggregate catches the sun on the asphalt, a narrow course of drain stones runs beside the kerb, and staggered granite slabs lead into the square. Soft piano plays beneath footsteps, horns and the passport chime. Phones open the game in landscape. The four street prints are baked from [the material generator](tools/print-street-stock.py) using NumPy and Pillow.
 
 [See the lake, shop roofs and railway before and after the lighting pass.](docs/media/lighting-study.jpg)
 

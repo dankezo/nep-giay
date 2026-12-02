@@ -18,7 +18,7 @@ for(const style of ['_placeholder','swap-test','papercraft-autumn'])test('click 
  expect((await state(page)).footTarget).toBeNull();await page.keyboard.press('m');await expect(page.locator('.bigmap')).toBeVisible();
 });
 test('tap walks to the pavement on an actual touch event',async({browser,baseURL})=>{
- const page=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:430,height:780}});
+ const page=await browser.newPage({hasTouch:true,isMobile:true,viewport:{width:780,height:430}});
  try{
   await page.goto(baseURL+'/?capture=motion&lang=vi');await expect(page.locator('body')).toHaveAttribute('data-style','papercraft-autumn');
   const start=(await state(page)).pos,goal={x:start.x-.6,z:start.z-.8};await clickGround(page,goal,true);

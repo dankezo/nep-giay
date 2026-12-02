@@ -26,7 +26,7 @@ for(const style of ['_placeholder','papercraft-autumn','swap-test'])test(style+'
  await page.reload();await expect(page.locator('body')).toHaveAttribute('data-style',style);await page.locator('#manual').click();await page.locator('[data-nav="passport"]').click();await expect(page.locator('.passport-stamp.collected')).toHaveCount(world.landmarks.length);expect(errors).toEqual([]);
 });
 test('touch, unavailable storage, minimap and language override',async({browser})=>{
- const ctx=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const ctx=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:844,height:390},reducedMotion:'reduce'});
  await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('unavailable')}})});
  const page=await ctx.newPage();await page.goto(('http://127.0.0.1:'+(process.env.PLAY_PORT||4179))+'/?style=swap-test&lang=en&capture=1');await expect(page.locator('body')).toHaveAttribute('data-ready','true');
  await page.locator('#mini').tap();await expect(page.locator('.bigmap')).toBeVisible();await page.locator('.map-pin[data-pick="thap-rua"]').tap();await expect(page.locator('dialog')).not.toBeVisible();

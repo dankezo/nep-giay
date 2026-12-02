@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';import AxeBuilder from '@
 const world=JSON.parse(readFileSync(new URL('../../data/world.json',import.meta.url),'utf8')) as {landmarks:{id:string}[]};
 async function tabTo(page:Page,selector:string){for(let i=0;i<80;i++){if(await page.locator(selector).evaluate(e=>e===document.activeElement))return;await page.keyboard.press('Tab')}throw Error('No keyboard focus: '+selector)}
 for(const pack of ['swap-test','papercraft-autumn'])for(const touch of [false,true])test(pack+' · '+(touch?'touch':'keyboard')+' completes the passport and navigates the list',async({browser})=>{
- const ctx=await browser.newContext({hasTouch:touch,isMobile:touch,viewport:touch?{width:390,height:844}:{width:1366,height:900},reducedMotion:'reduce'});try{
+ const ctx=await browser.newContext({hasTouch:touch,isMobile:touch,viewport:touch?{width:844,height:390}:{width:1366,height:900},reducedMotion:'reduce'});try{
  const page=await ctx.newPage();await page.goto(('http://127.0.0.1:'+(process.env.PLAY_PORT||4179))+'/?style='+pack+'&lang=vi&capture=test');await expect(page.locator('body')).toHaveAttribute('data-ready','true');
  for(const v of (await new AxeBuilder({page}).include('main').analyze()).violations)expect(['critical','serious'],JSON.stringify({rule:v.id,nodes:v.nodes.map(n=>[n.target,n.failureSummary])})).not.toContain(v.impact);
  if(touch){const cdp=await ctx.newCDPSession(page);const b=(await page.locator('#stick').boundingBox())!,x=b.x+b.width/2,y=b.y+b.height/2;const before=await page.evaluate(()=>JSON.stringify((window as any).atlasReview.state().pos));

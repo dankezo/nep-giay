@@ -8,7 +8,7 @@ import sys
 project = Path(__file__).resolve().parents[1]
 public = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else project / "dist"
 run([sys.executable, str(project / "tools/vendor/antiRea/verify-build.py"), str(public)], check=True)
-permitted = {"index.html", "licenses/credits.md", "licenses/WORLD.md", "licenses/world.json",
+permitted = {"index.html", "lakeside-piano.mp3", "licenses/credits.md", "licenses/WORLD.md", "licenses/world.json",
              "licenses/papercraft-MIT.txt", "licenses/three-MIT.txt", "licenses/Playfair-Display-OFL.txt",
              "licenses/Source-Sans-3-OFL.txt"}
 seen = set()

@@ -4,6 +4,7 @@ import './page.css';
 import {nearPlaces} from '../core/nearby';
 import type {Daylight} from '../render/contract';
 import {composeDistricts} from '../render/site-layout';
+import {phonePortrait, requestInitialLandscape, labelTurnSheet, showTurnSheet, hideTurnSheet} from './phone-orientation';
 import {authorNote} from './author';
 import {coverMark, compassRose} from './bindings';
 import vi from '../core/i18n/vi.json';import en from '../core/i18n/en.json';
@@ -28,7 +29,7 @@ const $=<T extends Element=HTMLElement>(q:string)=>document.querySelector<T>(q)!
 const qs=new URLSearchParams(location.search),urlLang=qs.get('lang'),savedLang=read<unknown>('language',null);
 let lang:Lang=initialLang(urlLang,savedLang,navigator.language),manualLang=false;
 const t=(k:keyof typeof vi)=>(lang==='vi'?vi:en)[k];
-const sound=new PaperSounds();sound.muted=read('muted',false);
+const sound=new PaperSounds();sound.muted=read('muted',false);sound.pianoEnabled=read('piano',true);
 const streets=new Streets(world),walker=new Walker(streets,world.spawn);
 const landmarks=new Map(world.landmarks.map(l=>[l.id,l])),stamps=cleanStamps(read('stamps',[]),new Set(landmarks.keys()));
 const name=(id:string)=>facts.get(id)?.name[lang]??id;
@@ -107,6 +108,7 @@ function initShell(){
  $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true">[I]</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><button type="button" id="author-key" data-act="author" aria-haspopup="dialog">'+icon('leaf',15)+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
 }
 function paintLabels(){
+ labelTurnSheet(lang);
  document.documentElement.lang=lang;document.title=t('title')+' '+t('season')+' · Nếp Giấy';
  $('#place-title').innerHTML='<i></i><span>'+t('title')+' <em>'+t('season')+'</em></span>';
  $('#manual span').textContent=t('journal')+' [B]';$('#manual').setAttribute('aria-label',t('journal')+' [B]');
@@ -241,6 +243,7 @@ function renderModal(){
  if(modalType==='options'){title=t('options');cap=t('journal');
   content='<div class="option-row"><strong>'+t('lang')+'</strong><div class="langs">'+(['vi','en'] as const).map(v=>'<button data-lang="'+v+'" aria-pressed="'+(v===lang)+'">'+(v==='vi'?'Tiếng Việt':'English')+'</button>').join('')+'</div></div>'+
   '<div class="option-row"><strong>'+t('sound')+'</strong>'+actionButton('sound',sound.muted?'mute':'volume',t(sound.muted?'unmute':'mute'),'ink-button')+'</div>'+
+  '<div class="option-row"><strong>'+t('piano')+'</strong><button class="ink-button" data-act="piano" aria-label="'+t('piano')+'" aria-pressed="'+sound.pianoEnabled+'">'+t(sound.pianoEnabled?'on':'off')+'</button></div>'+
   '<div class="option-row"><strong>'+(lang==='vi'?'Ánh sáng':'Light')+'</strong><div class="time-picks">'+Object.entries(lightsText).map(([id,label])=>'<button data-light="'+id+'" aria-pressed="'+(lightMode===id)+'">'+label[lang]+'</button>').join('')+'</div></div>'+
   '<div class="option-row"><strong>'+t('zoom')+'</strong><div class="zoom-buttons">'+sceneButtons('zoom-out','minus','zoomOut')+'<output>'+Math.round(zoom*100)+'%</output>'+sceneButtons('zoom-in','plus','zoomIn')+'</div></div>'+
   (import.meta.env.DEV?'<label class="option-row">'+t('dev')+'<select id="dev-style">'+styles().map(s=>'<option '+(s===packName?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>':'')+actionButton('credits','info',t('credits'),'ink-link');
@@ -297,12 +300,14 @@ function act(action:string){
  case 'follow':cancelFootPath();if(!target)pin(selected);refreshRoute();auto=guide.length>0;renderAction();$('#scene').focus();break;
  case 'stop':endRide();auto=false;renderAction();break;
  case 'clear':clearTarget();break;
- case 'sound':sound.muted=!sound.muted;save('muted',sound.muted);paintLabels();if(!sound.muted)sound.play('fold');break;
+ case 'piano':sound.pianoEnabled=!sound.pianoEnabled;save('piano',sound.pianoEnabled);sound.syncMusic();renderModal();$<HTMLButtonElement>('[data-act="piano"]').focus();break;
+ case 'sound':sound.muted=!sound.muted;sound.syncMusic();save('muted',sound.muted);paintLabels();if(!sound.muted)sound.play('fold');break;
  case 'zoom-in':case 'zoom-out':zoom=Math.min(1.8,Math.max(.55,zoom+(action==='zoom-in'?.15:-.15)));instance?.setZoom?.(zoom);instance?.setCameraTarget(walker.pos,{zoom});if(modalType==='options')renderModal();break;
  }
 }
 function pickFromScene(id:string){if(!studyId&&!modalType)pin(id)}
 document.addEventListener('click',e=>{
+ if(phonePortrait.matches)return;
  const el=(e.target as Element).closest<HTMLElement>('button,[data-pick],a');if(!el)return;sound.unlock();
  if(el.dataset.light&&Object.hasOwn(lightsText,el.dataset.light)){lightMode=el.dataset.light as LightMode;save('daylight',lightMode);updateLight(performance.now());renderModal();return}
  if(el.dataset.lang){changeLang(el.dataset.lang as Lang);return}
@@ -317,6 +322,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if((e.target as HTMLElement).id==='search'){listQuery=(e.target as HTMLInputElement).value;$('#listrows').innerHTML=listRows()}});
 const movement=['w','a','s','d','arrowleft','arrowright','arrowup','arrowdown'];
 document.addEventListener('keydown',e=>{
+ if(phonePortrait.matches)return;
  if(e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.key==='Tab')return;
  sound.unlock();const k=e.key.toLowerCase();if(studyId){if(k==='escape'){e.preventDefault();finishStudy();}if(k==='arrowleft'||k==='arrowright'){e.preventDefault();act(k==='arrowleft'?'turn-left':'turn-right');}return;}if(modalType){if(k==='escape'){e.preventDefault();hideDialog();return;}if((k==='b'||k==='g')&&!e.repeat&&!e.isComposing&&!(e.target as HTMLElement).closest('input,textarea,select,[contenteditable]')){e.preventDefault();hideDialog();return}if((k==='enter'||k===' ')&&!e.repeat&&(e.target as HTMLElement).dataset.pick){e.preventDefault();const id=(e.target as HTMLElement).dataset.pick!;hideDialog();pin(id)}return}
  if(e.ctrlKey||e.metaKey||e.altKey||(e.target as HTMLElement).closest('input,textarea,select,[contenteditable]'))return;
@@ -355,6 +361,7 @@ function positionReadPrompt(){
  if(x!==headX||y!==headY){button.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';headX=x;headY=y;}
 }
 function tick(now:number){
+ if(phonePortrait.matches){lastFrame=now;requestAnimationFrame(tick);return;}
  updateLight(now);const dt=Math.min(.08,(now-lastFrame)/1000);lastFrame=now;
  if(instance&&ride==='ufo'){flyHome(now);}
  else if(instance&&!modalType&&!studyId){
@@ -423,7 +430,30 @@ drawing.addEventListener('pointermove',e=>{if(!studyId||!drag)return;orbit-=(e.c
 drawing.addEventListener('lostpointercapture',()=>{drag=null;});
 startStick();
 const dlg=$<HTMLDialogElement>('#dlg');dlg.addEventListener('cancel',e=>{e.preventDefault();hideDialog()});dlg.addEventListener('click',e=>{if(e.target===dlg)hideDialog()});
-new ResizeObserver(resize).observe($('#scene'));void swap(packName);requestAnimationFrame(tick);
+new ResizeObserver(resize).observe($('#scene'));
+let sceneStarted=false,turnedAt:number|null=null;
+function syncOrientation(){
+ const now=performance.now();
+ sound.gamePaused=phonePortrait.matches;sound.syncMusic();
+ if(phonePortrait.matches){
+  if(turnedAt===null)turnedAt=now;
+  keys.clear();joystick=null;inputBasis=null;velocity.x=velocity.z=0;drag=null;
+  showTurnSheet();return;
+ }
+ hideTurnSheet();
+ if(turnedAt!==null){
+  const elapsed=now-turnedAt;
+  if(ride==='ufo')flightStart+=elapsed;
+  if(pickupUntil>turnedAt)pickupUntil+=elapsed;
+  lastFrame=now;turnedAt=null;
+ }
+ if(!sceneStarted){sceneStarted=true;void swap(packName);requestAnimationFrame(tick);}
+ else resize();
+}
+phonePortrait.addEventListener('change',syncOrientation);syncOrientation();requestInitialLandscape();
+document.addEventListener('pointerup',()=>{if(!phonePortrait.matches)sound.unlock();},{passive:true});
+document.addEventListener('visibilitychange',()=>sound.syncMusic());
+window.addEventListener('pageshow',()=>sound.syncMusic());
 document.addEventListener('change',e=>{const s=e.target as HTMLSelectElement;if(import.meta.env.DEV&&s.id==='dev-style')void swap(s.value)});
 window.setTimeout(()=>{$('#place-title').hidden=true},5200);
 if(!validLang(urlLang)&&!validLang(savedLang))void countryLanguage(document.querySelector<HTMLMetaElement>('meta[name="country"]')?.content).then(l=>{if(l&&!manualLang&&lang!==l){lang=l;paintLabels()}});

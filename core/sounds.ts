@@ -1,9 +1,20 @@
 export class PaperSounds{
  private ctx?:AudioContext; private last=0;
  private soles:AudioBuffer[]=[]; private nextSole=0;
- unlocked=false; muted=false;
+ private piano?:HTMLAudioElement;
+ unlocked=false; muted=false; pianoEnabled=true; gamePaused=false;
+ syncMusic(){
+  if(!this.unlocked||this.muted||!this.pianoEnabled||this.gamePaused||document.hidden){
+   this.piano?.pause();return;
+  }
+  if(!this.piano){
+   this.piano=new Audio(import.meta.env.BASE_URL+'lakeside-piano.mp3');
+   this.piano.loop=true;
+  }
+  if(this.piano.paused)void this.piano.play().catch(()=>{/* Retry on the next gesture. */});
+ }
  unlock(){
-  this.unlocked=true;if(this.muted)return;
+  this.unlocked=true;this.syncMusic();if(this.muted||this.gamePaused)return;
   try{const c=this.ctx??=new AudioContext({latencyHint:'interactive'});if(c.state==='suspended')void c.resume().catch(()=>{});}catch{/* Sound is optional. */}
  }
  private footstep(c:AudioContext){
@@ -24,7 +35,7 @@ export class PaperSounds{
   source.connect(c.destination);source.onended=()=>source.disconnect();source.start();
  }
  play(kind:'fold'|'stamp'|'complete'|'step'|'horn'|'discover'|'collect'){
-  if(!this.unlocked||this.muted)return;
+  if(!this.unlocked||this.muted||this.gamePaused||document.hidden)return;
   try{
    const c=this.ctx??=new AudioContext({latencyHint:'interactive'}),t=c.currentTime;
    if(kind==='step'){if(c.state==='running')this.footstep(c);return;}

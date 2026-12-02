@@ -1,5 +1,7 @@
 # Giấy phép và ghi công
 
+- Piano « Mặt hồ sớm » / *Morning on the Lake*. Original score for Nếp Giấy, performed with Alexander Holm’s [Salamander Grand Piano v3](https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Soft-velocity recordings were transposed, mixed and encoded for this game.
+
 - Dữ liệu đường và mặt nước © OpenStreetMap contributors, ODbL 1.0. [Ghi công và giấy phép](https://www.openstreetmap.org/copyright) · [Nguồn trích Geofabrik](https://download.geofabrik.de/asia/vietnam.html). Bản dữ liệu phái sinh và cache tương ứng nằm trong data và data/raw, kèm quy trình tái tạo trong docs/WORLD.md. Dữ liệu bản đồ phái sinh phát hành theo ODbL 1.0.
 - Thư viện chuyển động papercraft của Shikhar, MIT, commit 30e9aaff8aa244e2237f3ea8921952dcd2e8cda8, thông báo kèm bản sao mã trong styles/papercraft-autumn/vendor. [Kho gốc](https://github.com/xikhar/papercraft).
 - Playfair Display và Source Sans 3 dùng SIL Open Font License 1.1. Three.js dùng MIT. Các hình in minh họa và cảnh được dựng trong dự án. Tư liệu ngoài được liệt kê bằng liên kết trong research/MOODBOARD.md.
