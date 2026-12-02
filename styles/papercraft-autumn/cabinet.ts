@@ -10,8 +10,8 @@ import {inscription} from './civic-models';
 
 export function architectureStudy(texture:T.Texture,world:World){
  const room=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.02,90);
- room.background=new T.Color('#dfdbc9');room.add(new T.HemisphereLight('#fff9eb','#c5b99f',1.36));
- const key=new T.DirectionalLight('#fff1d8',2.42);
+ room.background=new T.Color('#e5e7e0');room.add(new T.HemisphereLight('#f2f7fa','#c7c8bd',1.36));
+ const key=new T.DirectionalLight('#fffaf0',2.42);
  key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.00024;key.shadow.radius=2;
  room.add(key,key.target);let lightingDirty=true;
  const floor=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShadowMaterial({color:'#51473a',opacity:.15}));

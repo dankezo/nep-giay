@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {Card,skin,nationalFlag} from './paper';
 
-const cream='#e4dbc1',lime='#d7cba8',granite='#8e8985',iron='#414d49';
+const cream='#e9e9df',lime='#d7d6c6',granite='#8e8985',iron='#414d49';
 function step(m:Card,width:number,front:number,n:number){
  for(let i=0;i<n;i++)m.box(0,.034+i*.051,front-i*.083,width-i*.045,.065,.24,'#a69e92',skin.brick);
 }

@@ -9,6 +9,7 @@ import {streetAir} from './street-air';
 import {streetScenes,taxi,saucer,hiredVehicle} from './neighbourhood';
 import type {StylePack,StyleInstance,World,Point,MountOpts} from '../../render/contract';
 import {skyShadow} from './clouds';
+import {paperSky} from './sky';
 import {seasonalLife,kiosk} from './almanac';
 import type {Daylight} from '../../render/contract';
 import lights from './tokens/lights.json';
@@ -50,7 +51,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const gl=renderer.getContext(),adapter=gl.getExtension('WEBGL_debug_renderer_info');
  const software=!!adapter&&/swiftshader|llvmpipe|softpipe|software rasterizer|basic render/i.test(String(gl.getParameter(adapter.UNMASKED_RENDERER_WEBGL)));
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
- renderer.setClearColor('#e5d3ab');const canvas=renderer.domElement;canvas.style.cssText='width:100%;height:100%;display:block;touch-action:none';canvas.setAttribute('aria-hidden','true');container.append(canvas);
+ const canvas=renderer.domElement;canvas.style.cssText='width:100%;height:100%;display:block;touch-action:none';canvas.setAttribute('aria-hidden','true');container.append(canvas);
  const tex=printAtlas(),paper=new T.MeshLambertMaterial({vertexColors:true,map:tex,side:T.DoubleSide});
  // Use multisample coverage when a foreground roof or canopy obscures the traveller.
  paper.onBeforeCompile=(shader)=>{
@@ -88,30 +89,20 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  if(phone)sun.shadow.mapSize.setScalar(Math.min(1024,lights.shadowMap));
  const spawn=world.nodes.find(n=>n.id===world.spawn)??world.nodes[0];
  // A painted horizon softens the visible edge of the diorama in the two low views.
- const daylightHorizon=new T.Color('#ecd9b1'),nightHorizon=new T.Color('#687792');
+ const horizons={morning:new T.Color('#e3eeef'),afternoon:new T.Color('#edece4'),night:new T.Color('#687792')};
+ const horizon=horizons.afternoon.clone(),fromHorizon=horizon.clone();
+ renderer.setClearColor(horizon);
  // Keep the same material programs for all views. Enabling fog on the first
  // shoulder frame used to compile a new variant for every visible material.
- const lowFog=new T.Fog(daylightHorizon,160,200);
+ const lowFog=new T.Fog(horizon,160,200);
  scene.fog=lowFog;
- const skyMaterial=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,
-  uniforms:{night:{value:0}},vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform float night;varying vec3 dir;
-  void main(){vec3 v=normalize(dir);float h=smoothstep(-.04,.75,v.y);
-   vec3 horizon=mix(vec3(.839,.694,.446),vec3(.138,.184,.287),night);
-   vec3 top=mix(vec3(.31,.57,.67),vec3(.019,.040,.097),night);
-   float w=sin(v.x*9.+v.z*3.)*.016+sin(v.z*17.)*.009;
-   float band=exp(-pow((v.y-.16-w)*34.,2.))*.24+exp(-pow((v.y-.31+w)*46.,2.))*.14;
-   vec3 col=mix(horizon,top,h)+vec3(1.,.87,.70)*band*(1.-.8*night);
-   gl_FragColor=vec4(col,1.);
-   #include <colorspace_fragment>
-  }`});
- const lowSky=new T.Mesh(new T.SphereGeometry(70,32,16),skyMaterial);
- lowSky.renderOrder=-2;lowSky.visible=false;scene.add(lowSky);rendererResources.push(skyMaterial);
+ const {dome:lowSky,material:skyMaterial,mask:skyMask}=paperSky(horizon);
+ scene.add(lowSky);rendererResources.push(skyMaterial,skyMask);
  const camera=new T.PerspectiveCamera(lensSettings.fov,1,lensSettings.near,lensSettings.far);
  const viewFrustum=new T.Frustum(),viewMatrix=new T.Matrix4(),viewSphere=new T.Sphere();
  function inView(p:Point,radius:number){
   viewSphere.center.set(p.x,.82,p.z);viewSphere.radius=radius;
-  return (!lowSky.visible||Math.hypot(p.x-camera.position.x,p.z-camera.position.z)<lowFog.far+radius)&&viewFrustum.intersectsSphere(viewSphere);
+  return (haze<.001||Math.hypot(p.x-camera.position.x,p.z-camera.position.z)<lowFog.far+radius)&&viewFrustum.intersectsSphere(viewSphere);
  }
  const away=new T.Vector2(.52,.854).normalize();
  const up={x:-away.x,z:-away.y};let heroPos:Point={x:spawn.x,z:spawn.z},heroHeading=Math.PI,walking=false;
@@ -143,7 +134,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const seasons=seasonalLife(world,opts.surface,material,()=>opts.onSound?.('horn'));scene.add(seasons.group);
  let lightPhase:Daylight='afternoon';
  const lightPresets={
-   morning:['#c3e1ef','#e5bfa1','#fff1d0',1.42,2.72,14,11,-7],
+   morning:['#d8e6f4','#d1d2c7','#fffdf7',1.50,2.86,14,11,-7],
    afternoon:[lights.sky,lights.bounce,lights.key,lights.fill,lights.strength,...lights.offset],
    night:['#a7bde3','#8d7189','#c9ddff',.99,.88,-6,15,-7]
  } as const;
@@ -153,7 +144,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const endSky=new T.Color(),endBounce=new T.Color(),endKey=new T.Color(),endOffset=new T.Vector3();
  function setDaylight(value:Daylight){
   if(value===lightPhase)return;
-  fromSky.copy(fill.color);fromBounce.copy(fill.groundColor);fromKey.copy(sun.color);fromOffset.copy(lightOffset);
+  fromHorizon.copy(horizon);fromSky.copy(fill.color);fromBounce.copy(fill.groundColor);fromKey.copy(sun.color);fromOffset.copy(lightOffset);
   fromStrength=sun.intensity;fromAmbient=fill.intensity;fromNight=nightFactor;lightPhase=value;lightMix=0;
   const [sky,bounce,key,,,x,y,z]=lightPresets[value];endSky.set(sky);endBounce.set(bounce);endKey.set(key);endOffset.set(x,y,z);
   dirty=true;
@@ -161,6 +152,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  function blendLight(dt:number){
   if(lightMix===1)return;
   lightMix=Math.min(1,lightMix+(opts.reducedMotion?1:dt/3.4));const u=lightMix*lightMix*(3-2*lightMix);
+  horizon.lerpColors(fromHorizon,horizons[lightPhase],u);renderer.setClearColor(horizon);
   fill.color.lerpColors(fromSky,endSky,u);fill.groundColor.lerpColors(fromBounce,endBounce,u);sun.color.lerpColors(fromKey,endKey,u);
   const preset=lightPresets[lightPhase];fill.intensity=T.MathUtils.lerp(fromAmbient,preset[3],u);sun.intensity=T.MathUtils.lerp(fromStrength,preset[4],u);
   lightOffset.lerpVectors(fromOffset,endOffset,u);nightFactor=T.MathUtils.lerp(fromNight,lightPhase==='night'?1:0,u);
@@ -456,8 +448,15 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
     camera.lookAt(cameraAim);
     if(camera.fov!==fov||camera.near!==nearPlane){camera.fov=fov;camera.near=nearPlane;camera.updateProjectionMatrix();}
     lowFog.near=T.MathUtils.lerp(160,15,haze);lowFog.far=T.MathUtils.lerp(200,43,haze);
-    lowSky.visible=haze>.001;
-    if(lowSky.visible){lowSky.position.copy(camera.position);skyMaterial.uniforms.night.value=nightFactor;lowFog.color.lerpColors(daylightHorizon,nightHorizon,nightFactor);}
+    const depression=Math.atan2(camera.position.y-cameraAim.y,Math.hypot(camera.position.x-cameraAim.x,camera.position.z-cameraAim.z));
+    lowSky.visible=depression<T.MathUtils.degToRad(fov*.5)+.04;
+    lowFog.color.copy(horizon);
+    if(lowSky.visible){
+      lowSky.position.copy(camera.position);
+      skyMaterial.uniforms.night.value=nightFactor;
+      skyMaterial.uniforms.sunDirection.value.copy(lightOffset).normalize();
+      skyMaterial.uniforms.drift.value=opts.reducedMotion?0:(clock*.00024)%1;
+    }
     camera.updateMatrixWorld();viewFrustum.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     if(dist(current,generatedAt)>6.5)populate(current);
     if(dist(current,lastShadow)>2.4){

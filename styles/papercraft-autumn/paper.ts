@@ -189,12 +189,12 @@ const leafGeometry=new T.ExtrudeGeometry(leafShape,{depth:1,bevelEnabled:false,c
 type Palette = {wall:string;trim:string;shutter:string;roof:string};
 const streetside:Palette[]=[
  {wall:'#e6aa44',trim:'#f0d292',shutter:'#345947',roof:'#ae603b'},
- {wall:'#e9d6b4',trim:'#f2e3c8',shutter:'#3e6250',roof:'#9c573c'},
+ {wall:'#e5e5db',trim:'#f4f1e8',shutter:'#3e6250',roof:'#9c573c'},
  {wall:'#e4b957',trim:'#e5cb91',shutter:'#506949',roof:'#b66a43'},
- {wall:'#d4a16c',trim:'#efcd9c',shutter:'#3c6658',roof:'#925a3e'},
- {wall:'#e4c784',trim:'#f5dfa9',shutter:'#366559',roof:'#94503b'},
- {wall:'#c0bba0',trim:'#eddbba',shutter:'#345e4c',roof:'#86523b'},
- {wall:'#deaf92',trim:'#f3d4af',shutter:'#406653',roof:'#995037'},
+ {wall:'#c9d5cb',trim:'#ecebe0',shutter:'#3c6658',roof:'#925a3e'},
+ {wall:'#ece9da',trim:'#f7f4e9',shutter:'#366559',roof:'#94503b'},
+ {wall:'#b8c4c4',trim:'#e7e8de',shutter:'#345e4c',roof:'#86523b'},
+ {wall:'#d8b09d',trim:'#f1e5d8',shutter:'#406653',roof:'#995037'},
 ];
 function moulding(m:Card,w:number,d:number,y:number,h:number,depth:number,col:string){
   m.box(0,y,0,w+depth,h,d+depth,col,skin.plaster);

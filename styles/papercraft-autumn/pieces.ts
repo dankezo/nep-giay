@@ -31,7 +31,7 @@ function turtle() {
   base(m,2.68,1.64,.19,.15,'#a3a28a');
   for(let i=0;i<23;i++){const row=i%3,x=(Math.floor(i/3)-3.5)*.294+row*.071; m.box(x,.267+row*.035,.831,.11+(i%4)*.022,.02+(i%2)*.01,.016,['#9f9b76','#898c70','#a6a788'][i%3]);}
   const decks=[[2.43,1.48,.34,.86],[1.87,1.13,1.33,.72],[.93,.67,2.17,.64]];
-  for(const [w,d,y,h] of decks){const col=y>2?'#c6b99c':'#c7c6ad';
+  for(const [w,d,y,h] of decks){const col=y>2?'#cac8b7':'#cecec0';
     arcade(m,w,h,y>2?1:3,0,y,d/2-.065,col);
     if(y<2){m.box(0,y+.034,0,w*.91,.045,d*.90,'#776e56',skin.brick);
       for(const axis of [-1,1])m.box(axis*w*.22,y+h*.40,0,.13,h*.76,d*.42,'#746f56',skin.brick);}
@@ -41,7 +41,7 @@ function turtle() {
     arcade(m,d,h,y>2?1:2,w/2-.07,y,0,col,PI/2);
     for(const side of [-1,1])for(const end of [-1,1]){m.box(side*(w/2-.05),y+h*.5,end*(d/2-.05),.13,h,.14,'#b2aa8d',skin.brick);
       m.box(side*(w/2-.05),y+h*.15,end*(d/2-.05),.20,.22,.22,'#b9a98a');}
-    base(m,w+.14,d+.14,y+h-.04,.11,'#a89c80');base(m,w+.24,d+.24,y+h+.045,.075,'#ddd0a8');
+    base(m,w+.14,d+.14,y+h-.04,.11,'#a89c80');base(m,w+.24,d+.24,y+h+.045,.075,'#deddd0');
     for(const s of [-1,1])for(let i=-2;i<3;i++)m.box(i*w*.19,y+h-.16,s*(d/2+.032),w*.1,.06,.035,'#afaa8b');}
   roof(m,2.92,1.05,.85,'#827b66',.21);
   for(const [w,d,y] of [[2.45,1.48,1.29],[1.9,1.15,2.13]])for(const f of [-1,1]){m.box(0,y+.055,f*d*.51,w,.055,.058,'#a08b6e');for(let k=-3;k<=3;k++)m.box(w*k*.153,y+.115,f*d*.51,.07,.15,.07,ink.bone);m.box(0,y+.165,f*d*.51,w,.036,.046,'#baab89');}
@@ -52,7 +52,7 @@ function turtle() {
   return m;
 }
 function cathedral(){
- const m=new Card(),wall='#91958f',limestone='#cbc6ad',recess='#394441',sill='#aba995';
+ const m=new Card(),wall='#91958f',limestone='#cdcfc4',recess='#394441',sill='#aba995';
  const arch=(x:number,y:number,z:number,w:number,h:number,c:string)=>{
   m.cut([[-w/2,0],[-w/2,h*.56],[-w*.43,h*.73],[-w*.26,h*.87],[0,h],[w*.26,h*.87],[w*.43,h*.73],[w/2,h*.56],[w/2,0]],x,y,z,.028,c);
  };

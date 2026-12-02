@@ -13,7 +13,7 @@ export function inside(p:Point,poly:Point[]) {let yes=false;for(let i=0,j=poly.l
 export function layout(world:World,material:T.MeshLambertMaterial,street:StreetSurface,stock:HTMLImageElement[]) {
  const group=new T.Group(),extraMaterials:T.Material[]=[],extraTextures:T.Texture[]=[];
  const minX=Math.min(...world.nodes.map(p=>p.x)),maxX=Math.max(...world.nodes.map(p=>p.x)),minZ=Math.min(...world.nodes.map(p=>p.z)),maxZ=Math.max(...world.nodes.map(p=>p.z));
- const ground=new Card();ground.box((minX+maxX)/2,-.21,(minZ+maxZ)/2,maxX-minX+300,.4,maxZ-minZ+300,'#aaa783',skin.ground);
+ const ground=new Card();ground.box((minX+maxX)/2,-.21,(minZ+maxZ)/2,maxX-minX+300,.4,maxZ-minZ+300,'#a3ad8d',skin.ground);
  const surface=new Card();
  function tiledMaterial(ix:number,iz:number){const source=material.map?.image as HTMLCanvasElement,cv=document.createElement('canvas');cv.width=cv.height=256;const ctx=cv.getContext('2d')!;ctx.drawImage(source,ix*256,iz*256,256,256,0,0,256,256);
    const t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;const m=material.clone();m.map=t;extraTextures.push(t);extraMaterials.push(m);return m;}
@@ -31,7 +31,7 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
    for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz);if(L<.02)continue;
      const angle=Math.atan2(dx,dz);
      surface.box((a.x+b.x)/2,.059,(a.z+b.z)/2,.34,.075,L+.12,'#a1a07d',skin.brick,0,angle);
-     surface.box((a.x+b.x)/2,.085,(a.z+b.z)/2,.18,.052,L+.08,'#ddcd9e',skin.brick,0,angle);}
+     surface.box((a.x+b.x)/2,.085,(a.z+b.z)/2,.18,.052,L+.08,'#c8c9b7',skin.brick,0,angle);}
  }
 
  // Continuous world-space UVs keep the paving joints aligned at every intersection.

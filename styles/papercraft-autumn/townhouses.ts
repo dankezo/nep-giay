@@ -10,16 +10,16 @@ const plans:Record<number,HousePlan>={
  [id.corner]:   {width:1.51,depth:1.77,floors:3,wall:'#dcc28b',joinery:'#47665a',front:'curve', roof:'pergola',shop:'cafe'},
  [id.loggia]:   {width:1.30,depth:1.85,floors:3,wall:'#c7d4c2',joinery:'#52746e',front:'recess',roof:'tank',shop:'glass'},
  [id.screen]:   {width:1.35,depth:1.81,floors:3,wall:'#bc7858',joinery:'#66564b',front:'screen',roof:'court',shop:'home'},
- [id.enclosed]: {width:1.42,depth:1.78,floors:3,wall:'#bfbba4',joinery:'#50665e',front:'cage',roof:'tank',shop:'repair'},
- [id.glass]:    {width:1.38,depth:1.83,floors:4,wall:'#dad9ce',joinery:'#495d60',front:'glass',roof:'tumble',shop:'glass'},
- [id.courtyard]:{width:1.26,depth:1.89,floors:2,wall:'#dec9a8',joinery:'#705145',front:'timber',roof:'court',shop:'books'},
+ [id.enclosed]: {width:1.42,depth:1.78,floors:3,wall:'#c6cfca',joinery:'#50665e',front:'cage',roof:'tank',shop:'repair'},
+ [id.glass]:    {width:1.38,depth:1.83,floors:4,wall:'#eeeee8',joinery:'#495d60',front:'glass',roof:'tumble',shop:'glass'},
+ [id.courtyard]:{width:1.26,depth:1.89,floors:2,wall:'#e4ddcb',joinery:'#705145',front:'timber',roof:'court',shop:'books'},
  [id.stepped]:  {width:1.48,depth:1.79,floors:2,wall:'#deb785',joinery:'#4b7261',front:'deco',roof:'tumble',shop:'cafe'},
  [id.workshop]: {width:1.31,depth:1.84,floors:2,wall:'#d0b399',joinery:'#49666c',front:'cage',roof:'drying',shop:'repair'},
  [id.gallery]:  {width:1.46,depth:1.78,floors:3,wall:'#c8ad9c',joinery:'#795950',front:'recess',roof:'drying',shop:'home'},
- [id.fins]:     {width:1.36,depth:1.83,floors:3,wall:'#d3c9aa',joinery:'#9f7152',front:'slats',roof:'pergola',shop:'books'},
+ [id.fins]:     {width:1.36,depth:1.83,floors:3,wall:'#e5e7df',joinery:'#9f7152',front:'slats',roof:'pergola',shop:'books'},
  [id.terrace]:  {width:1.27,depth:1.82,floors:3,wall:'#d2c3af',joinery:'#607266',front:'recess',roof:'pergola',shop:'home'},
 };
-const iron='#4e5a55',concrete='#d6ccba',glass='#6d8787',dark='#3f443c';
+const iron='#4e5a55',concrete='#d8d9d1',glass='#6d8787',dark='#3f443c';
 const storey=.75,firstSlab=.97;
 
 export function houseSign(type:number){
