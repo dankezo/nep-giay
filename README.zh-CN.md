@@ -8,7 +8,7 @@
 
 **19 处地标 · 游戏支持越南语和英语 · 支持键盘、鼠标和触屏**
 
-[下载游戏](https://github.com/dankezo/nep-giay/releases/latest) · [地标史料出处](docs/FACT_AUDIT.md) · [构建与测试记录](https://github.com/dankezo/nep-giay/actions/workflows/check.yml)
+**[立即在浏览器中游玩](https://dankezo.github.io/nep-giay/)** · [下载游戏](https://github.com/dankezo/nep-giay/releases/latest) · [地标史料出处](docs/FACT_AUDIT.md) · [构建与测试记录](https://github.com/dankezo/nep-giay/actions/workflows/check.yml)
 
 ## 收集第一枚印章
 

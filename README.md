@@ -8,7 +8,7 @@ Start at the edge of Hoàn Kiếm Lake. Follow a paper street inland, turn onto 
 
 **19 landmarks · Vietnamese and English in game · keyboard, mouse and touch**
 
-[Download the game](https://github.com/dankezo/nep-giay/releases/latest) · [View the source notes](docs/FACT_AUDIT.md) · [Build checks](https://github.com/dankezo/nep-giay/actions/workflows/check.yml)
+**[Play in your browser](https://dankezo.github.io/nep-giay/?lang=en)** · [Download the game](https://github.com/dankezo/nep-giay/releases/latest) · [View the source notes](docs/FACT_AUDIT.md) · [Build checks](https://github.com/dankezo/nep-giay/actions/workflows/check.yml)
 
 ## Your first stamp
 

@@ -8,7 +8,7 @@ Bắt đầu ở bờ Hồ Gươm. Qua Hàng Trống, rẽ vào phố Nhà Thờ
 
 **19 địa danh · Chơi bằng tiếng Việt hoặc tiếng Anh · Hỗ trợ bàn phím, chuột và cảm ứng**
 
-[Tải bản chơi](https://github.com/dankezo/nep-giay/releases/latest) · [Nguồn lịch sử từng thẻ](docs/FACT_AUDIT.md) · [Kết quả kiểm thử](https://github.com/dankezo/nep-giay/actions/workflows/check.yml)
+**[Chơi ngay](https://dankezo.github.io/nep-giay/?lang=vi)** · [Tải bản chơi](https://github.com/dankezo/nep-giay/releases/latest) · [Nguồn lịch sử từng thẻ](docs/FACT_AUDIT.md) · [Kết quả kiểm thử](https://github.com/dankezo/nep-giay/actions/workflows/check.yml)
 
 ## Con dấu đầu tiên
 
