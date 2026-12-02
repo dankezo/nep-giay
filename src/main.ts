@@ -1,3 +1,4 @@
+import {revealLakeside} from './opening';
 import {nextBanter,readingTime} from './banter';
 import type {RideMode,StreetRide} from '../render/contract';
 import './page.css';
@@ -402,7 +403,8 @@ async function swap(name:string){
   savedBearing=instance?.bearing?.()??savedBearing;instance?.dispose();for(const old of Array.from(scene.children))if(old!==layer)old.remove();
   instance=view;if(!instance.turnView&&[2,3].includes(viewIndex))viewIndex=0;instance.setView?.(views[viewIndex]);instance.setRide?.(streetRide()&&!cabVisible?null:ride);instance.setDaylight?.(activeLight);document.body.dataset.light=activeLight;packName=name;resize();instance.setHero(walker.pos,walker.heading,'idle');instance.setCameraTarget(walker.pos,{snap:true,zoom});if(savedBearing!==undefined)instance.restoreBearing?.(savedBearing);for(const l of world.landmarks)instance.placeMarker(l.id,l.id===target?'target':stamps.has(l.id)?'visited':'landmark');if(target)refreshRoute();if(lastFootPoint)instance.setFootTarget?.(lastFootPoint);
   instance.setLowPower?.(touchControls.matches&&lowPower);syncRenderPause();
-  $('#loading').hidden=true;document.body.dataset.ready='true';document.body.dataset.style=name;performance.mark('scene-ready');
+  document.body.dataset.ready='true';document.body.dataset.style=name;performance.mark('scene-ready');
+  revealLakeside($('#loading'),reduce,capture==='1'||capture==='test');
  }catch(err){layer.remove();if(epoch!==styleEpoch)return;console.error(err);if(name!=='_placeholder'){announce(t('fallback'));await swap('_placeholder')}else{const message=$('#loading p');if(message)message.textContent=t('loadError')}}
 }
 let promptId='',promptLang='',headX=NaN,headY=NaN;

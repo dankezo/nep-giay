@@ -1,6 +1,9 @@
 #loading {
  position:fixed;inset:0;z-index:6;overflow:hidden;isolation:isolate;
- display:grid;align-content:center;background:#d7e8df;color:#244f48;
+ color:#244f48;
+}
+.opening-sheet{
+ position:absolute;inset:0;display:grid;align-content:center;isolation:isolate;background:#d7e8df;
 }
 #loading[hidden]{display:none}
 .opening-print {
@@ -21,3 +24,49 @@
  .opening-print{background-size:145vw auto;background-position:57% 63%}
  .opening-caption{margin:0 0 36vh 10vw}
 }
+
+/* Three panels share one print registration. Each valley folds twice as far as
+   the first mountain, so adjacent paper edges stay joined throughout the turn. */
+#loading[data-reveal]{pointer-events:none}
+#loading[data-reveal="fold"] > .opening-sheet{visibility:hidden}
+#loading[data-reveal="dissolve"]{animation:print-dissolve 120ms ease-out both}
+.opening-map{position:absolute;inset:0;perspective:190vmax;perspective-origin:18% 48%}
+.opening-packet,.opening-hinge{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%}
+.opening-packet,.opening-hinge,.opening-face::after{
+ animation-duration:920ms;animation-timing-function:cubic-bezier(.42,.045,.27,1);animation-fill-mode:both
+}
+.opening-packet{animation-name:map-depart}
+.opening-hinge{right:auto;width:33.333333%;--turn:87deg;animation-name:map-crease}
+.opening-hinge > .opening-hinge{left:100%;width:100%;--turn:-174deg}
+.opening-hinge > .opening-hinge > .opening-hinge{--turn:174deg}
+.opening-face{position:absolute;inset:0;overflow:hidden;background:#d7e8df;backface-visibility:hidden}
+.opening-face .opening-sheet{width:300%;right:auto}
+.opening-face::after{
+ content:'';position:absolute;inset:0;pointer-events:none;animation-name:map-shade;
+ background:linear-gradient(90deg,#31534c38,transparent 16%,#fff9dc36 99.5%,#fbf2d3 100%)
+}
+.opening-hinge > .opening-hinge > .opening-face::after{
+ background:linear-gradient(90deg,#365b5396,#36534860 70%,#27493f85)
+}
+.opening-hinge > .opening-hinge > .opening-hinge > .opening-face::after{
+ background:linear-gradient(90deg,#fffce04a,transparent 52%,#f9edc57a 99.6%,#fcf2d7)
+}
+@keyframes map-crease{from{transform:rotateY(0)}to{transform:rotateY(var(--turn))}}
+@keyframes map-depart{
+ 0%{transform:translateX(0) rotateZ(0)}
+ 48%{transform:translateX(-1.5%) rotateZ(-.45deg)}
+ 100%{transform:translateX(-19%) rotateZ(-1.3deg)}
+}
+@keyframes map-shade{0%{opacity:0}24%{opacity:.26}70%,100%{opacity:1}}
+@keyframes print-dissolve{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .opening-packet,.opening-hinge,.opening-face::after{animation:none}
+}
+
+/* Let the water and tower appear before the controls settle around them. */
+#loading:not([hidden]) + #app :is(#place-title,#zone-pop,#head-read,#npc-line,.navigator){visibility:hidden}
+#loading:not([hidden]) + #app :is(#manual,#mini-dock,#street-tools,#author-key,#stick){opacity:0}
+#loading[data-reveal="fold"]:not([hidden]) + #app :is(#manual,#mini-dock,#street-tools,#author-key,#stick){
+ animation:arrival-tools 920ms ease-out both
+}
+@keyframes arrival-tools{0%,58%{opacity:0}96%,100%{opacity:1}}
