@@ -37,6 +37,10 @@ npm run dev
 
 ## 纸城是怎样搭起来的？
 
+![十二种河内街屋，从木窗布店到四层玻璃店面](docs/media/hanoi-townhouses.jpg)
+
+街区共使用 27 款房屋模型。桃行街的商铺旁留有通往楼上住房的窄门，瓦顶之间设有采光天井。教堂街沿路穿插低矮街屋，转弯就能望见双塔。这些模型取材于河内的住宅形式。[越南国家旅游局的建筑观察](https://vietnam.travel/things-to-do/5-ha-noi-cafes-architecture-enthusiasts/) · [VTN 建筑事务所的陶砖立面](https://vtnarchitects.net/bat-trang-house-pe191.html)
+
 ![桃行街和教堂广场在街面材质更新前后的实机对比](docs/media/street-surfaces.jpg)
 
 在桃行街低头看，阳光照出沥青里的细石颗粒。路缘排水石沿街延伸，错缝铺设的花岗岩石板一直通向广场。步行时可以听见脚步声、车喇叭和护照盖章的轻响。四张街面贴图由[材质生成脚本](tools/print-street-stock.py)使用 NumPy 和 Pillow 生成。

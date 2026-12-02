@@ -37,6 +37,10 @@ Thêm `?lang=vi` hoặc `?lang=en` để chọn ngôn ngữ. Thử `?style=swap-
 
 ## Thành phố được dựng thế nào?
 
+![Mười hai mẫu nhà Hà Nội, từ hiệu vải cửa gỗ đến cửa hiệu kính bốn tầng](docs/media/hanoi-townhouses.jpg)
+
+Các dãy phố dùng 27 mẫu nhà. Ở Hàng Đào, cửa tiệm sát lối lên gác của gia đình, sau lớp mái ngói có sân lấy sáng. Phố Nhà Thờ xen những mặt tiền thấp để khi rẽ vào vẫn thấy hai tháp chuông. Các căn nhà được dựng theo kiểu kiến trúc quan sát ở Hà Nội. [Ảnh và ghi chép của Cục Du lịch Quốc gia](https://vietnam.travel/things-to-do/5-ha-noi-cafes-architecture-enthusiasts/) · [Tư liệu gạch thông gió của VTN Architects](https://vtnarchitects.net/bat-trang-house-pe191.html)
+
 ![Hàng Đào và sân Nhà thờ Lớn trước và sau khi thay vật liệu mặt phố](docs/media/street-surfaces.jpg)
 
 Nhìn xuống phố Hàng Đào sẽ thấy hạt đá chìm trong nhựa, hàng đá thoát nước chạy dọc bó vỉa và những phiến đá lát so le dẫn vào sân. Khi đi chỉ còn tiếng chân, còi xe và tiếng đóng dấu hộ chiếu. Bốn ảnh vật liệu mặt phố được tạo bằng [mã dựng chất liệu](tools/print-street-stock.py), dùng NumPy và Pillow.

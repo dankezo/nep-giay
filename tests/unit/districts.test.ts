@@ -2,9 +2,22 @@ import {describe,expect,it} from 'vitest';
 import raw from '../../data/world.json';
 import {cathedralStatue,composeDistricts,groundCoordinates,jadeAxis} from '../../render/site-layout';
 import {Streets,Walker} from '../../core/navigation';
+import {townhouse} from '../../render/house-frontages';
+import {streetHouse} from '../../styles/papercraft-autumn/townhouses';
 
 const world=composeDistricts(raw),streets=new Streets(world),survey=new Streets(raw);
 describe('Mặt bằng các khu phố',()=>{
+ it('đặt mọi mẫu nhà mới lên lô có thật và giữ mặt tiền trong khoảng chừa cho hè',()=>{
+  const lots=new Set(streets.surface.placements.map(p=>p.key));
+  for(const type of Object.values(townhouse)){
+   expect(lots.has('house'+type)).toBe(true);
+   const model=streetHouse(type).geometry();model.computeBoundingBox();
+   const {min,max}=model.boundingBox!;
+   expect(Math.max(Math.abs(min.x),max.x)).toBeLessThan(1.05);
+   expect(Math.max(Math.abs(min.z),max.z)).toBeLessThan(1.16);
+   model.dispose();
+  }
+ });
  it('rời bờ Hồ Gươm qua Hàng Trống, dọc hai dãy nhà rồi vào sân Nhà thờ Lớn',()=>{
   const church=world.sites!.find(s=>s.id==='nha-tho-lon')!,gate=streets.at(church.arrival);
   const bank=world.landmarks.find(l=>l.id==='thap-rua')!.arrival;

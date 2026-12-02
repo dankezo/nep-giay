@@ -2,7 +2,9 @@ import {scooterItineraries} from './neighbour-routes';
 import {squareLights} from './square-lights';
 import * as T from 'three';
 import type {Point,World,StreetSurface} from '../../render/contract';
-import {Card,skin,ink,house,rng} from './paper';
+import {Card,skin,ink,rng} from './paper';
+import {streetHouse} from './townhouses';
+import {railwayRow} from '../../render/house-frontages';
 import {hiredVehicle} from './neighbourhood';
 
 export function railway(){
@@ -88,7 +90,7 @@ export function seasonalLife(world:World,surface:StreetSurface,mat:T.Material,ho
  const train=new T.Group();rail.add(train);
  [0,1,2].forEach(i=>{mesh(carriage(i===0),train);});
  for(const [i,x] of [-5.55,-3.70,-1.85,0,1.85,3.7,5.55].entries()){
-   const home=mesh(house(991+(i%9)*439),rail);home.position.set(x,0,-1.60);home.scale.set(.98,1+(i%3)*.21,.69);
+   const home=mesh(streetHouse(railwayRow[i]),rail);home.position.set(x,0,-1.60);home.scale.set(.98,1,.69);
  }
  const lightMat=new T.MeshBasicMaterial({vertexColors:true});extra.push(lightMat);
  const cable=new Card(),bulbs=new Card(),lanternPaper=new Card();

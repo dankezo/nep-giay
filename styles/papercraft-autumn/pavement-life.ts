@@ -45,14 +45,15 @@ export function pavementLife(world:World,surface:StreetSurface,material:T.Materi
  const businesses=surface.placements.filter(p=>p.key.startsWith('house'));
  for(const district of ['hang-dao','dong-xuan']){
   const site=world.landmarks.find(l=>l.id===district);if(!site)continue;
-  const facades=businesses.filter(p=>sq(p,site)<240).sort((a,b)=>sq(a,site)-sq(b,site));
+  const foodFront=(key:string)=>['house2','house11','house16','house22'].includes(key);
+  const facades=businesses.filter(p=>sq(p,site)<240&&foodFront(p.key)).sort((a,b)=>sq(a,site)-sq(b,site));
   for(const h of facades){
    const sx=Math.sin(h.rot),cz=Math.cos(h.rot),depth=h.size*1.02+.72;
    const a={x:h.x+sx*depth,z:h.z+cz*depth,rot:h.rot};
    if(beer.some(b=>sq(b,a)<45)||world.sites?.some(s=>onParcel(s,a,.7,true))||surface.gardenScenes?.some(s=>sq(s,a)<(s.radius+1.55)**2))continue;
    const fits=[-1.05,0,1.05].every(side=>{
     const q={x:a.x+cz*side,z:a.z-sx*side};
-    return !surface.isWater(q)&&!businesses.some(b=>sq(q,b)<(.85*b.size+.28)**2)&&!surface.placements.some(p=>(p.key.startsWith('stall')||p.key.startsWith('tree')||p.key==='bench'||p.key==='cart')&&sq(p,q)<(.53+.33*p.size)**2);
+    return !surface.isWater(q)&&!businesses.some(b=>sq(q,b)<(.85*b.size+.28)**2)&&!surface.placements.some(p=>(p.key.startsWith('stall')||p.key.startsWith('silk')||p.key.startsWith('tree')||p.key==='bench'||p.key==='cart')&&sq(p,q)<(.53+.33*p.size)**2);
    });
    if(!fits)continue;
    const g=place(a);beer.push(a);geom(tables(),g);

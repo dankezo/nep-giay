@@ -14,7 +14,9 @@ import type {Daylight} from '../../render/contract';
 import lights from './tokens/lights.json';
 import lensSettings from './tokens/lens.json';
 import manifest from './style.json';
-import {Card,ink,house,tree,printAtlas} from './paper';
+import {Card,ink,tree,printAtlas} from './paper';
+import {streetHouse} from './townhouses';
+import {townhouse} from '../../render/house-frontages';
 import {landmark,figure,bicycle,prop,createWalker} from './pieces';
 import {dist,layout} from './terrain';
 import {paperLens} from './lens';
@@ -123,7 +125,6 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const prefabs=new Map<string,T.BufferGeometry>();
  const load=(key:string,card:Card)=>prefabs.set(key,card.geometry());
  for(let i=0;i<4;i++)load('stall'+i,kiosk(i));
- for(let i=0;i<15;i++)load('house'+i,house(991+i*439));
  for(let i=0;i<5;i++)load('garden'+i,gardenPatch(i));
  for(let i=0;i<3;i++)load('silk'+i,silkStall(i));
  for(let i=0;i<10;i++)load('tree'+i,tree(i));
@@ -176,7 +177,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
 
  const landmarkMeshes:T.Mesh[]=[],markers=new Map<string,{sprite:T.Sprite,index:number,status:string,textures:Map<string,T.Texture>}>();let selected:string|null=null;
  for(const [i,l] of (world.sites??[]).entries()){
-   const geometry=l.kind==='street'?house(991+5*439).geometry():landmark(l.id).geometry();geometry.computeBoundingBox();const model=new T.Mesh(geometry,material);
+   const geometry=l.kind==='street'?streetHouse(townhouse.courtyard).geometry():landmark(l.id).geometry();geometry.computeBoundingBox();const model=new T.Mesh(geometry,material);
    model.scale.setScalar(l.scale);
    const plaque=inscription(l.id);if(plaque){model.add(plaque.mesh);rendererResources.push(plaque);}
    model.position.set(l.x,l.id==='ngoc-son'?.29:l.kind==='shore'?.245:.083,l.z);model.userData.id=l.id;
@@ -237,13 +238,15 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
    for(const m of instances.values())m.visible=false;folds=[];covers=[];
    for(const [key,list] of batches){let mesh=instances.get(key);
      if(!mesh||mesh.instanceMatrix.count<list.length){if(mesh){scene.remove(mesh);mesh.dispose();}
-       const shape=prefabs.get(key)!;const hinged=shape.hasAttribute('paperHinge');
+       if(key.startsWith('house')&&!prefabs.has(key))load(key,streetHouse(Number(key.slice(5))));
+       const shape=prefabs.get(key)!;if(!shape.boundingBox)shape.computeBoundingBox();const hinged=shape.hasAttribute('paperHinge');
        mesh=new T.InstancedMesh(shape,hinged?facadeMaterial:material,Math.max(list.length+35,128));mesh.geometry.setAttribute('inkFade',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count),1));if(hinged)mesh.customDepthMaterial=foldDepth;if(hinged)shape.setAttribute('flapOpen',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count).fill(1),1));mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;instances.set(key,mesh);scene.add(mesh);}
      mesh.count=list.length;mesh.visible=true;mesh.boundingSphere=null;
      for(const [i,p] of list.entries()){d.position.set(p.x,p.y??.068,p.z);d.rotation.set(0,p.rot,0);d.scale.setScalar(p.size);d.updateMatrix();mesh.setMatrixAt(i,d.matrix);
        const unfold=mesh.geometry.getAttribute('flapOpen');if(unfold){unfold.setX(i,1);unfold.needsUpdate=true;}
        if(key.startsWith('house')||key.startsWith('tree')){
-        covers.push({mesh,index:i,p,radius:p.size*(key.startsWith('house')?.89:.73),height:p.size*2.1,fade:0});mesh.geometry.getAttribute('inkFade').setX(i,0);
+        const height=mesh.geometry.boundingBox!.max.y*p.size;
+        covers.push({mesh,index:i,p,radius:p.size*(key.startsWith('house')?.89:.73),height,fade:0});mesh.geometry.getAttribute('inkFade').setX(i,0);
        }
        {
         const id=key+':'+p.x.toFixed(3)+':'+p.z.toFixed(3);

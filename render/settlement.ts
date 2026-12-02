@@ -1,4 +1,5 @@
 import {plantTrees} from './green-spaces';
+import {alleyRow,cathedralRow,lakeRow,railwayRow,silkRow,streetRow,townhouse as h} from './house-frontages';
 import type {Point,World,StreetSurface} from './contract';
 import type {Site} from './contract';
 import {onParcel,groundCoordinates,jadeAxis} from './site-layout';
@@ -17,6 +18,15 @@ function houseTouchesCourt(s:Site,p:Point,angle:number,size:number){
  const dot=(a:number[],b:number[])=>Math.abs(a[0]*b[0]+a[1]*b[1]);
  return [sx,sz,hx,hz].every(axis=>Math.abs((p.x-cx)*axis[0]+(p.z-cz)*axis[1])<=
   (s.halfWidth+.12)*dot(sx,axis)+(s.halfDepth+s.apron/2+.12)*dot(sz,axis)+size*(1.05*dot(hx,axis)+1.14*dot(hz,axis)));
+}
+// Project the two houses onto both pairs of wall axes. Street corners can be
+// tight enough for centres to clear each other while a party wall cuts the next shop.
+function housesOverlap(a:Placement,b:Point,angle:number,size:number){
+ const x=a.x-b.x,z=a.z-b.z;
+ if(x*x+z*z>(1.25*(size+a.size))**2)return false;
+ const radius=(turn:number,axis:number,scale:number)=>scale*(.79*Math.abs(Math.cos(turn-axis))+.945*Math.abs(Math.sin(turn-axis)));
+ return [a.rot,a.rot+Math.PI/2,angle,angle+Math.PI/2].every(axis=>
+  Math.abs(x*Math.cos(axis)-z*Math.sin(axis))<radius(a.rot,axis,a.size)+radius(angle,axis,size)+.02);
 }
 export function districtPlacements(world:World,street:StreetSurface){
  const spawn=world.nodes.find(n=>n.id===world.spawn)!,features=world.sites??[],lots:Placement[]=[],homes:{p:Point;r:number}[]=[];
@@ -38,9 +48,14 @@ export function districtPlacements(world:World,street:StreetSurface){
   const dx=p.x-l.x,dz=p.z-l.z,co=Math.cos(l.angle),si=Math.sin(l.angle);
   return Math.abs(dx*co-dz*si)>l.halfWidth+1.55||Math.abs(dx*si+dz*co)>l.halfDepth+1.55;
  }) && (!island||dist(p,island.bank)>1.45);
+ const buildings:Placement[]=[];
  const place=(key:string,p:Point,rot:number,size:number)=>{
-  if(key.startsWith('house')&&features.some(s=>s.kind==='court'&&houseTouchesCourt(s,p,rot,size)))return;
-  lots.push({key,x:p.x,z:p.z,rot,size});
+  const lot={key,x:p.x,z:p.z,rot,size};
+  if(key.startsWith('house')){
+   if(features.some(s=>s.kind==='court'&&houseTouchesCourt(s,p,rot,size))||buildings.some(b=>housesOverlap(b,p,rot,size)))return false;
+   buildings.push(lot);
+  }
+  lots.push(lot);return true;
  };
  // The museum garden, the ceremonial square and the temple courts have a
  // planted perimeter. Reserve its soil before assigning residential addresses.
@@ -65,17 +80,16 @@ export function districtPlacements(world:World,street:StreetSurface){
  for(let i=-4;i<=3;i++){
   const along=i*2.78,depth=4.78,p={x:spawn.x+axis.x*along-normal.x*depth,z:spawn.z+axis.z*along-normal.z*depth};
   if(margin(p)<1.17||street.isWater(p)||!landmarkClear(p))continue;
-  place('house'+[3,7,1,5,0,8,2,6][i+4],p,Math.atan2(normal.x,normal.z),1.64);
+  if(!place('house'+lakeRow[i+4],p,Math.atan2(normal.x,normal.z),1.64))continue;
   homes.push({p,r:1.47});
  }
  // Permanent lots are allocated once in map order, so visiting from another side never reshuffles a block.
  // Lay out the paired shopfronts on Nhà Thờ first. Keep both intersection
  // mouths and the long view from Hàng Trống to the cathedral doors open.
- const shops=[3,8,1,6,12,4,10];
  const addresses:Record<string,number[]>={
-  'Phố Nhà Thờ':shops,'Phố Cầu Đông':[6,3,11,4,8],'Phố Hàng Khoai':[4,10,2,6,3],
-  'Phố Nguyễn Thiện Thuật':[12,2,6,11,4],'Phố Phạm Ngũ Lão':[7,1,6,13],
-  'Phố Trần Phú':[8,3,2,11,5]
+  'Phố Nhà Thờ':cathedralRow,'Phố Cầu Đông':[h.workshop,3,h.timber,4,h.loggia],'Phố Hàng Khoai':[4,h.enclosed,2,h.gallery,h.timber],
+  'Phố Nguyễn Thiện Thuật':[h.timber,2,h.gallery,11,h.loggia],'Phố Phạm Ngũ Lão':[7,h.corner,6,h.stepped],
+  'Phố Trần Phú':railwayRow
  };
  for(const s of lines.filter(s=>s.name&&addresses[s.name])){
   const a=s.a.x<s.b.x?s.a:s.b,b=a===s.a?s.b:s.a;
@@ -86,12 +100,13 @@ export function districtPlacements(world:World,street:StreetSurface){
    const p={x:a.x+at*dx-offset*dz,z:a.z+at*dz+offset*dx};
    if(!landmarkClear(p)||street.isWater(p)||margin(p)<size*1.14||homes.some(h=>dist(h.p,p)<h.r+size*.86))continue;
    if(street.alleys.some(l=>dist(p,projection(p,l.a,l.b))<l.radius+size*1.15))continue;
-   place('house'+frontage[variant],p,Math.atan2(side*dz,-side*dx),size);homes.push({p,r:size});
+   if(place('house'+frontage[variant],p,Math.atan2(side*dz,-side*dx),size))homes.push({p,r:size});
   }
  }
  let sequence=0;
  for(const s of lines){
   if(s.bridge)continue;
+  const row=streetRow(s.name??'');
   const length=dist(s.a,s.b),dx=(s.b.x-s.a.x)/length,dz=(s.b.z-s.a.z)/length;
   for(const side of [-1,1])for(let at=.48;at<length;at+=2.73){
    const rand=rng(++sequence*49999),size=1.10+rand()*.30,offset=s.radius+1.15*size+.18;
@@ -99,7 +114,8 @@ export function districtPlacements(world:World,street:StreetSurface){
    if(features.some(s=>s.kind==='street'&&dist(s,p)<10)||street.alleys.some(a=>dist(p,projection(p,a.a,a.b))<a.radius+size*1.15)||dist(p,spawn)<11||street.isWater(p)||margin(p)<size*1.12||!landmarkClear(p))continue;
    if(homes.some(h=>dist(h.p,p)<h.r+size*.78))continue;
    if(rand()<.10){place('tree'+(sequence%10),p,rand()*6,1.22+rand()*.35);homes.push({p,r:.72});continue;}
-   place('house'+(sequence%15),p,Math.atan2(dz*side,-dx*side),size);homes.push({p,r:size*.85});
+   if(!place('house'+row[sequence%row.length],p,Math.atan2(dz*side,-dx*side),size))continue;
+   homes.push({p,r:size*.85});
    if(sequence%9===0){
     const q={x:p.x+dz*side*size*.94,z:p.z-dx*side*size*.94};
     if(margin(q)>.1)place(['cart','stool','person2','motorbike'][sequence%4],q,Math.atan2(dx,dz),.80);
@@ -109,7 +125,8 @@ export function districtPlacements(world:World,street:StreetSurface){
  // Reserve the actual mouth of each alley. Street-facing houses continue around the corner.
  for(const [i,p] of street.laneLots.entries()){
   if(!landmarkClear(p)||homes.some(h=>dist(h.p,p)<h.r+1.05))continue;
-  place('house'+p.variant,p,p.angle,p.size);homes.push({p,r:1.05});
+  if(!place('house'+alleyRow[p.variant%alleyRow.length],p,p.angle,p.size))continue;
+  homes.push({p,r:1.05});
   if(i%3===0)place('garden'+(i%5),{x:p.x+.74*Math.cos(p.angle),z:p.z-.74*Math.sin(p.angle)},p.angle,.73);
  }
  // Place inner gardens and rear courts behind street frontages in dry, unused parcels.
@@ -134,8 +151,10 @@ export function districtPlacements(world:World,street:StreetSurface){
    const p={x:gate.x+along.x*i*2.42+side.x*sign*4.52,z:gate.z+along.z*i*2.42+side.z*sign*4.52};
    if(street.contains(p)||street.isWater(p)||features.some(s=>s!==dao&&onParcel(s,p,1.25,true)))continue;
    const angle=Math.atan2(-sign*side.x,-sign*side.z),n=(i+3+(sign+1)*2)%9;
-   if(sign!==-1||i!==0)place('house'+n,p,angle,1.48);
-   place('silk'+(n%3),{x:p.x-sign*side.x*1.44,z:p.z-sign*side.z*1.44},angle,1.05);
+   const type=silkRow[i+3+(sign>0?7:0)],landmarkBay=sign===-1&&i===0;
+   if(!landmarkBay&&!place('house'+type,p,angle,1.48))continue;
+   if(landmarkBay||[h.timber,1,5,3].includes(type))
+    place('silk'+(n%3),{x:p.x-sign*side.x*1.63,z:p.z-sign*side.z*1.63},angle,1.05);
   }
  }
  for(const [i,s] of features.entries()){

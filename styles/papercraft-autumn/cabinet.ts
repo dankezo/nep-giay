@@ -3,7 +3,8 @@ import {landmark} from './pieces';
 import type {World} from '../../render/contract';
 import {jadeAxis} from '../../render/site-layout';
 import {jadeIsland} from './heritage-ground';
-import {house} from './paper';
+import {streetHouse} from './townhouses';
+import {railwayRow,silkRow} from '../../render/house-frontages';
 import {courtArt} from './court-art';
 import {inscription} from './civic-models';
 
@@ -35,10 +36,10 @@ export function architectureStudy(texture:T.Texture,world:World){
       model.add(new T.Mesh(g,material));m.position.y=.29/site.scale;}}
     if(next==='ba-dinh'&&site){const g=courtArt(site).geometry();g.scale(1/site.scale,1/site.scale,1/site.scale);model.add(new T.Mesh(g,material));m.position.y=.083/site.scale;}
     if(next==='pho-duong-tau')for(let i=0;i<7;i++){
-     const h=new T.Mesh(house(991+i*439).geometry(),material);h.scale.set(.98,1+i%3*.21,.69);h.position.set((i-3)*1.85,0,-1.60);model.add(h);}
+     const h=new T.Mesh(streetHouse(railwayRow[i]).geometry(),material);h.scale.set(.98,1,.69);h.position.set((i-3)*1.85,0,-1.60);model.add(h);}
     if(next==='hang-dao'){
      m.geometry.dispose();model.remove(m);for(const side of [-1,1])for(let i=0;i<3;i++){
-      const h=new T.Mesh(house(991+(i+3+(side+1))*439).geometry(),material);h.rotation.y=side<0?0:Math.PI;h.position.set((i-1)*1.76,0,side*2.05);model.add(h);}
+      const h=new T.Mesh(streetHouse(silkRow[i+2+(side>0?7:0)]).geometry(),material);h.rotation.y=side<0?0:Math.PI;h.position.set((i-1)*1.76,0,side*2.05);model.add(h);}
     }
     const box=new T.Box3().setFromObject(model);box.getCenter(center);box.getSize(size);radius=Math.max(size.length()*.47,.6);
     base.scale.set(Math.hypot(size.x,size.z)*.56,1,Math.hypot(size.x,size.z)*.56);base.position.set(center.x,box.min.y-.036,center.z);

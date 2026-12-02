@@ -37,6 +37,10 @@ npm run dev
 
 ## Inside the paper city
 
+![Twelve Hanoi homes, from a timber-fronted silk shop to a four-storey glazed shop](docs/media/hanoi-townhouses.jpg)
+
+The streets draw from 27 house models. Hàng Đào pairs shopfronts with family stair doors, back courtyards and roof terraces. Around the cathedral, lower façades leave an open view of the twin towers. The façades are interpretations of Hanoi housing, with references from [the national tourism board](https://vietnam.travel/things-to-do/5-ha-noi-cafes-architecture-enthusiasts/) and [VTN Architects](https://vtnarchitects.net/bat-trang-house-pe191.html).
+
 ![Hàng Đào and the cathedral square before and after the street material update](docs/media/street-surfaces.jpg)
 
 Look down on Hàng Đào. Fine aggregate catches the sun on the asphalt, a narrow course of drain stones runs beside the kerb, and staggered granite slabs lead into the square. Footsteps, horns and the passport chime make up the soundtrack. The four street prints are baked from [the material generator](tools/print-street-stock.py) using NumPy and Pillow.

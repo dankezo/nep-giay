@@ -1,8 +1,9 @@
 import * as T from 'three';
 import type {Placement} from './streetscape';
 import {FlapSpring} from './vendor/paper-motion.js';
+import {houseSign} from './townhouses';
 
-const shops=['HÀNG LỤA','HIỆU MAY','TRÀ SEN','HÀNG VẢI','TIỆM HOA','TƠ TẰM','HÀNG XÉN','HIỆU SÁCH','TẠP HÓA','VÉ SỐ','XÔI NÓNG','XIÊN NƯỚNG','BÒ BÍA'];
+const shops=['HÀNG LỤA','HIỆU MAY','TRÀ SEN','HÀNG VẢI','TIỆM HOA','TƠ TẰM','HÀNG XÉN','HIỆU SÁCH','TẠP HÓA','VÉ SỐ','XÔI NÓNG','XIÊN NƯỚNG','BÒ BÍA','CÀ PHÊ','SỬA XE','MẮT KÍNH'];
 const colors=['#724235','#315950','#526348','#99573f','#42685c','#906742','#754737','#415844','#526954'];
 // The reference spring is sampled once. Every panel can resume correctly after streaming out and back.
 const spring=new FlapSpring({size:.36});spring.set(1);
@@ -22,23 +23,27 @@ export function shopSigns(){
   for(let k=0;k<uv.count;k++)uv.setY(k,(shops.length-1-i+uv.getY(k))/shops.length);
   const batch=new T.InstancedMesh(g,mat,128);batch.count=0;batch.frustumCulled=false;group.add(batch);return batch;
  });
- let houses:{p:Placement;type:number;slot:number;key:string;previous:number;visible:boolean}[]=[];const started=new Map<string,number>();
+ let houses:{p:Placement;type:number;slot:number;key:string;previous:number;visible:boolean;stall:boolean;depth:number;y:number}[]=[];const started=new Map<string,number>();
  function set(items:Placement[]){for(const batch of pools)batch.count=0;
-  houses=items.filter(p=>p.key.startsWith('house')||p.key.startsWith('stall')).flatMap(p=>{const type=p.key.startsWith('stall')?9+Number(p.key.slice(5)):Number(p.key.slice(5))%9,batch=pools[type];if(batch.count>=128)return [];
-   return [{p,type,slot:batch.count++,previous:-1,visible:false,key:p.x.toFixed(3)+'/'+p.z.toFixed(3)}];});
+  houses=items.filter(p=>p.key.startsWith('house')||p.key.startsWith('stall')).flatMap(p=>{
+   const stall=p.key.startsWith('stall'),variant=Number(p.key.slice(5));
+   const sign=stall?{shop:9+variant,depth:.375,y:1.23}:houseSign(variant);
+   if(!sign)return [];
+   const type=sign.shop,batch=pools[type];if(batch.count>=128)return [];
+   return [{p,type,stall,depth:sign.depth,y:sign.y,slot:batch.count++,previous:-1,visible:false,key:p.x.toFixed(3)+'/'+p.z.toFixed(3)}];});
  }
  function update(hero:{x:number;z:number},time:number,reduced:boolean,opening:(p:Placement)=>number){
   const changed=new Set<T.InstancedMesh>();
-  for(const entry of houses){const {p,type,slot,key}=entry;const dx=p.x-hero.x,dz=p.z-hero.z;
+  for(const entry of houses){const {p,type,slot,key,stall,depth,y}=entry;const dx=p.x-hero.x,dz=p.z-hero.z;
    if(!started.has(key)&&(reduced||dx*dx+dz*dz<137))started.set(key,reduced||time<.1?-10:time);
    const since=started.get(key),amount=since===undefined?0:flap(Math.max(0,time-since-.10));
-   const folded=type>=9?1:opening(p);const depth=type>=9?.29:.81+((Math.imul(1664525,991+type*439)+1013904223)>>>0)/4294967296*.15;
+   const folded=stall?1:opening(p);
    const visible=amount>.01&&folded>.92;
    const pose=visible?amount+folded*2:0;
    if(entry.previous===pose&&entry.visible===visible)continue;
    entry.previous=pose;entry.visible=visible;changed.add(pools[type]);
-   d.position.set(p.x+Math.sin(p.rot)*(type>=9?depth+.085:depth+.27)*p.size,(type>=9?1.23:1.03)*p.size*folded+.07,p.z+Math.cos(p.rot)*(type>=9?depth+.085:depth+.27)*p.size);
-   d.rotation.set(0,p.rot,0);d.rotateX((1-amount)*1.48);d.scale.setScalar(amount>.01&&folded>.92?p.size*(type>=9?.61:.80):0);
+   d.position.set(p.x+Math.sin(p.rot)*depth*p.size,y*p.size*folded+.07,p.z+Math.cos(p.rot)*depth*p.size);
+   d.rotation.set(0,p.rot,0);d.rotateX((1-amount)*1.48);d.scale.setScalar(visible?p.size*(stall?.61:.80):0);
    d.updateMatrix();pools[type].setMatrixAt(slot,d.matrix);
   }
   for(const p of changed)p.instanceMatrix.needsUpdate=true;
