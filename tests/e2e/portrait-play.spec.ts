@@ -1,0 +1,35 @@
+import {expect, test} from '@playwright/test';
+
+for(const [lang,width,height] of [['vi',320,568],['en',390,844]] as const){
+ test('portrait visit, speech and orientation preference · '+lang,async({browser,baseURL})=>{
+  const ctx=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width,height},reducedMotion:'reduce'});
+  try{
+   const page=await ctx.newPage();
+   await page.goto(baseURL+'/?lang='+lang);
+   const enter=page.getByRole('button',{name:lang==='vi'?'Chơi dọc':'Play in portrait',exact:true});
+   await expect(enter).toBeVisible();await enter.tap();
+   await expect(page.locator('body')).toHaveAttribute('data-ready','true');
+   const author=page.locator('#author-key'),manual=page.locator('#manual');
+   const left=await author.boundingBox(),right=await manual.boundingBox();
+   expect(left!.x).toBeLessThan(30);expect(left!.x+left!.width).toBeLessThan(right!.x);
+   const bubble=page.locator('#npc-line[aria-hidden="false"]');
+   await expect(bubble).toBeVisible({timeout:16000});
+   await expect.poll(()=>bubble.evaluate(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.left>=0 && rect.right<=innerWidth && rect.top>=0 && rect.bottom<=innerHeight;
+   })).toBe(true);
+   await expect(bubble).toHaveCSS('font-size','12.5px');
+   await author.tap();await expect(page.locator('.author-letter')).toBeVisible();await page.locator('.dialog-close').tap();
+   await page.locator('#mini').tap();await page.locator('.bigmap [data-pick="thap-rua"]').tap();
+   const follow=page.locator('#routeAction [data-act="follow"]');if(await follow.count())await follow.tap();
+   await page.locator('#head-read').tap({timeout:35000});await expect(page.locator('.landmark-reading')).toBeVisible();
+   await page.setViewportSize({width:height,height:width});await expect(page.locator('.landmark-reading')).toBeVisible();
+   await page.setViewportSize({width,height});await expect(enter).toHaveCount(0);await expect(page.locator('.landmark-reading')).toBeVisible();
+   await page.reload();await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expect(enter).toHaveCount(0);
+   await manual.tap();await page.locator('[data-nav="options"]').tap();
+   await page.locator('[data-act="portrait-play"]').tap();await expect(enter).toBeVisible();
+   await enter.tap();await expect(enter).toHaveCount(0);
+   await expect(page.locator('[data-act="portrait-play"]')).toHaveAttribute('aria-pressed','true');
+  }finally{await ctx.close();}
+ });
+}

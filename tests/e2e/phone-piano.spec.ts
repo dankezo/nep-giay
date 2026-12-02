@@ -18,7 +18,7 @@ test('phones begin on the rotation sheet and resume the same card and piano',asy
   const requests:string[]=[];
   page.on('request',r=>requests.push(r.url()));
   await page.goto(baseURL+'/?lang=vi');
-  const sheet=page.getByRole('dialog',{name:'Xoay ngang để vào Hà Nội'});
+  const sheet=page.getByRole('dialog',{name:'Xoay ngang để nhìn rộng hơn'});
   await expect(sheet).toBeVisible();
   await page.keyboard.press('Escape');await expect(sheet).toBeVisible();
   await expect(page.locator('body')).not.toHaveAttribute('data-ready','true');

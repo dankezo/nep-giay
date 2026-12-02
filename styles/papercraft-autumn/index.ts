@@ -44,6 +44,9 @@ function arrowModel() {
 }
 function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageElement[]):StyleInstance {
  const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+ const phone=matchMedia('(pointer: coarse) and (max-width:600px), (pointer: coarse) and (max-height:600px)').matches;
+ // Static world geometry keeps its baked matrices while the actors animate independently.
+ scene.matrixAutoUpdate=false;
  const gl=renderer.getContext(),adapter=gl.getExtension('WEBGL_debug_renderer_info');
  const software=!!adapter&&/swiftshader|llvmpipe|softpipe|software rasterizer|basic render/i.test(String(gl.getParameter(adapter.UNMASKED_RENDERER_WEBGL)));
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
@@ -111,6 +114,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const current={...heroPos};let want:Point={...heroPos},zoom=1,width=960,height=600,dirty=true,closed=false;
  let generatedAt:Point={x:Infinity,z:Infinity},lastShadow:Point={...generatedAt};
  const map=layout(world,material,opts.surface,stock);scene.add(map.group);
+ map.group.traverse(part=>{part.updateMatrix();part.matrixAutoUpdate=false;});
  const sky=skyShadow(),shaded=new Set<T.Material>([material,facadeMaterial]);map.group.traverse(o=>{if(o instanceof T.Mesh&&!Array.isArray(o.material))shaded.add(o.material);});
  // Three's default screen-pixel rotation changes the filter as a stationary
  // roof traverses the screen. Keep the same disk for the directional sun.
@@ -218,7 +222,10 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
      return dx*dx+dz*dz<=lead*lead;
    });
    const ready=opts.reducedMotion||near(spawn);
-   for(const {mesh} of parts)mesh.visible=ready;
+   for(const {mesh} of parts){
+    mesh.visible=ready;
+    if(ready){mesh.updateMatrix();mesh.matrixAutoUpdate=false;}
+   }
    return {parts,near,ready,start:-1};
  });
  const d=new T.Object3D(),instances=new Map<string,T.InstancedMesh>();let wires:T.Mesh|undefined;
@@ -352,8 +359,10 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
     const immersive=lowView();
     const subject=immersive||inFlight?undefined:aim(dt,snap),focus=subject?.id!=='thap-rua'&&subject?.kind!=='bridge'&&subject?.kind!=='street'?subject:undefined;
     const ratio=width/height,near=Math.max(0,1-dist(current,spawn)/14);
-    const desiredX=focus?current.x+(focus.x-current.x)*.51:current.x+up.x*1.85+near*(ratio<.85?3.24:1.98);
-    const desiredZ=focus?current.z+(focus.z-current.z)*.51:current.z+up.z*1.85;
+    // Frame the tower island and the lakeside walker together on a tall phone.
+    const lakePan=phone&&ratio<.85?near*.85:0;
+    const desiredX=focus?current.x+(focus.x-current.x)*.51:current.x+up.x*1.85+near*(ratio<.85?3.24:1.98)+lakePan*away.y;
+    const desiredZ=focus?current.z+(focus.z-current.z)*.51:current.z+up.z*1.85-lakePan*away.x;
     const tall=focus?(heights.get(focus.id)??2):1.6;
     const ease=snap?1:1-Math.exp(-4*dt);
     tracking.x+=(desiredX-tracking.x)*ease;tracking.z+=(desiredZ-tracking.z)*ease;
@@ -361,7 +370,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
     const base=focus?Math.max(9.4,tall*1.24+dist(current,focus)*.66+1.1):9.25+near*(ratio<.85?2.05:.55);
     tracking.span+=(base-tracking.span)*ease;
     const lookX=tracking.x,lookZ=tracking.z;
-    const viewHeight=(ratio<.85?tracking.span*1.03/Math.max(.54,ratio):tracking.span)/zoom*(viewMode==='high'?1.40:1);
+    const viewHeight=(ratio<.85?tracking.span*1.03/Math.max(phone?.44:.54,ratio):tracking.span)/zoom*(viewMode==='high'?1.40:1);
     const range=viewHeight/(2*Math.tan(T.MathUtils.degToRad(lensSettings.fov/2)));
     const pitch=T.MathUtils.degToRad(viewMode==='high'?58:focus?.id==='lich-su'?40:focus?35:34);
     camera.position.set(lookX+away.x*range*Math.cos(pitch),tracking.y+range*Math.sin(pitch),lookZ+away.y*range*Math.cos(pitch));
@@ -413,20 +422,22 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
       const tilt=lightOffset.y/lightOffset.length();
       const across=Math.round((lookX*forwardZ-lookZ*forwardX)/step)*step;
       const along=Math.round((lookX*forwardX+lookZ*forwardZ)*tilt/step)*step/tilt;
+      renderer.shadowMap.needsUpdate=true;
       sun.target.position.set(across*forwardZ+along*forwardX,0,along*forwardZ-across*forwardX);
       sun.position.copy(sun.target.position).add(lightOffset);
       lastShadow={...current};
     }
  }
+ let lastShadowFrame=-Infinity;
  let nominalDpr=1,quality=1,framesInWindow=0,frameTime=0,goodWindows=0;
  function adapt(now:number){
   const elapsed=now-lastT;
   if(document.hidden||elapsed>150||elapsed<3){framesInWindow=0;frameTime=0;return;}
   framesInWindow++;frameTime+=elapsed;
-  if(framesInWindow<90)return;
+  if(framesInWindow<(phone?48:90))return;
   const ms=frameTime/framesInWindow;framesInWindow=0;frameTime=0;
   goodWindows=ms<19?goodWindows+1:0;
-  const next=ms>29?Math.max(.66,quality-.13):goodWindows>=4?Math.min(1,quality+.07):quality;
+  const next=ms>(phone?24:29)?Math.max(.66,quality-.13):goodWindows>=4?Math.min(1,quality+.07):quality;
   if(next!==quality){quality=next;goodWindows=0;const ratio=nominalDpr*quality;renderer.setPixelRatio(ratio);lens.size(width,height,ratio);dirty=true;}
  }
  function draw(now:number){
@@ -475,7 +486,10 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
         }
         const t=Math.min(1,(now-item.start)/650);
         const openness=t===1?1:Math.max(.012,1-Math.exp(-7*t)*Math.cos(4.5*t));
-        for(const {mesh,fullHeight} of item.parts)mesh.scale.y=fullHeight*openness;
+        for(const {mesh,fullHeight} of item.parts){
+         mesh.scale.y=fullHeight*openness;
+         if(t===1){mesh.updateMatrix();mesh.matrixAutoUpdate=false;}
+        }
         item.ready=t===1;
        }
        for(const f of folds){
@@ -497,7 +511,10 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
        const dx=path[i].x-heroPos.x,dz=path[i].z-heroPos.z,reach=.76/Math.max(.76,Math.hypot(dx,dz));
        arrow.position.set(heroPos.x+dx*reach,level(heroPos)+.57+(opts.reducedMotion?0:.045*Math.sin(clock*3)),heroPos.z+dz*reach);arrow.rotation.y=Math.atan2(-(path[i].x-heroPos.x),-(path[i].z-heroPos.z));arrow.visible=guideMode!=='trail';}
      for(const [id,m] of markers){const p=m.sprite.position,near=dist(heroPos,p);m.sprite.visible=id===selected && near>1.15;m.sprite.scale.setScalar(id===selected?.82:.56);m.sprite.scale.y*=1.18;}
-     lens.draw(scene,camera);dirty=false;
+     // Keep moving shadows within one 30 Hz frame on phones. A new light-camera snap is drawn immediately.
+     const updateShadow=!phone||opts.reducedMotion||renderer.shadowMap.needsUpdate||now-lastShadowFrame>=32;
+     if(updateShadow)lastShadowFrame=now;
+     lens.draw(scene,camera,updateShadow);dirty=false;
    }
    raf=requestAnimationFrame(draw);
  }
@@ -530,7 +547,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  function resize(w:number,h:number,dpr:number){
   if(w<2||h<2)return;
   width=w;height=h;
-  nominalDpr=Math.min(dpr,lensSettings.maxDpr,software?Math.sqrt(90000/(w*h)):Infinity);
+  nominalDpr=Math.min(dpr,phone?1.5:lensSettings.maxDpr,software?Math.sqrt(90000/(w*h)):Infinity);
   renderer.setPixelRatio(nominalDpr*quality);renderer.setSize(w,h,false);lens.size(w,h,renderer.getPixelRatio());
   camera.aspect=w/h;camera.updateProjectionMatrix();updateCamera(true);dirty=true;
  }

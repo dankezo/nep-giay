@@ -33,9 +33,8 @@ export function paperLens(renderer:T.WebGLRenderer,software:boolean) {
  }`,depthTest:false,depthWrite:false,toneMapped:false});
  const plane=new T.PlaneGeometry(2,2);stage.add(new T.Mesh(plane,shader));
  return {size(w:number,h:number,ratio:number){const rw=Math.max(2,Math.round(w*ratio)),rh=Math.max(2,Math.round(h*ratio));target.setSize(rw,rh);shader.uniforms.pixel.value.set(1/rw,1/rh);},
- draw(scene:T.Scene,cam:T.Camera){
-  // The sun sees the same poses as the colour pass, including traffic while the player is idle.
-  renderer.shadowMap.needsUpdate=true;
+ draw(scene:T.Scene,cam:T.Camera,updateShadow=true){
+  if(updateShadow)renderer.shadowMap.needsUpdate=true;
   renderer.setRenderTarget(target);renderer.render(scene,cam);renderer.setRenderTarget(null);renderer.render(stage,camera);},
  dispose(){target.dispose();shader.dispose();plane.dispose();}};
 }

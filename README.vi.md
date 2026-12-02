@@ -43,7 +43,7 @@ Các dãy phố dùng 27 mẫu nhà. Ở Hàng Đào, cửa tiệm sát lối l�
 
 ![Hàng Đào và sân Nhà thờ Lớn trước và sau khi thay vật liệu mặt phố](docs/media/street-surfaces.jpg)
 
-Nhìn xuống phố Hàng Đào sẽ thấy hạt đá chìm trong nhựa, hàng đá thoát nước chạy dọc bó vỉa và những phiến đá lát so le dẫn vào sân. Piano khẽ đệm dưới tiếng chân, còi xe và tiếng đóng dấu hộ chiếu. Trên điện thoại, xoay ngang để vào chơi. Bốn ảnh vật liệu mặt phố được tạo bằng [mã dựng chất liệu](tools/print-street-stock.py), dùng NumPy và Pillow.
+Nhìn xuống phố Hàng Đào sẽ thấy hạt đá chìm trong nhựa, hàng đá thoát nước chạy dọc bó vỉa và những phiến đá lát so le dẫn vào sân. Piano khẽ đệm dưới tiếng chân, còi xe và tiếng đóng dấu hộ chiếu. Trên điện thoại, xoay ngang để nhìn rộng hơn hoặc chọn **Chơi dọc** ngay màn hình đầu. Bốn ảnh vật liệu mặt phố được tạo bằng [mã dựng chất liệu](tools/print-street-stock.py), dùng NumPy và Pillow.
 
 [Xem cùng mặt hồ, mái phố và đường tàu trước và sau khi đổi ánh sáng.](docs/media/lighting-study.jpg)
 
