@@ -23,7 +23,7 @@ test('cây và luống hoa gấp xuống khi đi xa rồi dựng lại khi quay 
     for(let i=0;i<batch.count;i++){
      const k=i*16,x=m[k+12],z=m[k+14],openHeight=Math.hypot(m[k+4],m[k+5],m[k+6]);
      if(openHeight<.2||Math.hypot(x-home.x,z-home.z)>8)continue;
-     const away=nodes.find(n=>{const d=Math.hypot(n.x-x,n.z-z);return d>17&&d<18.4;});
+     const away=nodes.find(n=>{const d=Math.hypot(n.x-x,n.z-z);return d>22&&d<23.5;});
      if(away)return {name:batch.name,x,z,away,openHeight};
     }
    }return null;

@@ -205,8 +205,9 @@ function append(m:Card,src:Card,x:number,y:number,z:number,rx=0,rz=0){
 // The right forearm and the food share a small rotation about the elbow.
 // The printed sleeve stays attached in both seated and standing poses.
 export function streetCustomer(activity:string){
- const seated=activity==='rice'||activity==='roll',ordering=activity==='order';
- const role=activity==='bread'?5:activity==='rice'?4:activity==='skewer'?2:ordering?6:1;
+ const drinking=activity==='tea'||activity==='tea-guest';
+ const seated=drinking||activity==='rice'||activity==='roll',ordering=activity==='order';
+ const role=activity==='tea-seller'?6:activity==='bread'?5:activity==='rice'?4:activity==='skewer'?2:ordering?6:activity==='tea'?3:1;
  const m=new Card(),drop=seated?-.178:0;
  append(m,coatAndHead(role),0,drop,0);
  for(const side of [-1,1]){
@@ -243,6 +244,9 @@ export function streetCustomer(activity:string){
  if(activity==='rice'){
   m.beam([.124,y,z],[.099,y+.075,z-.046],.012,'#b89d69');
   m.cyl(.099,y+.078,z-.045,.021,.019,.012,'#e4c170',7);
+ }else if(drinking||activity==='tea-seller'){
+  m.cyl(.12,y+.036,z,.034,.029,.079,'#b88a4d',9);
+  m.cyl(.12,y+.077,z,.034,.033,.008,'#e5d7ad',9);
  }else if(activity==='skewer'){
   m.beam([.124,y-.052,z+.02],[.079,y+.098,z-.025],.013,'#ccac77');
   for(let i=0;i<3;i++)m.box(.110-i*.010,y+.011+i*.029,z+.004-i*.009,.043,.033,.040,i%2?'#a75b35':'#bc7948',0,.08,.16);

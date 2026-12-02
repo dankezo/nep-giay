@@ -13,7 +13,12 @@
     "Phố Hàng Chiếu":"beer", "Phố Hàng Khoai":"noodles", "Phố Hàng Đào":"stall2",
     "Phố Nhà Chung":"noodles", "Phố Lý Quốc Sư":"noodles", "Phố Tràng Thi":"stall4",
     "Phố Phùng Hưng":"beer", "Phố Nguyễn Thái Học":"stall1", "Đường ven đê":"beer",
-    "Phố Hoàng Diệu":"stall4", "Phố Văn Miếu":"stall1"
+    "Phố Hoàng Diệu":"stall4", "Phố Văn Miếu":"stall1",
+    "Phố Hàng Trống":"noodles", "Phố Nhà Thờ":"tea", "Phố cửa ô":"noodles",
+    "Phố Quốc Tử Giám":"noodles", "Phố Phan Đình Phùng":"beer", "Phố Lý Thái Tổ":"tea"
+  },
+  "lakeTea": {
+    "Lối dạo bờ tây":2, "Lối dạo bờ đông":2
   },
   "contexts": {
     "thap-rua":"bank", "ngoc-son":"island", "nha-tho-lon":"parish", "nha-hat-lon":"boulevard",

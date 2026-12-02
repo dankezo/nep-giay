@@ -1,9 +1,11 @@
 import type {Point,World,StreetSurface} from '../../render/contract';
 import {Card,ink} from './paper';
+import type {Placement} from '../../render/settlement';
 export type {Placement} from '../../render/settlement';
 
 export function streetLots(world:World,street:StreetSurface){
  const lots=street.placements,wires=new Card();
+ const spans:{a:Placement;b:Placement;start:number;end:number;lastA:number;lastB:number}[]=[];
  const anchors=world.landmarks.filter(l=>l.id==='hang-dao'||l.id==='nha-tho-lon');
  const frontage=lots.filter(l=>l.key.startsWith('house')&&anchors.some(a=>Math.hypot(a.x-l.x,a.z-l.z)<16));
  // Porcelain insulators carry the service wires along each row of adjoining façades.
@@ -19,7 +21,7 @@ export function streetLots(world:World,street:StreetSurface){
   }
   if(!next)continue;
   const wall=(p:typeof h)=>({x:p.x+Math.sin(p.rot)*p.size*.91,z:p.z+Math.cos(p.rot)*p.size*.91});
-  const a=wall(h),b=wall(next);
+  const a=wall(h),b=wall(next),start=wires.positions.length/3;
   for(const [point,house] of [[a,h],[b,next]] as const){
    wires.beam([point.x,house.y??.068,point.z],[point.x,1.7*house.size+.11,point.z],.040,ink.wood);
   }
@@ -32,8 +34,26 @@ export function streetLots(world:World,street:StreetSurface){
     wires.beam(prior,tip,.012,ink.deep);prior=tip;
    }
   }
+  spans.push({a:h,b:next,start,end:wires.positions.length/3,lastA:-1,lastB:-1});
  }
- const geometry=wires.geometry();
- // A 6.5-unit streaming stride leaves the complete 16.6-unit folding band resident.
- return (center:Point)=>({items:lots.filter(p=>Math.abs(p.x-center.x)<25&&Math.abs(p.z-center.z)<25),wires:geometry});
+ const geometry=wires.geometry(),positions=geometry.getAttribute('position');
+ geometry.computeBoundingSphere();
+ const original=Float32Array.from(positions.array),weights=new Float32Array(positions.count);
+ for(const s of spans){
+  const wx=(p:Placement)=>p.x+Math.sin(p.rot)*p.size*.91,wz=(p:Placement)=>p.z+Math.cos(p.rot)*p.size*.91;
+  const x=wx(s.a),z=wz(s.a),dx=wx(s.b)-x,dz=wz(s.b)-z,den=dx*dx+dz*dz;
+  for(let i=s.start;i<s.end;i++)weights[i]=Math.min(1,Math.max(0,((original[i*3]-x)*dx+(original[i*3+2]-z)*dz)/den));
+ }
+ const updateWires=(opening:(p:Placement)=>number)=>{
+  for(const s of spans){
+   const a=opening(s.a),b=opening(s.b);if(a===s.lastA&&b===s.lastB)continue;
+   s.lastA=a;s.lastB=b;
+   for(let i=s.start;i<s.end;i++){
+    const t=a+(b-a)*weights[i];positions.setY(i,-.10+(original[3*i+1]+.10)*t);
+   }
+   positions.needsUpdate=true;
+  }
+ };
+ // Covers the fold threshold, frontage radius and streaming stride, including a small margin.
+ return (center:Point)=>({items:lots.filter(p=>(p.x-center.x)**2+(p.z-center.z)**2<30**2),wires:geometry,updateWires});
 }

@@ -19,6 +19,7 @@ function dimensions(key:string):[number,number,Use]{
  if(key.startsWith('house'))return [houseWidths[index]+.015,houseDepths[index]+.015,'home'];
  if(key.startsWith('tree'))return [.40,.40,'tree'];
  if(key.startsWith('garden'))return [bedWidths[index],bedDepths[index],'bed'];
+ if(key==='eatery-tea')return [.92,.62,'furniture'];
  if(key.startsWith('eatery-'))return [1.34,.77,'furniture'];
  if(key.startsWith('guest-'))return [.25,.25,'furniture'];
  if(key==='precinct-market'||key==='precinct-workshop')return [.90,.53,'furniture'];
@@ -158,6 +159,26 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
     if(opened)break;
    }
    if(opened)break;
+  }
+ }
+ // Small tea terraces sit across the promenade from the lake. Guests face the water,
+ // with space between vendors and a clear path around the shore and the bridge head.
+ for(const [name,limit] of Object.entries(grammar.lakeTea)){
+  let count=0;
+  const walks=land.filter(s=>s.promenade&&s.name===name)
+   .sort((a,b)=>distance(b.a,b.b)-distance(a.a,a.b));
+  for(const s of walks){
+   for(const along of [.50,.30,.70,.18,.82]){
+    for(const side of [-1,1]){
+     const f=frame(s,side),opposite=frame(s,-side),t=along*f.length;
+     const facesLake=[.7,1.6,3.3,5].some(out=>surface.isWater(opposite.at(t,out)));
+     const p=f.at(t,.63);
+     if(!facesLake||lots.some(l=>l.key==='eatery-tea'&&distance(l,p)<7.5))continue;
+     if(place('eatery-tea',p,f.angle,.94,'lake-tea/'+streetKey(s))){count++;break;}
+    }
+    if(count>=limit)break;
+   }
+   if(count>=limit)break;
   }
  }
  // Plant the outer side of the lake walk first. The water side stays open at the stamp.

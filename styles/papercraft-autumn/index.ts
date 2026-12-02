@@ -27,11 +27,12 @@ import {jadeAxis,onParcel} from '../../render/site-layout';
 import {bridgeLevel} from './heritage-ground';
 import {createStreetLife} from './street-life';
 import {gardenPatch} from './gardens';
-import {sidewalkKitchen} from './sidewalk-kitchen';
+import {sidewalkKitchen,sidewalkTea} from './sidewalk-kitchen';
 import {precinctProp,precinctPropKeys} from './precinct-props';
 import {animateMealHand} from './meal-hand';
 import {pavementCart} from './pavement-carts';
-import {shopSigns,flap} from './shop-signs';
+import {shopSigns} from './shop-signs';
+import {frontageGroups,advanceFrontage,foldBreadth,type Frontage} from './street-fold';
 import {silkStall} from './court-art';
 import {loadStreetStock} from './street-stock';
 
@@ -250,25 +251,33 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
    return {parts,near,ready,start:-1};
  });
  const d=new T.Object3D(),instances=new Map<string,T.InstancedMesh>();let wires:T.Mesh|undefined;
- type Cover={mesh:T.InstancedMesh;index:number;p:Point;radius:number;height:number;fade:number};
+ type Cover={mesh:T.InstancedMesh;index:number;p:Placement;radius:number;height:number;fade:number};
  let covers:Cover[]=[];
- type Fold={mesh:T.InstancedMesh;index:number;x:number;y:number;z:number;angle:number;scale:number;lot:Placement;opening:number;goal:number};
- const opens=new WeakMap<Placement,number>(),foldTargets=new WeakMap<Placement,number>();let folds:Fold[]=[];
- const openingOf=(lot:Placement)=>opts.reducedMotion||lot.key.startsWith('guidepost-')?1:(opens.get(lot)??0);
- const foldPose=(f:Fold,t:number)=>{
-   const ease=t===1?1:flap(t*.94);
-   d.position.set(f.x,f.y,f.z);d.rotation.set(0,f.angle,0);
-   d.scale.set(f.scale*(t===0?.0001:1),f.scale*Math.max(.001,ease),f.scale*(t===0?.0001:1+.025*Math.sin(t*Math.PI)));
-   if(!f.lot.key.startsWith('house'))d.rotateX(.065*(1-ease));const hinge=f.mesh.geometry.getAttribute('flapOpen');if(hinge){hinge.setX(f.index,t===1?1:flap(Math.max(0,t*.94-.14)));hinge.needsUpdate=true;}d.updateMatrix();f.mesh.setMatrixAt(f.index,d.matrix);f.mesh.instanceMatrix.needsUpdate=true;
+ const coverHistory=new WeakMap<Placement,number>();
+ const groups=frontageGroups(opts.surface.placements,spawn);
+ let activeGroups=new Set<Frontage>();
+ type Fold={mesh:T.InstancedMesh;index:number;lot:Placement;group:Frontage;last:number};
+ let folds:Fold[]=[];
+ const openingOf=(lot:Placement)=>opts.reducedMotion||lot.key.startsWith('guidepost-')?1:(groups.get(lot)?.opening??0);
+ const foldPose=(f:Fold)=>{
+   const t=f.group.opening;if(t===f.last)return;f.last=t;
+   const p=f.lot,width=foldBreadth(t);
+   d.position.set(p.x,p.y??.068,p.z);d.rotation.set(0,p.rot,0);
+   d.scale.set(p.size*width,p.size*Math.max(.0001,t),p.size*width);
+   const hinge=f.mesh.geometry.getAttribute('flapOpen');if(hinge){hinge.setX(f.index,t*t*(3-2*t));hinge.needsUpdate=true;}
+   d.updateMatrix();f.mesh.setMatrixAt(f.index,d.matrix);f.mesh.instanceMatrix.needsUpdate=true;
  };
+ let updateWires:((opening:(p:Placement)=>number)=>void)|undefined;
  function populate(center:Point){
    const value=map.populate(center);signs.set(value.items);air.set(value.items);emitters.length=0;for(const p of value.items)if(p.key.startsWith('tree'))emitters.push({...p,lot:p,seed:Math.abs(Math.sin(p.x*8.7+p.z)*37)});generatedAt={...center};const batches=new Map<string,typeof value.items>();
-   for(const p of value.items){if(localScenes.occupiesGarden(p))continue;const list=batches.get(p.key)??[];list.push(p);batches.set(p.key,list);}
-   for(const m of instances.values())m.visible=false;folds=[];covers=[];
+   for(const p of value.items){if(localScenes.occupiesGarden(p))continue;const shade=p.key==='eatery-tea'&&Math.floor(p.x+2*p.z)%2!==0;
+    const prefab=shade?'eatery-tea-shade':p.key,list=batches.get(prefab)??[];list.push(p);batches.set(prefab,list);}
+   const previousGroups=activeGroups;
+   for(const m of instances.values())m.visible=false;folds=[];covers=[];activeGroups=new Set();
    for(const [key,list] of batches){let mesh=instances.get(key);
      if(!mesh||mesh.instanceMatrix.count<list.length){if(mesh){scene.remove(mesh);mesh.dispose();}
        if(key.startsWith('house')&&!prefabs.has(key))load(key,streetHouse(Number(key.slice(5))));
-       if(key.startsWith('eatery-')&&!prefabs.has(key))prefabs.set(key,sidewalkKitchen(key==='eatery-noodles'));
+       if(key.startsWith('eatery-')&&!prefabs.has(key))prefabs.set(key,key.startsWith('eatery-tea')?sidewalkTea(key.endsWith('-shade')):sidewalkKitchen(key==='eatery-noodles'));
        const guest=key.startsWith('guest-');
        if(guest&&!prefabs.has(key))prefabs.set(key,streetCustomer(key.slice(6)));
        const shape=prefabs.get(key)!;if(!shape.boundingBox)shape.computeBoundingBox();const hinged=shape.hasAttribute('paperHinge');
@@ -278,21 +287,21 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
        const unfold=mesh.geometry.getAttribute('flapOpen');if(unfold){unfold.setX(i,1);unfold.needsUpdate=true;}
        if(key.startsWith('house')||key.startsWith('tree')){
         const height=mesh.geometry.boundingBox!.max.y*p.size;
-        covers.push({mesh,index:i,p,radius:p.size*(key.startsWith('house')?.89:.73),height,fade:0});mesh.geometry.getAttribute('inkFade').setX(i,0);
+        covers.push({mesh,index:i,p,radius:p.size*(key.startsWith('house')?.89:.73),height,fade:coverHistory.get(p)??0});mesh.geometry.getAttribute('inkFade').setX(i,coverHistory.get(p)??0);
        }
        {
         if(!opts.reducedMotion&&!key.startsWith('guidepost-')){
-         const radius=dist(heroPos,p),opening=radius>18.5?0:opens.get(p)??(radius<13.5?1:0);
-         const goal=radius<13.5?1:radius>16.6?0:foldTargets.get(p)??(opening>=.5?1:0);
-         const f={lot:p,mesh,index:i,x:p.x,y:p.y??.068,z:p.z,angle:p.rot,scale:p.size,opening,goal};
-         opens.set(p,opening);foldTargets.set(p,goal);
-         folds.push(f);foldPose(f,opening);
+         const group=groups.get(p)!;
+         const f={lot:p,mesh,index:i,group,last:-1};activeGroups.add(group);
+         folds.push(f);foldPose(f);
         }
        }
      }
      mesh.instanceMatrix.needsUpdate=true;mesh.geometry.getAttribute('inkFade').needsUpdate=true;
    }
-   if(!wires){wires=new T.Mesh(value.wires,material);scene.add(wires);}
+   // A fast ride or a home cut may retire a block before its closing animation finishes.
+   for(const g of previousGroups)if(!activeGroups.has(g)){g.opening=0;g.velocity=0;g.target=0;}
+   if(!wires){wires=new T.Mesh(value.wires,material);scene.add(wires);updateWires=value.updateWires;}
  }
  const cyclist=new T.Group(),cycle=new T.Mesh(prefabs.get('bike')!,material),rider=new T.Mesh(prefabs.get('person1')!,material);rider.position.set(-.06,.14,0);rider.scale.setScalar(.75);cyclist.add(cycle,rider);cycle.castShadow=true;rider.castShadow=true;scene.add(cyclist);
  const cycleEdge=opts.surface.segments.filter(s=>s.carriageway&&!s.bridge&&dist(s.a,s.b)>3.5)
@@ -552,12 +561,17 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
      }
      ufo.visible=rideMode==='ufo';if(ufo.visible){ufo.position.set(heroPos.x,ground+1.65+lift+3.1*(1-smooth(fly/.15)+smooth((fly-.69)/.20)),heroPos.z);ufo.rotation.y=fly*6;beamMaterial.opacity=.28*smooth(fly/.12)*(1-smooth((fly-.64)/.09));}
      lamp.intensity=nightFactor*3.4;lamp.position.set(heroPos.x,ground+1.18,heroPos.z+.24);
+     if(!opts.reducedMotion){
+      for(const group of activeGroups)advanceFrontage(group,heroPos,dt);
+      for(const fold of folds)foldPose(fold);
+      updateWires?.(openingOf);
+     }
      const windTime=opts.reducedMotion?0:clock;pavement.update(windTime,inView);air.update(heroPos,camera,nightFactor,windTime,life.tea,openingOf);
      localScenes.update(opts.reducedMotion?0:clock,camera,inView,opts.reducedMotion,heroPos);
      const turn=Math.atan2(Math.sin(heroHeading-hero.rotation.y),Math.cos(heroHeading-hero.rotation.y));
      hero.rotation.y+=turn*(opts.reducedMotion?1:1-Math.exp(-15*dt));
      if(cycleTrack){cycleTrack.pose((opts.reducedMotion?0:clock)*.92+1.2,cyclist);cyclist.scale.setScalar(.86);cyclist.visible=inView(cyclist.position,1.3);}else cyclist.visible=false;
-     life.update(clock,opts.reducedMotion,inView);signs.update(heroPos,clock,opts.reducedMotion,openingOf);
+     life.update(clock,opts.reducedMotion,inView);signs.update(openingOf);
      if(!opts.reducedMotion){autumn();
        for(const item of structures){
         if(item.ready)continue;
@@ -574,20 +588,13 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
         }
         item.ready=t===1;
        }
-       for(const f of folds){
-        const radius=dist(f,heroPos);
-        const target=radius<13.5?1:radius>16.6?0:f.goal;
-        if(target!==f.goal){f.goal=target;foldTargets.set(f.lot,target);}
-        if(f.opening===f.goal)continue;
-        f.opening=T.MathUtils.clamp(f.opening+(f.goal===1?1:-1)*dt/1.05,0,1);
-        opens.set(f.lot,f.opening);foldPose(f,f.opening);
-       }
+
      } else leaves.visible=false;
      for(const c of covers){
       const dx=c.p.x-heroPos.x,dz=c.p.z-heroPos.z,front=dx*away.x+dz*away.y,lateral=Math.abs(dx*away.y-dz*away.x);
       const cover=front>.20&&front<6.5&&c.height>.54+front*.62&&lateral<c.radius;
       const goal=cover?.76:0,fade=c.fade+(goal-c.fade)*(opts.reducedMotion?1:1-Math.exp(-12*dt));
-      if(Math.abs(fade-c.fade)>.002){c.fade=fade;const attr=c.mesh.geometry.getAttribute('inkFade');attr.setX(c.index,fade);attr.needsUpdate=true;}
+      if(Math.abs(fade-c.fade)>.002){c.fade=fade;coverHistory.set(c.p,fade);const attr=c.mesh.geometry.getAttribute('inkFade');attr.setX(c.index,fade);attr.needsUpdate=true;}
      }
 
      if(path.length>1){let i=1;while(i<path.length-1&&dist(heroPos,path[i])<.4)i++;
