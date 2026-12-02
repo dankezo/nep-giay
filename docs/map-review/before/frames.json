@@ -1,0 +1,325 @@
+{
+  "revision": "e1f1351",
+  "profile": "papercraft-autumn",
+  "viewport": {
+    "width": 1200,
+    "height": 740
+  },
+  "deviceScaleFactor": 1,
+  "folding": "motion",
+  "frames": [
+    {
+      "id": "thap-rua",
+      "file": "thap-rua.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -5.907,
+        "z": 0.019
+      },
+      "bearing": 0.546,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "thap-rua"
+    },
+    {
+      "id": "ngoc-son",
+      "file": "ngoc-son.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -1.0152992746223037,
+        "z": -16.201382088923598
+      },
+      "bearing": 1.18,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "ngoc-son"
+    },
+    {
+      "id": "nha-tho-lon",
+      "file": "nha-tho-lon.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -35.582800000000006,
+        "z": -4.229700000000001
+      },
+      "bearing": 2.2113575381615265,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "nha-tho-lon"
+    },
+    {
+      "id": "nha-hat-lon",
+      "file": "nha-hat-lon.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": 77.80699999999999,
+        "z": 42.848
+      },
+      "bearing": 4.721854784768376,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "nha-hat-lon"
+    },
+    {
+      "id": "hang-dao",
+      "file": "hang-dao.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -5.957,
+        "z": -28.569
+      },
+      "bearing": 6.513185307179587,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "hang-dao"
+    },
+    {
+      "id": "dong-xuan",
+      "file": "dong-xuan.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -28.125999999999998,
+        "z": -56.95
+      },
+      "bearing": 5.1785296042376014,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "dong-xuan"
+    },
+    {
+      "id": "o-quan-chuong",
+      "file": "o-quan-chuong.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": 4.975999999999999,
+        "z": -49.682
+      },
+      "bearing": 8.308514559173917,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "o-quan-chuong"
+    },
+    {
+      "id": "long-bien",
+      "file": "long-bien.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": 34.058,
+        "z": -86.122
+      },
+      "bearing": 6.8291853071795865,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "long-bien"
+    },
+    {
+      "id": "doan-mon",
+      "file": "doan-mon.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -125.8739,
+        "z": -38.84100806545454
+      },
+      "bearing": 6.37119908946021,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "doan-mon"
+    },
+    {
+      "id": "van-mieu",
+      "file": "van-mieu.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -181.65005,
+        "z": 21.326999999999998
+      },
+      "bearing": 6.760582045580145,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "van-mieu"
+    },
+    {
+      "id": "chua-mot-cot",
+      "file": "chua-mot-cot.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -211.9568,
+        "z": -46.407039999999995
+      },
+      "bearing": 8.45944870877505,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "chua-mot-cot"
+    },
+    {
+      "id": "ba-dinh",
+      "file": "ba-dinh.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -193.03325,
+        "z": -54.11936000000001
+      },
+      "bearing": 7.859833191342407,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "ba-dinh"
+    },
+    {
+      "id": "hoa-lo",
+      "file": "hoa-lo.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -78.625,
+        "z": 31.121249999999993
+      },
+      "bearing": 8.86756097188022,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "hoa-lo"
+    },
+    {
+      "id": "tran-quoc",
+      "file": "tran-quoc.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -168.22430000000003,
+        "z": -128.368
+      },
+      "bearing": 8.16888821901437,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "tran-quoc"
+    },
+    {
+      "id": "phu-tay-ho",
+      "file": "phu-tay-ho.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -290.381,
+        "z": -173.35799999999998
+      },
+      "bearing": 9.006646259971648,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "phu-tay-ho"
+    },
+    {
+      "id": "my-thuat",
+      "file": "my-thuat.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -170.25665,
+        "z": 4.030999999999999
+      },
+      "bearing": 6.5622079227984695,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "my-thuat"
+    },
+    {
+      "id": "lich-su",
+      "file": "lich-su.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": 113.30311620321142,
+        "z": 39.384713920753335
+      },
+      "bearing": 5.097108735504349,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "lich-su"
+    },
+    {
+      "id": "cot-co",
+      "file": "cot-co.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -131.59355,
+        "z": -8.153439999999996
+      },
+      "bearing": 6.413348790895873,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "cot-co"
+    },
+    {
+      "id": "pho-duong-tau",
+      "file": "pho-duong-tau.jpg",
+      "station": "stamp",
+      "zoom": 1,
+      "position": {
+        "x": -92.36062358589359,
+        "z": -16.778940787198046
+      },
+      "bearing": 7.109761961021176,
+      "view": "street",
+      "daylight": "afternoon",
+      "arrival": "pho-duong-tau"
+    },
+    {
+      "id": "thap-rua",
+      "file": "wide-thap-rua.jpg",
+      "station": "approach",
+      "zoom": 0.58,
+      "position": {
+        "id": "14182622396",
+        "x": -5.476,
+        "z": 3.578,
+        "survey": {
+          "x": -5.476,
+          "z": 3.578
+        }
+      },
+      "bearing": 6.8291853071795865,
+      "view": "high",
+      "daylight": "afternoon",
+      "arrival": null
+    },
+    {
+      "id": "hang-dao",
+      "file": "wide-hang-dao.jpg",
+      "station": "approach",
+      "zoom": 0.58,
+      "position": {
+        "x": -5.105001502005616,
+        "z": -22.39154710809049
+      },
+      "bearing": 6.513185307179587,
+      "view": "high",
+      "daylight": "afternoon",
+      "arrival": null
+    },
+    {
+      "id": "ba-dinh",
+      "file": "wide-ba-dinh.jpg",
+      "station": "approach",
+      "zoom": 0.58,
+      "position": {
+        "x": -194.73883185348487,
+        "z": -48.0546266554033
+      },
+      "bearing": 7.859833191342407,
+      "view": "high",
+      "daylight": "afternoon",
+      "arrival": null
+    }
+  ]
+}

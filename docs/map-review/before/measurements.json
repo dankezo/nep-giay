@@ -1,0 +1,909 @@
+{
+  "world": {
+    "width": 407.143,
+    "depth": 275.69,
+    "nodes": 326,
+    "edges": 344,
+    "bounds": {
+      "minX": -290.381,
+      "maxX": 116.76200000000001,
+      "minZ": -211.59699999999998,
+      "maxZ": 64.09299999999999
+    },
+    "placements": 4494,
+    "houses": 929,
+    "alleys": 92,
+    "camera": {
+      "streetFov": 27,
+      "defaultPitch": 34,
+      "landmarkFocusPitch": 35,
+      "decisionNodes": 49,
+      "decisionNodesFartherThan20FromModel": 14,
+      "examples": [
+        {
+          "id": "75618029",
+          "x": 39.282,
+          "z": 30.815
+        },
+        {
+          "id": "84782624",
+          "x": -57.029,
+          "z": -45.025
+        },
+        {
+          "id": "98010042",
+          "x": 32.087,
+          "z": 54.167
+        },
+        {
+          "id": "98043907",
+          "x": -86.212,
+          "z": 14.517
+        },
+        {
+          "id": "317367071",
+          "x": 25.723,
+          "z": 26.702
+        },
+        {
+          "id": "1388478376",
+          "x": -169.081,
+          "z": -36.836
+        }
+      ]
+    }
+  },
+  "timing": {
+    "walkingUnitsPerSecond": 3.35,
+    "allReachable": true,
+    "uniquePairs": 171,
+    "pairsOver40": 128,
+    "maximum": 187.007,
+    "median": 66.458,
+    "worst": [
+      {
+        "from": "lich-su",
+        "to": "phu-tay-ho",
+        "seconds": 187.007
+      },
+      {
+        "from": "nha-hat-lon",
+        "to": "phu-tay-ho",
+        "seconds": 179.058
+      },
+      {
+        "from": "hoa-lo",
+        "to": "phu-tay-ho",
+        "seconds": 168.127
+      },
+      {
+        "from": "long-bien",
+        "to": "phu-tay-ho",
+        "seconds": 167.199
+      }
+    ]
+  },
+  "blocked": [],
+  "bySite": {
+    "thap-rua": {
+      "arrival": {
+        "x": -5.907,
+        "z": 0.019
+      },
+      "center": {
+        "x": 0,
+        "z": 0.278
+      },
+      "angle": -0.279,
+      "kind": "island",
+      "apron": 0,
+      "model": {
+        "w": 5.309,
+        "h": 3.322,
+        "d": 3.612
+      },
+      "parcel": {
+        "width": 4.508,
+        "depth": 2.999
+      },
+      "nearestHouse": 10.939,
+      "housesWithin12": 4,
+      "propsWithin12": 17,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 1.146
+    },
+    "ngoc-son": {
+      "arrival": {
+        "x": -1.015,
+        "z": -16.201
+      },
+      "center": {
+        "x": -2.328,
+        "z": -16.432
+      },
+      "angle": -0.099,
+      "kind": "island",
+      "apron": 0,
+      "model": {
+        "w": 5.461,
+        "h": 2.507,
+        "d": 3.933
+      },
+      "parcel": {
+        "width": 5.538,
+        "depth": 4.033
+      },
+      "nearestHouse": 9.23,
+      "housesWithin12": 7,
+      "propsWithin12": 27,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 13.199
+    },
+    "nha-tho-lon": {
+      "arrival": {
+        "x": -35.583,
+        "z": -4.23
+      },
+      "center": {
+        "x": -47.121,
+        "z": 0.121
+      },
+      "angle": 1.931,
+      "kind": "court",
+      "apron": 2.45,
+      "model": {
+        "w": 5.765,
+        "h": 6.307,
+        "d": 7.558
+      },
+      "parcel": {
+        "width": 6.914,
+        "depth": 12.178
+      },
+      "nearestHouse": 8.561,
+      "housesWithin12": 7,
+      "propsWithin12": 15,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 12.197
+    },
+    "nha-hat-lon": {
+      "arrival": {
+        "x": 77.807,
+        "z": 42.848
+      },
+      "center": {
+        "x": 86.994,
+        "z": 45.396
+      },
+      "angle": -1.841,
+      "kind": "court",
+      "apron": 2.2,
+      "model": {
+        "w": 6.802,
+        "h": 4.718,
+        "d": 4.659
+      },
+      "parcel": {
+        "width": 7.904,
+        "depth": 7.14
+      },
+      "nearestHouse": 10.919,
+      "housesWithin12": 4,
+      "propsWithin12": 11,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 29.738
+    },
+    "hang-dao": {
+      "arrival": {
+        "x": -5.957,
+        "z": -28.569
+      },
+      "center": {
+        "x": -10.457,
+        "z": -27.769
+      },
+      "angle": 1.798,
+      "kind": "street",
+      "apron": 0,
+      "model": {
+        "w": 2.357,
+        "h": 3.591,
+        "d": 3.648
+      },
+      "parcel": {
+        "width": 4.317,
+        "depth": 2.128
+      },
+      "nearestHouse": 1.761,
+      "housesWithin12": 9,
+      "propsWithin12": 28,
+      "roofBoundsIntersectParcel": [
+        {
+          "type": "house17",
+          "x": -11.009,
+          "z": -29.442
+        },
+        {
+          "type": "house5",
+          "x": -9.484,
+          "z": -24.849
+        }
+      ],
+      "walkable": true,
+      "spawnWalkSeconds": 10.662
+    },
+    "dong-xuan": {
+      "arrival": {
+        "x": -28.126,
+        "z": -56.95
+      },
+      "center": {
+        "x": -16.55,
+        "z": -59.13
+      },
+      "angle": -1.385,
+      "kind": "court",
+      "apron": 3.1,
+      "model": {
+        "w": 7.206,
+        "h": 3.002,
+        "d": 3.657
+      },
+      "parcel": {
+        "width": 6.984,
+        "depth": 6.98
+      },
+      "nearestHouse": 8.744,
+      "housesWithin12": 11,
+      "propsWithin12": 18,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 22.052
+    },
+    "o-quan-chuong": {
+      "arrival": {
+        "x": 4.976,
+        "z": -49.682
+      },
+      "center": {
+        "x": 4.976,
+        "z": -49.682
+      },
+      "angle": 1.745,
+      "kind": "gate",
+      "apron": 0,
+      "model": {
+        "w": 4.533,
+        "h": 3.91,
+        "d": 2.76
+      },
+      "parcel": {
+        "width": 4.844,
+        "depth": 2.768
+      },
+      "nearestHouse": 5.301,
+      "housesWithin12": 16,
+      "propsWithin12": 32,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 21.729
+    },
+    "long-bien": {
+      "arrival": {
+        "x": 34.058,
+        "z": -86.122
+      },
+      "center": {
+        "x": 34.193,
+        "z": -85.805
+      },
+      "angle": 0,
+      "kind": "bridge",
+      "apron": 0,
+      "model": {
+        "w": 6.844,
+        "h": 2.622,
+        "d": 1.592
+      },
+      "parcel": {
+        "width": 6.844,
+        "depth": 1.624
+      },
+      "nearestHouse": 30.972,
+      "housesWithin12": 0,
+      "propsWithin12": 4,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 49.357
+    },
+    "doan-mon": {
+      "arrival": {
+        "x": -125.874,
+        "z": -38.841
+      },
+      "center": {
+        "x": -124.558,
+        "z": -45.613
+      },
+      "angle": -0.192,
+      "kind": "court",
+      "apron": 3.6,
+      "model": {
+        "w": 6.919,
+        "h": 4.866,
+        "d": 2.967
+      },
+      "parcel": {
+        "width": 7.031,
+        "depth": 7.097
+      },
+      "nearestHouse": 17.61,
+      "housesWithin12": 0,
+      "propsWithin12": 4,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 100.879
+    },
+    "van-mieu": {
+      "arrival": {
+        "x": -181.65,
+        "z": 21.327
+      },
+      "center": {
+        "x": -183.77,
+        "z": 10.727
+      },
+      "angle": 0.197,
+      "kind": "court",
+      "apron": 5.45,
+      "model": {
+        "w": 4.109,
+        "h": 5.199,
+        "d": 3.597
+      },
+      "parcel": {
+        "width": 4.203,
+        "depth": 9.147
+      },
+      "nearestHouse": 3.96,
+      "housesWithin12": 4,
+      "propsWithin12": 24,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 73.415
+    },
+    "chua-mot-cot": {
+      "arrival": {
+        "x": -211.957,
+        "z": -46.407
+      },
+      "center": {
+        "x": -218.985,
+        "z": -47.646
+      },
+      "angle": 1.396,
+      "kind": "court",
+      "apron": 2.85,
+      "model": {
+        "w": 5.046,
+        "h": 4.227,
+        "d": 5.366
+      },
+      "parcel": {
+        "width": 5.138,
+        "depth": 8.322
+      },
+      "nearestHouse": 10.861,
+      "housesWithin12": 1,
+      "propsWithin12": 6,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 100.726
+    },
+    "ba-dinh": {
+      "arrival": {
+        "x": -193.033,
+        "z": -54.119
+      },
+      "center": {
+        "x": -201.63,
+        "z": -56.537
+      },
+      "angle": 1.297,
+      "kind": "court",
+      "apron": 3.65,
+      "model": {
+        "w": 6.826,
+        "h": 4.546,
+        "d": 4.611
+      },
+      "parcel": {
+        "width": 12.296,
+        "depth": 8.611
+      },
+      "nearestHouse": 21.621,
+      "housesWithin12": 0,
+      "propsWithin12": 12,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 106.941
+    },
+    "hoa-lo": {
+      "arrival": {
+        "x": -78.625,
+        "z": 31.121
+      },
+      "center": {
+        "x": -84.669,
+        "z": 35.677
+      },
+      "angle": 2.304,
+      "kind": "court",
+      "apron": 1,
+      "model": {
+        "w": 5.886,
+        "h": 3.04,
+        "d": 2.121
+      },
+      "parcel": {
+        "width": 9.418,
+        "depth": 7.022
+      },
+      "nearestHouse": 8.641,
+      "housesWithin12": 3,
+      "propsWithin12": 11,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 34.601
+    },
+    "tran-quoc": {
+      "arrival": {
+        "x": -168.224,
+        "z": -128.368
+      },
+      "center": {
+        "x": -172.624,
+        "z": -128.214
+      },
+      "angle": 1.606,
+      "kind": "shore",
+      "apron": 2.7,
+      "model": {
+        "w": 4.174,
+        "h": 5.973,
+        "d": 3.211
+      },
+      "parcel": {
+        "width": 4.322,
+        "depth": 6.104
+      },
+      "nearestHouse": 6.228,
+      "housesWithin12": 3,
+      "propsWithin12": 19,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 87.281
+    },
+    "phu-tay-ho": {
+      "arrival": {
+        "x": -290.381,
+        "z": -173.358
+      },
+      "center": {
+        "x": -293.585,
+        "z": -169.54
+      },
+      "angle": 2.443,
+      "kind": "shore",
+      "apron": 3.1,
+      "model": {
+        "w": 5.417,
+        "h": 3.232,
+        "d": 3.611
+      },
+      "parcel": {
+        "width": 5.589,
+        "depth": 6.868
+      },
+      "nearestHouse": 9.249,
+      "housesWithin12": 2,
+      "propsWithin12": 10,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 149.32
+    },
+    "my-thuat": {
+      "arrival": {
+        "x": -170.257,
+        "z": 4.031
+      },
+      "center": {
+        "x": -168.43,
+        "z": -4.788
+      },
+      "angle": -0.001,
+      "kind": "court",
+      "apron": 3.1,
+      "model": {
+        "w": 6.524,
+        "h": 3.899,
+        "d": 3.112
+      },
+      "parcel": {
+        "width": 6.706,
+        "depth": 6.818
+      },
+      "nearestHouse": 6.816,
+      "housesWithin12": 7,
+      "propsWithin12": 21,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 71.604
+    },
+    "lich-su": {
+      "arrival": {
+        "x": 113.303,
+        "z": 39.385
+      },
+      "center": {
+        "x": 121.888,
+        "z": 38.483
+      },
+      "angle": -1.466,
+      "kind": "court",
+      "apron": 4.1,
+      "model": {
+        "w": 7.294,
+        "h": 4.929,
+        "d": 3.728
+      },
+      "parcel": {
+        "width": 7.505,
+        "depth": 8.065
+      },
+      "nearestHouse": 9.772,
+      "housesWithin12": 1,
+      "propsWithin12": 21,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 41.244
+    },
+    "cot-co": {
+      "arrival": {
+        "x": -131.594,
+        "z": -8.153
+      },
+      "center": {
+        "x": -126.789,
+        "z": -18.314
+      },
+      "angle": -0.15,
+      "kind": "court",
+      "apron": 3.1,
+      "model": {
+        "w": 3.11,
+        "h": 5.653,
+        "d": 3.27
+      },
+      "parcel": {
+        "width": 3.921,
+        "depth": 7.088
+      },
+      "nearestHouse": 7.277,
+      "housesWithin12": 2,
+      "propsWithin12": 7,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 86.146
+    },
+    "pho-duong-tau": {
+      "arrival": {
+        "x": -92.361,
+        "z": -16.779
+      },
+      "center": {
+        "x": -95.089,
+        "z": -21.264
+      },
+      "angle": 0.547,
+      "kind": "court",
+      "apron": 2.95,
+      "model": {
+        "w": 13.96,
+        "h": 3.09,
+        "d": 3.223
+      },
+      "parcel": {
+        "width": 14,
+        "depth": 6.65
+      },
+      "nearestHouse": 10.135,
+      "housesWithin12": 3,
+      "propsWithin12": 7,
+      "roofBoundsIntersectParcel": [],
+      "walkable": true,
+      "spawnWalkSeconds": 51.021
+    }
+  },
+  "roofBoundsOverlaps": {
+    "count": 4,
+    "examples": [
+      {
+        "a": {
+          "key": "house11",
+          "x": 1.383,
+          "z": -53.579
+        },
+        "b": {
+          "key": "house17",
+          "x": 3.345,
+          "z": -55.719
+        },
+        "nearestSite": "o-quan-chuong"
+      },
+      {
+        "a": {
+          "key": "house9",
+          "x": -81.126,
+          "z": 16.201
+        },
+        "b": {
+          "key": "house23",
+          "x": -78.938,
+          "z": 15.289
+        },
+        "nearestSite": "hoa-lo"
+      },
+      {
+        "a": {
+          "key": "house13",
+          "x": -138.263,
+          "z": -8.265
+        },
+        "b": {
+          "key": "house18",
+          "x": -140.293,
+          "z": -6.069
+        },
+        "nearestSite": "cot-co"
+      },
+      {
+        "a": {
+          "key": "house2",
+          "x": -169.092,
+          "z": -42.739
+        },
+        "b": {
+          "key": "house23",
+          "x": -168.335,
+          "z": -45.406
+        },
+        "nearestSite": "ba-dinh"
+      }
+    ]
+  },
+  "cellStats": {
+    "cellSize": 8,
+    "eligible": 753,
+    "counts": {
+      "furnished": 659,
+      "intent": 53,
+      "flag": 26,
+      "route": 15
+    },
+    "flagged": [
+      {
+        "x": 68,
+        "z": -108,
+        "ix": 8,
+        "iz": -14,
+        "nearestSite": "long-bien",
+        "distanceToWay": 6.603
+      },
+      {
+        "x": 76,
+        "z": -108,
+        "ix": 9,
+        "iz": -14,
+        "nearestSite": "long-bien",
+        "distanceToWay": 8.884
+      },
+      {
+        "x": 68,
+        "z": -100,
+        "ix": 8,
+        "iz": -13,
+        "nearestSite": "long-bien",
+        "distanceToWay": -0.171
+      },
+      {
+        "x": 76,
+        "z": -100,
+        "ix": 9,
+        "iz": -13,
+        "nearestSite": "long-bien",
+        "distanceToWay": 5.925
+      },
+      {
+        "x": 20,
+        "z": -92,
+        "ix": 2,
+        "iz": -12,
+        "nearestSite": "long-bien",
+        "distanceToWay": 9.099
+      },
+      {
+        "x": 68,
+        "z": -92,
+        "ix": 8,
+        "iz": -12,
+        "nearestSite": "long-bien",
+        "distanceToWay": 7.205
+      },
+      {
+        "x": 76,
+        "z": -92,
+        "ix": 9,
+        "iz": -12,
+        "nearestSite": "long-bien",
+        "distanceToWay": 10.555
+      },
+      {
+        "x": -20,
+        "z": -84,
+        "ix": -3,
+        "iz": -11,
+        "nearestSite": "dong-xuan",
+        "distanceToWay": 10.218
+      },
+      {
+        "x": -12,
+        "z": -84,
+        "ix": -2,
+        "iz": -11,
+        "nearestSite": "dong-xuan",
+        "distanceToWay": 6.987
+      },
+      {
+        "x": -4,
+        "z": -84,
+        "ix": -1,
+        "iz": -11,
+        "nearestSite": "dong-xuan",
+        "distanceToWay": 5.526
+      },
+      {
+        "x": 4,
+        "z": -84,
+        "ix": 0,
+        "iz": -11,
+        "nearestSite": "long-bien",
+        "distanceToWay": 4.093
+      },
+      {
+        "x": 20,
+        "z": -84,
+        "ix": 2,
+        "iz": -11,
+        "nearestSite": "long-bien",
+        "distanceToWay": 1.228
+      },
+      {
+        "x": 28,
+        "z": -84,
+        "ix": 3,
+        "iz": -11,
+        "nearestSite": "long-bien",
+        "distanceToWay": -0.205
+      },
+      {
+        "x": -124,
+        "z": -76,
+        "ix": -16,
+        "iz": -10,
+        "nearestSite": "doan-mon",
+        "distanceToWay": 7.601
+      },
+      {
+        "x": -116,
+        "z": -36,
+        "ix": -15,
+        "iz": -5,
+        "nearestSite": "doan-mon",
+        "distanceToWay": 8.524
+      },
+      {
+        "x": -116,
+        "z": -28,
+        "ix": -15,
+        "iz": -4,
+        "nearestSite": "cot-co",
+        "distanceToWay": 6.123
+      },
+      {
+        "x": -36,
+        "z": -28,
+        "ix": -5,
+        "iz": -4,
+        "nearestSite": "hang-dao",
+        "distanceToWay": 9.68
+      },
+      {
+        "x": -220,
+        "z": 4,
+        "ix": -28,
+        "iz": 0,
+        "nearestSite": "van-mieu",
+        "distanceToWay": 9.788
+      },
+      {
+        "x": 100,
+        "z": 12,
+        "ix": 12,
+        "iz": 1,
+        "nearestSite": "lich-su",
+        "distanceToWay": 11.386
+      },
+      {
+        "x": -196,
+        "z": 20,
+        "ix": -25,
+        "iz": 2,
+        "nearestSite": "van-mieu",
+        "distanceToWay": 8.338
+      },
+      {
+        "x": 108,
+        "z": 20,
+        "ix": 13,
+        "iz": 2,
+        "nearestSite": "lich-su",
+        "distanceToWay": 8.847
+      },
+      {
+        "x": -196,
+        "z": 28,
+        "ix": -25,
+        "iz": 3,
+        "nearestSite": "van-mieu",
+        "distanceToWay": 10.509
+      },
+      {
+        "x": 108,
+        "z": 68,
+        "ix": 13,
+        "iz": 8,
+        "nearestSite": "nha-hat-lon",
+        "distanceToWay": 8.604
+      },
+      {
+        "x": 116,
+        "z": 68,
+        "ix": 14,
+        "iz": 8,
+        "nearestSite": "lich-su",
+        "distanceToWay": 4.512
+      },
+      {
+        "x": 124,
+        "z": 68,
+        "ix": 15,
+        "iz": 8,
+        "nearestSite": "lich-su",
+        "distanceToWay": 7.474
+      },
+      {
+        "x": 68,
+        "z": 76,
+        "ix": 8,
+        "iz": 9,
+        "nearestSite": "nha-hat-lon",
+        "distanceToWay": 10.161
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "browser": "158.0.8127.91",
+  "network": "10 Mbps down, 2 Mbps up, latency 45 ms; cache froid",
+  "method": "Di chuyển theo tuyến giao diện ở tốc độ chơi. Dùng Chrome trên cùng máy. Điện thoại là giả lập viewport cảm ứng ngang; số lần chạy một lượt mỗi cấu hình, không suy ra FPS điện thoại thật.",
+  "reports": [
+    {
+      "device": "desktop",
+      "width": 1280,
+      "height": 720,
+      "adapter": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "firstManualMs": 5254,
+      "firstStamp": {
+        "time": 7390,
+        "stamps": [
+          "thap-rua"
+        ]
+      },
+      "from": "hang-dao",
+      "to": "dong-xuan",
+      "walk": {
+        "from": {
+          "x": -5.957,
+          "z": -28.569
+        },
+        "end": {
+          "x": -28.125999999999998,
+          "z": -56.95
+        },
+        "travelUnits": 38.15,
+        "durationMs": 8477,
+        "arrived": true,
+        "samples": 508,
+        "medianFps": 59.9,
+        "p95FrameMs": 17.2,
+        "p99FrameMs": 18.7
+      },
+      "errors": []
+    },
+    {
+      "device": "mobile-emulation",
+      "width": 844,
+      "height": 390,
+      "adapter": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "firstManualMs": 4036,
+      "firstStamp": {
+        "time": 5978,
+        "stamps": [
+          "thap-rua"
+        ]
+      },
+      "from": "hang-dao",
+      "to": "dong-xuan",
+      "walk": {
+        "from": {
+          "x": -6.020305928008609,
+          "z": -28.702832589375564
+        },
+        "end": {
+          "x": -28.125999999999998,
+          "z": -56.95
+        },
+        "travelUnits": 38,
+        "durationMs": 8453,
+        "arrived": true,
+        "samples": 506,
+        "medianFps": 59.9,
+        "p95FrameMs": 17.2,
+        "p99FrameMs": 17.9
+      },
+      "errors": []
+    }
+  ]
+}
