@@ -21,6 +21,33 @@ describe('Mặt bằng các khu phố',()=>{
   }
   for(const bin of bins)for(const f of food)expect(Math.hypot(bin.x-f.x,bin.z-f.z)).toBeGreaterThanOrEqual(6);
  });
+ it('xếp khách theo món, chừa lối lấy hàng và xen kẽ quầy vắng',()=>{
+  const surface=streets.surface,lots=surface.placements;
+  const carts=lots.filter(l=>/^stall[1-4]$/.test(l.key)),guests=lots.filter(l=>l.key.startsWith('guest-'));
+  const menu=['rice','skewer','roll','bread'],distance=(a:{x:number;z:number},b:{x:number;z:number})=>Math.hypot(a.x-b.x,a.z-b.z);
+  expect(new Set(guests.map(g=>g.key))).toEqual(new Set([...menu,'order'].map(k=>'guest-'+k)));
+  let busy=0,pairs=0,total=0;
+  for(const cart of carts){
+   const customers=guests.filter(g=>distance(g,cart)<1.45);
+   expect(customers.length).toBeLessThanOrEqual(2);
+   if(!customers.length)continue;
+   busy++;total+=customers.length;
+   expect(surface.travel({x:cart.x+1.12*Math.sin(cart.rot),z:cart.z+1.12*Math.cos(cart.rot)})).toBe('foot');
+   if(customers.length===2){
+    pairs++;
+    expect(distance(customers[0],customers[1])).toBeGreaterThanOrEqual(.85);
+    expect(new Set(customers.map(g=>g.key)).size).toBe(2);
+   }
+   for(const g of customers){
+    expect([menu[Number(cart.key.slice(-1))-1],'order']).toContain(g.key.slice(6));
+    expect(surface.isWater(g)).toBe(false);expect(surface.travel(g)).toBeNull();
+   }
+  }
+  expect(total).toBe(guests.length);
+  expect(pairs).toBeGreaterThan(1);
+  expect(busy).toBeGreaterThan(10);expect(busy).toBeLessThan(carts.length*.60);
+  for(const seated of ['rice','roll'])expect(guests.filter(g=>g.key==='guest-'+seated).length).toBeGreaterThan(1);
+ });
  it('đặt mọi mẫu nhà mới lên lô có thật và giữ mặt tiền trong khoảng chừa cho hè',()=>{
   const lots=new Set(streets.surface.placements.map(p=>p.key));
   for(const type of Object.values(townhouse)){

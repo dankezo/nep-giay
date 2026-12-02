@@ -1,3 +1,4 @@
+import {streetCustomers} from './street-customers';
 import {clearsWays,plantTrees,rootRadius} from './green-spaces';
 import {alleyRow,cathedralRow,lakeRow,railwayRow,silkRow,streetRow,townhouse as h} from './house-frontages';
 import type {Point,World,StreetSurface} from './contract';
@@ -297,5 +298,5 @@ export function districtPlacements(world:World,street:StreetSurface){
    break;
   }
  }
- return planted;
+ return [...planted,...streetCustomers(planted,street,spawn,landmarkClear)];
 }

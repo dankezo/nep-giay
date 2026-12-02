@@ -166,7 +166,7 @@ export class WalkSurface {
       this.gardenZones=this.plots.filter(s=>['ho-guom','pho-co','pho-phap','di-san'].includes(s.district))
         .map(s=>({center:s,radius:s.district==='di-san'?14:21}));
       this.outerBoundary=this.plots.find(s=>s.id==='long-bien');
-      for(const o of this.placements.filter(o=>o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall')||o.key==='sanitation')){
+      for(const o of this.placements.filter(o=>o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall')||o.key==='sanitation'||o.key.startsWith('guest-'))){
         const margin=o.size*1.65;
         for(let x=Math.floor((o.x-margin)/8);x<=Math.floor((o.x+margin)/8);x++)
          for(let z=Math.floor((o.z-margin)/8);z<=Math.floor((o.z+margin)/8);z++){
@@ -244,6 +244,7 @@ export class WalkSurface {
     const cell=Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE);
     if((this.solidLots.get(cell)??[]).some(l=>{
       if(l.key.startsWith('tree'))return length(l,p)<rootRadius(l.size);
+      if(l.key.startsWith('guest-'))return length(l,p)<.28*l.size;
       if(l.key!=='sanitation'&&l.key!=='stall1'&&l.key!=='stall4')return false;
       const x=p.x-l.x,z=p.z-l.z,c=Math.cos(l.rot),sn=Math.sin(l.rot);
       return Math.abs(x*c-z*sn)<.57*l.size+.08&&Math.abs(x*sn+z*c)<.32*l.size+.08;
@@ -283,6 +284,7 @@ export class WalkSurface {
     const occupied=(this.solidLots.get(cell)??[]).some(o=>{
       const dx=p.x-o.x,dz=p.z-o.z,c=Math.cos(o.rot),s=Math.sin(o.rot);
       if(o.key.startsWith('tree'))return Math.hypot(dx,dz)<rootRadius(o.size);
+      if(o.key.startsWith('guest-'))return Math.hypot(dx,dz)<.28*o.size;
       const house=o.key.startsWith('house');
       return Math.abs(dx*c-dz*s)<o.size*(house?.86:.55)+.12&&Math.abs(dx*s+dz*c)<o.size*(house?1.04:.35)+.12;
     });

@@ -53,7 +53,7 @@ export function pavementLife(world:World,surface:StreetSurface,material:T.Materi
    if(beer.some(b=>sq(b,a)<45)||world.sites?.some(s=>onParcel(s,a,.7,true))||surface.gardenScenes?.some(s=>sq(s,a)<(s.radius+1.55)**2))continue;
    const fits=[-1.05,0,1.05].every(side=>{
     const q={x:a.x+cz*side,z:a.z-sx*side};
-    return !surface.isWater(q)&&!businesses.some(b=>sq(q,b)<(.85*b.size+.28)**2)&&!surface.placements.some(p=>(p.key.startsWith('stall')||p.key.startsWith('silk')||p.key.startsWith('tree')||p.key==='bench'||p.key==='cart')&&sq(p,q)<(.53+.33*p.size)**2);
+    return !surface.isWater(q)&&!businesses.some(b=>sq(q,b)<(.85*b.size+.28)**2)&&!surface.placements.some(p=>(p.key.startsWith('stall')||p.key.startsWith('guest-')||p.key.startsWith('silk')||p.key.startsWith('tree')||p.key==='bench'||p.key==='cart')&&sq(p,q)<(.53+.33*p.size)**2);
    });
    if(!fits)continue;
    const g=place(a);beer.push(a);geom(tables(),g);

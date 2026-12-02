@@ -192,7 +192,7 @@ function addresses(world:World,surface:StreetSurface,nearLandmark:(p:Point)=>boo
    const q={x:p.x+tangent.x*u+front.x*v,z:p.z+tangent.z*u+front.z*v};
    if(!surface.contains(q)||surface.isWater(q)||distanceFromRoad(q)<.83)return;
    if(surface.fixtures.some(f=>distance(q,f)<f.radius+.35))return;
-   if(surface.placements.some(l=>(l.key.startsWith('tree')||l.key.startsWith('stall')||l.key==='bench'||l.key==='cart')&&distance(l,q)<.64*l.size))return;
+   if(surface.placements.some(l=>(l.key.startsWith('tree')||l.key.startsWith('stall')||l.key.startsWith('guest-')||l.key==='bench'||l.key==='cart')&&distance(l,q)<.64*l.size))return;
   }
   let stride=0;
   if(kind==='tickets'||kind==='baskets'){

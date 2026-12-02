@@ -18,13 +18,14 @@ import manifest from './style.json';
 import {Card,ink,tree,printAtlas} from './paper';
 import {streetHouse} from './townhouses';
 import {townhouse} from '../../render/house-frontages';
-import {landmark,figure,bicycle,prop,createWalker} from './pieces';
+import {landmark,figure,bicycle,prop,createWalker,streetCustomer} from './pieces';
 import {dist,layout} from './terrain';
 import {paperLens} from './lens';
 import {jadeAxis,onParcel} from '../../render/site-layout';
 import {bridgeLevel} from './heritage-ground';
 import {createStreetLife} from './street-life';
 import {gardenPatch} from './gardens';
+import {animateMealHand} from './meal-hand';
 import {pavementCart} from './pavement-carts';
 import {shopSigns,flap} from './shop-signs';
 import {silkStall} from './court-art';
@@ -131,6 +132,9 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  for(let i=0;i<10;i++)load('tree'+i,tree(i));
  for(let i=0;i<6;i++)load('person'+i,figure(i));
  load('bike',bicycle());for(const key of ['lamp','stool','bench','motorbike','cart','cyclo','lantern','lotus'])load(key,prop(key));
+ const mealClock={value:0},mealMaterial=paper.clone(),mealDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});
+ if(!opts.reducedMotion){animateMealHand(mealMaterial,mealClock);animateMealHand(mealDepth,mealClock);}
+ rendererResources.push(mealMaterial,mealDepth);
  const puppet=createWalker(material),hero=puppet.group;
  hero.traverse(o=>{if(o instanceof T.Mesh)o.receiveShadow=false;});
  const seasons=seasonalLife(world,opts.surface,material,()=>opts.onSound?.('horn'));scene.add(seasons.group);
@@ -244,8 +248,10 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
    for(const [key,list] of batches){let mesh=instances.get(key);
      if(!mesh||mesh.instanceMatrix.count<list.length){if(mesh){scene.remove(mesh);mesh.dispose();}
        if(key.startsWith('house')&&!prefabs.has(key))load(key,streetHouse(Number(key.slice(5))));
+       const guest=key.startsWith('guest-');
+       if(guest&&!prefabs.has(key))prefabs.set(key,streetCustomer(key.slice(6)));
        const shape=prefabs.get(key)!;if(!shape.boundingBox)shape.computeBoundingBox();const hinged=shape.hasAttribute('paperHinge');
-       mesh=new T.InstancedMesh(shape,hinged?facadeMaterial:material,Math.max(list.length+35,128));mesh.geometry.setAttribute('inkFade',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count),1));if(hinged)mesh.customDepthMaterial=foldDepth;if(hinged)shape.setAttribute('flapOpen',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count).fill(1),1));mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;instances.set(key,mesh);scene.add(mesh);}
+       mesh=new T.InstancedMesh(shape,hinged?facadeMaterial:guest?mealMaterial:material,Math.max(list.length+35,128));mesh.geometry.setAttribute('inkFade',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count),1));if(guest)mesh.customDepthMaterial=mealDepth;if(hinged)mesh.customDepthMaterial=foldDepth;if(hinged)shape.setAttribute('flapOpen',new T.InstancedBufferAttribute(new Float32Array(mesh.instanceMatrix.count).fill(1),1));mesh.frustumCulled=false;mesh.castShadow=true;mesh.receiveShadow=true;instances.set(key,mesh);scene.add(mesh);}
      mesh.count=list.length;mesh.visible=true;mesh.boundingSphere=null;
      for(const [i,p] of list.entries()){d.position.set(p.x,p.y??.068,p.z);d.rotation.set(0,p.rot,0);d.scale.setScalar(p.size);d.updateMatrix();mesh.setMatrixAt(i,d.matrix);
        const unfold=mesh.geometry.getAttribute('flapOpen');if(unfold){unfold.setX(i,1);unfold.needsUpdate=true;}
@@ -498,6 +504,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
      const travelled=dist(heroPos,previousHero);previousHero={...heroPos};
      const pace=Math.min(1,travelled/Math.max(.001,dt)/2.1);
      blend+=((walking?pace:0)-blend)*(1-Math.exp(-14*dt));
+     mealClock.value=clock;
      sky.update(opts.reducedMotion?0:clock,nightFactor);
      map.updateWater(opts.reducedMotion?0:clock,nightFactor);
      const riding=seasons.update(heroPos,hero.rotation.y,walking,clock,opts.reducedMotion,nightFactor,inView);

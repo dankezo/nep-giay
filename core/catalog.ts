@@ -49,6 +49,7 @@ export const catalog = [
   'person.cyclist',
   'person.rider',
   'person.walker',
+  'person.street_customer',
   'person.elder_tea',
   'person.kid',
 

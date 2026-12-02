@@ -202,6 +202,66 @@ function append(m:Card,src:Card,x:number,y:number,z:number,rx=0,rz=0){
    m.positions.push(v.x+x,v.y+y,v.z+z);m.normals.push(n.x,n.y,n.z);}
  for(const c of src.colors)m.colors.push(c);for(const uv of src.uvs)m.uvs.push(uv);
 }
+// The right forearm and the food share a small rotation about the elbow.
+// The printed sleeve stays attached in both seated and standing poses.
+export function streetCustomer(activity:string){
+ const seated=activity==='rice'||activity==='roll',ordering=activity==='order';
+ const role=activity==='bread'?5:activity==='rice'?4:activity==='skewer'?2:ordering?6:1;
+ const m=new Card(),drop=seated?-.178:0;
+ append(m,coatAndHead(role),0,drop,0);
+ for(const side of [-1,1]){
+  const thigh=seated?-1.48:side*.085;
+  const hip=pivot.hip+drop;
+  append(m,limb('thigh',role),side*.066,hip,0,thigh);
+  append(m,limb('shin',role),side*.066,hip+pivot.knee*Math.cos(thigh),pivot.knee*Math.sin(thigh),seated?.22:0);
+ }
+ if(seated){
+  const plastic=activity==='rice'?'#a3463c':'#427969';
+  m.box(0,.224,-.008,.29,.04,.265,plastic);
+  for(const side of [-1,1])for(const end of [-1,1]){
+   m.beam([side*.108,.212,end*.097],[side*.139,.012,end*.122],.030,plastic);
+  }
+  for(const side of [-1,1])m.box(side*.125,.112,0,.015,.025,.21,plastic);
+ }
+ const sy=pivot.shoulder+drop;
+ append(m,limb('upperArm',role),-.124,sy,0,-.53);
+ append(m,limb('forearm',role),-.124,sy+pivot.elbow*Math.cos(.53),-pivot.elbow*Math.sin(.53),-1.42);
+ const handY=sy-.142,handZ=.205;
+ if(activity==='rice'){
+  m.cyl(-.091,handY+.018,handZ,.067,.039,.045,'#56815a',6,1.13);
+  m.cyl(-.091,handY+.044,handZ,.049,.058,.022,'#e4bb59',9);
+ }else if(ordering){
+  m.box(-.11,handY+.012,handZ,.096,.015,.064,'#97aa85',0,-.22,.2);
+ }
+ const reach=ordering?-1.02:-.72;
+ const elbowY=sy+pivot.elbow*Math.cos(reach), elbowZ=pivot.elbow*Math.sin(reach);
+ append(m,limb('upperArm',role),.124,sy,0,reach);
+ const start=m.positions.length/3;
+ const bend=ordering?-1.90:-2.47;
+ append(m,limb('forearm',role),.124,elbowY,elbowZ,bend);
+ const y=elbowY-.128*Math.cos(bend),z=elbowZ-.128*Math.sin(bend);
+ if(activity==='rice'){
+  m.beam([.124,y,z],[.099,y+.075,z-.046],.012,'#b89d69');
+  m.cyl(.099,y+.078,z-.045,.021,.019,.012,'#e4c170',7);
+ }else if(activity==='skewer'){
+  m.beam([.124,y-.052,z+.02],[.079,y+.098,z-.025],.013,'#ccac77');
+  for(let i=0;i<3;i++)m.box(.110-i*.010,y+.011+i*.029,z+.004-i*.009,.043,.033,.040,i%2?'#a75b35':'#bc7948',0,.08,.16);
+ }else if(ordering){
+  m.box(.122,y+.041,z+.005,.096,.10,.059,'#b99869',skin.plain,-.13);
+  m.box(.122,y+.096,z-.001,.094,.018,.057,'#dbc19a',skin.plain,-.13);
+ }else{
+  const bread=activity==='bread';
+  const loaf=new THREE.SphereGeometry(1,9,5);
+  m.add(loaf,.112,y+.045,z-.010,bread?.041:.027,bread?.116:.088,.034,bread?'#d9a259':'#ddbc84',0,-.20,0,.24);
+  loaf.dispose();
+  m.box(.122,y+.007,z,.074,.077,.064,bread?'#e7dac0':'#b5c490',skin.plain,-.2,0,.24);
+ }
+ const model=m.geometry(),count=model.getAttribute('position').count,moving=new Float32Array(count*3);
+ for(let i=start;i<count;i++)moving.set([1,elbowY,elbowZ],i*3);
+ model.setAttribute('mealHand',new THREE.BufferAttribute(moving,3));
+ return model;
+}
+
 export function figure(role:number){
  const m=coatAndHead(role),seated=role===1||role===3||role===4;
  for(const s of [-1,1]){
