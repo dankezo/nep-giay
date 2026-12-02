@@ -17,7 +17,7 @@ try{
  await p.locator('#home-key').click();await p.waitForTimeout(690);await p.screenshot({path:folder+'/ve-ho-guom.jpg',quality:88});await p.waitForFunction(()=>window.atlasReview.state().ride===null);
  await p.waitForTimeout(650);const len=(Date.now()-start)/1000,video=p.video();await ctx.close();
  const file=await video.path(),duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',file],{encoding:'utf8'}));
- execFileSync('ffmpeg',['-loglevel','error','-y','-ss',String(Math.max(0,duration-len-.3)),'-i',file,'-i','public/music/he-nang.mp3','-map','0:v','-map','1:a','-vf','fps=30','-af','volume=.36','-t',String(len),'-c:v','libx264','-preset','veryfast','-crf','21','-c:a','aac','-pix_fmt','yuv420p','-movflags','+faststart',folder+'/di-taxi-xem-cho.mp4']);await video.delete();
+ execFileSync('ffmpeg',['-loglevel','error','-y','-ss',String(Math.max(0,duration-len-.3)),'-i',file,'-map','0:v:0','-an','-vf','fps=30','-t',String(len),'-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',folder+'/di-taxi-xem-cho.mp4']);await video.delete();
  const phone=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:390,height:844},deviceScaleFactor:1});
  const m=await phone.newPage();await m.goto(url);await m.waitForSelector('body[data-ready=true]');await m.screenshot({path:folder+'/man-hinh-doc.jpg',quality:88});
  await m.locator('#street-tools [data-act="view"]').tap();await m.locator('#street-tools [data-act="phone"]').tap();await m.locator('#cab-dest').selectOption('ngoc-son');await m.locator('[data-act="hail"]').tap();

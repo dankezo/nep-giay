@@ -4,8 +4,6 @@
 - Thư viện chuyển động papercraft của Shikhar, MIT, commit 30e9aaff8aa244e2237f3ea8921952dcd2e8cda8, thông báo kèm bản sao mã trong styles/papercraft-autumn/vendor. [Kho gốc](https://github.com/xikhar/papercraft).
 - Playfair Display và Source Sans 3 dùng SIL Open Font License 1.1. Three.js dùng MIT. Các hình in minh họa và cảnh được dựng trong dự án. Tư liệu ngoài được liệt kê bằng liên kết trong research/MOODBOARD.md.
 
-Nhạc nền / Soundtrack · “Local Forecast - Slower”, “Bossa Antigua” và “George Street Shuffle” của Kevin MacLeod, [Incompetech](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Điều chỉnh âm lượng, vào nhạc nhẹ và nén MP3. Level normalization, fade-in and MP3 transcode. Đường dẫn từng bản thu trong `public/music/records.json`.
-
 ## Gói phần mềm khóa theo package-lock.json
 
 | Gói | Phiên bản | Giấy phép theo npm | Vai trò |

@@ -37,7 +37,7 @@ try{
     await ctx.close();
     const file=await video.path();
     const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',file],{encoding:'utf8'}));
-    execFileSync('ffmpeg',['-loglevel','error','-y','-ss',String(Math.max(0,duration-length-.5)),'-i',file,'-i','public/music/vit-tren-ho.mp3','-map','0:v:0','-map','1:a:0','-vf','fps=30','-t',String(length+.5),'-c:v','libx264','-pix_fmt','yuv420p','-preset','veryfast','-crf','20','-c:a','aac','-af','volume=0.35','-movflags','+faststart',folder+'/tu-bo-xuong-ho.mp4']);
+    execFileSync('ffmpeg',['-loglevel','error','-y','-ss',String(Math.max(0,duration-length-.5)),'-i',file,'-map','0:v:0','-an','-vf','fps=30','-t',String(length+.5),'-c:v','libx264','-pix_fmt','yuv420p','-preset','veryfast','-crf','20','-movflags','+faststart',folder+'/tu-bo-xuong-ho.mp4']);
     await video.delete();
    }
   }finally{await ctx.close();}

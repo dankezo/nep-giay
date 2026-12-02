@@ -2,7 +2,12 @@ import * as T from 'three';
 
 // The sharp band follows the street and tower. A seven-tap lens softens distant roofs
 // and foreground cut-outs, without smearing the DOM controls or the interaction targets.
-export function paperLens(renderer:T.WebGLRenderer) {
+export function paperLens(renderer:T.WebGLRenderer,software:boolean) {
+ if(software)return {
+  size(_w:number,_h:number,_ratio:number){},
+  draw(scene:T.Scene,cam:T.Camera){renderer.setRenderTarget(null);renderer.render(scene,cam);},
+  dispose(){},
+ };
  const target=new T.WebGLRenderTarget(1,1,{type:T.UnsignedByteType,depthBuffer:true,stencilBuffer:false});
  target.texture.colorSpace=T.SRGBColorSpace;target.samples=Math.min(2,renderer.capabilities.maxSamples);
  const stage=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,1);

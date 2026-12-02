@@ -4,7 +4,7 @@
 
 ![Afternoon sun on the shopfronts beside Hoàn Kiếm Lake, with Turtle Tower across the water](docs/media/hoan-kiem.jpg)
 
-Start at the edge of Hoàn Kiếm Lake. Follow a paper street inland, turn onto Nhà Thờ and watch the cathedral’s twin bell towers rise above the shop roofs. Take your time on the way back. There is a chess game on the pavement, a flower seller round the corner and a jazz record playing in the notebook.
+Start at the edge of Hoàn Kiếm Lake. Follow a paper street inland, turn onto Nhà Thờ and watch the cathedral’s twin bell towers rise above the shop roofs. Take your time on the way back. There is a chess game on the pavement, a flower seller round the corner and a cyclo waiting for a passenger.
 
 **19 landmarks · Vietnamese and English in game · keyboard, mouse and touch**
 
@@ -37,6 +37,10 @@ npm run dev
 
 ## Inside the paper city
 
+![Hàng Đào and the cathedral square before and after the street material update](docs/media/street-surfaces.jpg)
+
+Look down on Hàng Đào. Fine aggregate catches the sun on the asphalt, a narrow course of drain stones runs beside the kerb, and staggered granite slabs lead into the square. Footsteps, horns and the passport chime make up the soundtrack. The four street prints are baked from [the material generator](tools/print-street-stock.py) using NumPy and Pillow.
+
 [See the lake, shop roofs and railway before and after the lighting pass.](docs/media/lighting-study.jpg)
 
 - **Streets.** A* routes over a pinned OpenStreetMap walking graph. Each edge keeps its measured length in metres while artists can reshape its display geometry. This gives the cathedral room for a forecourt and keeps the directions meaningful. [Map pipeline](docs/WORLD.md)
@@ -58,4 +62,4 @@ Browser tests default to installed Chrome. For Playwright Chromium, run `npx pla
 
 ## Credits and collaboration
 
-Street and water data © OpenStreetMap contributors (ODbL). The paper motion code uses Shikhar’s MIT-licensed papercraft work. Music by Kevin MacLeod (CC BY 4.0). Three.js and the typefaces carry their own notices. For educational collaborations or permission to reuse original artwork, open a project issue. [Credits and component licences](LICENSES.md)
+Street and water data © OpenStreetMap contributors (ODbL). The paper motion code uses Shikhar’s MIT-licensed papercraft work. Three.js and the typefaces carry their own notices. For educational collaborations or permission to reuse original artwork, open a project issue. [Credits and component licences](LICENSES.md)

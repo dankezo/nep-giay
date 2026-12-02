@@ -4,7 +4,7 @@
 
 ![秋日斜阳落在还剑湖畔的街屋上，水面上可以望见龟塔](docs/media/hoan-kiem.jpg)
 
-从还剑湖畔出发，沿 Hàng Trống 街走一段，再拐进 Nhà Thờ 街，圣若瑟大教堂的双塔就会从屋顶后面露出来。回程可以看看路边的象棋摊，听一会儿爵士乐，也可以叫一辆人力三轮车去同春市场。
+从还剑湖畔出发，沿 Hàng Trống 街走一段，再拐进 Nhà Thờ 街，圣若瑟大教堂的双塔就会从屋顶后面露出来。回程可以看看路边的象棋摊，逛逛街角的花摊，也可以叫一辆人力三轮车去同春市场。
 
 **19 处地标 · 游戏支持越南语和英语 · 支持键盘、鼠标和触屏**
 
@@ -37,6 +37,10 @@ npm run dev
 
 ## 纸城是怎样搭起来的？
 
+![桃行街和教堂广场在街面材质更新前后的实机对比](docs/media/street-surfaces.jpg)
+
+在桃行街低头看，阳光照出沥青里的细石颗粒。路缘排水石沿街延伸，错缝铺设的花岗岩石板一直通向广场。步行时可以听见脚步声、车喇叭和护照盖章的轻响。四张街面贴图由[材质生成脚本](tools/print-street-stock.py)使用 NumPy 和 Pillow 生成。
+
 [对比光照调整前后的湖面、街屋屋顶和铁道街。](docs/media/lighting-study.jpg)
 
 - **街道与寻路。** A* 在随项目保存的 OpenStreetMap 步行路网上寻路。每条边分别记录实地距离与模型长度。这样既能给教堂前的广场留出空间，也能用米数指路。[地图构建说明](docs/WORLD.md)
@@ -58,4 +62,4 @@ npm run test:e2e
 
 ## 致谢与合作
 
-街道与水域数据 © OpenStreetMap 贡献者（ODbL）。纸艺动画采用 Shikhar 按 MIT 许可发布的 papercraft 代码。配乐来自 Kevin MacLeod，使用 CC BY 4.0 许可。教育合作或原创美术授权事宜可通过仓库的 Issues 联系维护者。[署名和第三方许可](LICENSES.md)
+街道与水域数据 © OpenStreetMap 贡献者（ODbL）。纸艺动画采用 Shikhar 按 MIT 许可发布的 papercraft 代码。教育合作或原创美术授权事宜可通过仓库的 Issues 联系维护者。[署名和第三方许可](LICENSES.md)

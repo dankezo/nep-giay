@@ -1,9 +1,9 @@
-import type {MeshLambertMaterial} from 'three';
+import type {Material} from 'three';
 
 // One world-space field crosses every road seam. The soft penumbra moves at walking-cloud speed.
 export function skyShadow(){
  const clock={value:0},amount={value:.075};
- function apply(material:MeshLambertMaterial){
+ function apply(material:Material){
   const previous=material.onBeforeCompile.bind(material),key=material.customProgramCacheKey();
   material.onBeforeCompile=(shader,renderer)=>{
    previous(shader,renderer);if(shader.uniforms.cloudTime)return;

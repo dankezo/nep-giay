@@ -37,6 +37,10 @@ Thêm `?lang=vi` hoặc `?lang=en` để chọn ngôn ngữ. Thử `?style=swap-
 
 ## Thành phố được dựng thế nào?
 
+![Hàng Đào và sân Nhà thờ Lớn trước và sau khi thay vật liệu mặt phố](docs/media/street-surfaces.jpg)
+
+Nhìn xuống phố Hàng Đào sẽ thấy hạt đá chìm trong nhựa, hàng đá thoát nước chạy dọc bó vỉa và những phiến đá lát so le dẫn vào sân. Khi đi chỉ còn tiếng chân, còi xe và tiếng đóng dấu hộ chiếu. Bốn ảnh vật liệu mặt phố được tạo bằng [mã dựng chất liệu](tools/print-street-stock.py), dùng NumPy và Pillow.
+
 [Xem cùng mặt hồ, mái phố và đường tàu trước và sau khi đổi ánh sáng.](docs/media/lighting-study.jpg)
 
 - **Đường đi.** Thuật toán A* tìm đường trên dữ liệu OpenStreetMap đã lưu. Mỗi cạnh giữ số mét khảo sát riêng với chiều dài hiển thị. Nhờ vậy có thể nới sân Nhà thờ Lớn và vẫn chỉ đường theo mét. [Quy trình dựng bản đồ](docs/WORLD.md)
@@ -58,4 +62,4 @@ Kiểm thử trình duyệt mặc định dùng Chrome. Để dùng Chromium c�
 
 ## Ghi công và hợp tác
 
-Dữ liệu đường và mặt nước © cộng đồng OpenStreetMap (ODbL). Phần chuyển động giấy dùng mã papercraft của Shikhar theo MIT. Nhạc của Kevin MacLeod theo CC BY 4.0. Để trao đổi về học liệu hoặc xin phép dùng lại hình ảnh gốc, anh có thể mở một mục trong Issues. [Ghi công và giấy phép thành phần](LICENSES.md)
+Dữ liệu đường và mặt nước © cộng đồng OpenStreetMap (ODbL). Phần chuyển động giấy dùng mã papercraft của Shikhar theo MIT. Để trao đổi về học liệu hoặc xin phép dùng lại hình ảnh gốc, anh có thể mở một mục trong Issues. [Ghi công và giấy phép thành phần](LICENSES.md)

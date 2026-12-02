@@ -2,7 +2,10 @@ import {expect,test} from '@playwright/test';
 import type {Point} from '../../render/contract';
 type Review={view:(id:string)=>Promise<void>;state:()=>{pos:Point;travel:string;arrival:string|null;daylight:string};stand:(p:Point)=>boolean;project:(p:Point)=>Point};
 declare global {interface Window {nepTest?:Review}}
-for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, bản đồ thường trực, vùng nhận dấu và nhạc nền · '+pack,async({page})=>{
+for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, bản đồ thường trực, vùng nhận dấu và âm thanh phố · '+pack,async({page})=>{
+ const audioRequests:string[]=[];
+ page.on('request',r=>{if(r.resourceType()==='media'||r.url().includes('/music/'))audioRequests.push(r.url());});
+ await page.addInitScript(()=>localStorage.setItem('nepgiay.musicOn','true'));
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/Shader Error|WebGLProgram/.test(m.text()))errors.push(m.text());});
  await page.goto('/?lang=vi&capture=motion&style='+pack);
  await expect(page.locator('body')).toHaveAttribute('data-style',pack);
@@ -27,10 +30,9 @@ for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, b
  await expect(page.locator('#zone-pop')).not.toHaveClass('appear',{timeout:5000});
  await page.locator('#manual').click();await page.locator('[data-nav="options"]').click();await page.locator('[data-light="night"]').click();
  await expect(page.locator('body')).toHaveAttribute('data-light','night');
- const music=page.locator('[data-act="music-toggle"]');await expect(music).toHaveText('Tắt nhạc');
- await music.click();await expect(music).toHaveText('Bật nhạc');
- await expect(page.locator('[data-nav="music"]')).toHaveCount(0);
+ await expect(page.locator('[data-act="music-toggle"],[data-nav="music"]')).toHaveCount(0);
+ await expect(page.locator('[data-act="sound"]')).toBeVisible();
  await page.keyboard.press('Escape');
  await page.reload();await expect(page.locator('body')).toHaveAttribute('data-light','night');await expect(page.locator('#mini-chart')).toBeVisible();
- expect(errors).toEqual([]);
+ expect(errors).toEqual([]);expect(audioRequests).toEqual([]);
 });

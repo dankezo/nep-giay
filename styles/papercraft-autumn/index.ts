@@ -24,6 +24,7 @@ import {createStreetLife} from './street-life';
 import {gardenPatch} from './gardens';
 import {shopSigns,flap} from './shop-signs';
 import {silkStall} from './court-art';
+import {loadStreetStock} from './street-stock';
 
 function markerTexture(number:number,status:string) {
   const canvas=document.createElement('canvas');canvas.width=112;canvas.height=132;
@@ -39,9 +40,11 @@ function arrowModel() {
  const c=new Card();c.cut([[0,.41],[-.23,-.12],[0,-.015],[.23,-.12]],0,0,0,.055,ink.rust);
  const g=c.geometry();g.rotateX(-Math.PI/2);return g;
 }
-function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
+function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageElement[]):StyleInstance {
  const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:false,alpha:false,preserveDrawingBuffer:false,powerPreference:'high-performance'});
- renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
+ const gl=renderer.getContext(),adapter=gl.getExtension('WEBGL_debug_renderer_info');
+ const software=!!adapter&&/swiftshader|llvmpipe|softpipe|software rasterizer|basic render/i.test(String(gl.getParameter(adapter.UNMASKED_RENDERER_WEBGL)));
+ renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=!software;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false;
  renderer.setClearColor('#e5d3ab');const canvas=renderer.domElement;canvas.style.cssText='width:100%;height:100%;display:block;touch-action:none';canvas.setAttribute('aria-hidden','true');container.append(canvas);
  const tex=printAtlas(),paper=new T.MeshLambertMaterial({vertexColors:true,map:tex,side:T.DoubleSide});
  // Use multisample coverage when a foreground roof or canopy obscures the traveller.
@@ -49,7 +52,15 @@ function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
   shader.vertexShader=shader.vertexShader.replace('#include <common>', '#include <common>\n varying float coverFade;\n #ifdef USE_INSTANCING\n attribute float inkFade;\n #endif').replace('#include <begin_vertex>','#include <begin_vertex>\n coverFade=0.;\n #ifdef USE_INSTANCING\n coverFade=inkFade;\n #endif');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>', '#include <common>\n varying float coverFade;').replace('#include <opaque_fragment>','#include <opaque_fragment>\n gl_FragColor.a *= 1.0-coverFade;');
  };
- paper.alphaToCoverage=true;
+ if(software){
+  const withFade=paper.onBeforeCompile;
+  paper.onBeforeCompile=function(shader,context){
+   withFade.call(this,shader,context);
+   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+    'if(coverFade > 0.0 && fract(dot(floor(gl_FragCoord.xy),vec2(.25,.625))) < coverFade) discard;\n#include <opaque_fragment>');
+  };
+ }
+ paper.alphaToCoverage=!software;
  const rendererResources:Array<{dispose():void}>=[tex,paper];const material=paper;
  // Awnings pivot at the wall as the reference spring opens. The masonry stays upright.
  const facadeMaterial=paper.clone();
@@ -66,7 +77,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
  foldDepth.onBeforeCompile=foldShader;rendererResources.push(foldDepth);
  facadeMaterial.onBeforeCompile=shader=>{paper.onBeforeCompile(shader,renderer);foldShader.call(facadeMaterial,shader,renderer);};
  facadeMaterial.customProgramCacheKey=()=>'folded-shopfront-2';rendererResources.push(facadeMaterial);
- const lens=paperLens(renderer),cabinet=architectureStudy(tex,world);let studyOpen=false;
+ const lens=paperLens(renderer,software),cabinet=architectureStudy(tex,world);let studyOpen=false;
  const fill=new T.HemisphereLight(lights.sky,lights.bounce,lights.fill);scene.add(fill);
  const sun=new T.DirectionalLight(lights.key,lights.strength);sun.castShadow=true;sun.shadow.mapSize.set(lights.shadowMap,lights.shadowMap);sun.shadow.camera.left=-17;sun.shadow.camera.right=17;sun.shadow.camera.top=17;sun.shadow.camera.bottom=-17;sun.shadow.camera.near=.5;sun.shadow.camera.far=78;sun.shadow.bias=-.00035;sun.shadow.normalBias=.018;sun.shadow.radius=1.4;scene.add(sun,sun.target);
  const spawn=world.nodes.find(n=>n.id===world.spawn)??world.nodes[0];
@@ -97,12 +108,12 @@ function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
  const up={x:-away.x,z:-away.y};let heroPos:Point={x:spawn.x,z:spawn.z},heroHeading=Math.PI,walking=false;
  const current={...heroPos};let want:Point={...heroPos},zoom=1,width=960,height=600,dirty=true,closed=false;
  let generatedAt:Point={x:Infinity,z:Infinity},lastShadow:Point={...generatedAt};
- const map=layout(world,material,opts.surface);scene.add(map.group);
+ const map=layout(world,material,opts.surface,stock);scene.add(map.group);
  const sky=skyShadow(),shaded=new Set<T.Material>([material,facadeMaterial]);map.group.traverse(o=>{if(o instanceof T.Mesh&&!Array.isArray(o.material))shaded.add(o.material);});
  // Three's default screen-pixel rotation changes the filter as a stationary
  // roof traverses the screen. Keep the same disk for the directional sun.
  const stablePCF=T.ShaderChunk.shadowmap_pars_fragment.replace('interleavedGradientNoise( gl_FragCoord.xy ) * PI2','0.73');
- for(const m of shaded)if(m instanceof T.MeshLambertMaterial){
+ for(const m of shaded)if(m instanceof T.MeshLambertMaterial||m instanceof T.MeshPhongMaterial){
   sky.apply(m);
   const before=m.onBeforeCompile,key=m.customProgramCacheKey();
   m.onBeforeCompile=function(shader,r){before.call(this,shader,r);shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',stablePCF);};
@@ -456,10 +467,10 @@ function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
         if(item.ready)continue;
         if(item.start<0){
          if(!item.near(heroPos))continue;
-         item.start=clock;
+         item.start=now;
          for(const {mesh} of item.parts)mesh.visible=true;
         }
-        const t=Math.min(1,(clock-item.start)/.65);
+        const t=Math.min(1,(now-item.start)/650);
         const openness=t===1?1:Math.max(.012,1-Math.exp(-7*t)*Math.cos(4.5*t));
         for(const {mesh,fullHeight} of item.parts)mesh.scale.y=fullHeight*openness;
         item.ready=t===1;
@@ -513,7 +524,13 @@ function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
  }
  canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointerup',pick);
  function clearGuide(){guide.count=0;arrow.visible=false;path=[];selected=null;dirty=true;}
- function resize(w:number,h:number,dpr:number){if(w<2||h<2)return;width=w;height=h;nominalDpr=Math.min(dpr,lensSettings.maxDpr);renderer.setPixelRatio(nominalDpr*quality);renderer.setSize(w,h,false);lens.size(w,h,renderer.getPixelRatio());camera.aspect=w/h;camera.updateProjectionMatrix();updateCamera(true);dirty=true;}
+ function resize(w:number,h:number,dpr:number){
+  if(w<2||h<2)return;
+  width=w;height=h;
+  nominalDpr=Math.min(dpr,lensSettings.maxDpr,software?Math.sqrt(90000/(w*h)):Infinity);
+  renderer.setPixelRatio(nominalDpr*quality);renderer.setSize(w,h,false);lens.size(w,h,renderer.getPixelRatio());
+  camera.aspect=w/h;camera.updateProjectionMatrix();updateCamera(true);dirty=true;
+ }
  const r=container.getBoundingClientRect();resize(r.width||960,r.height||600,window.devicePixelRatio||1);raf=requestAnimationFrame(draw);
  return {
    setHero(pos,heading,state){if(pos.x!==heroPos.x||pos.z!==heroPos.z||heading!==heroHeading||walking!==(state==='walk'))dirty=true;heroPos={...pos};heroHeading=heading;walking=state==='walk';},
@@ -554,5 +571,5 @@ function mount(container:HTMLElement,world:World,opts:MountOpts):StyleInstance {
      for(const geo of geometries)geo.dispose();for(const m of markers.values())for(const t of m.textures.values())t.dispose();for(const obj of rendererResources)obj.dispose();map.dispose();sun.shadow.dispose();lens.dispose();renderer.dispose();canvas.remove();}
  };
 }
-const pack:StylePack={manifest,async mount(container,world,opts){return mount(container,world,opts);}};
+const pack:StylePack={manifest,async mount(container,world,opts){return mount(container,world,opts,await loadStreetStock());}};
 export default pack;

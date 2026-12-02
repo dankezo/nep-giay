@@ -13,6 +13,6 @@ try{
   await page.keyboard.press('b');await page.waitForSelector('dialog[open]');
   runs.push(Math.round(await page.evaluate(()=>performance.now())));await ctx.close();
  }
- await writeFile('evidence/quy-hoach/khoi-dong.json',JSON.stringify({chrome:browser.version(),viewport:[1366,900],downMbps:10,upMbps:2,latencyMs:45,measurement:'Từ navigationStart tới cẩm nang mở bằng phím B; mỗi lượt dùng bộ nhớ đệm lạnh.',elapsedMs:runs},null,2));
+ await writeFile(process.argv[2]??'evidence/quy-hoach/khoi-dong.json',JSON.stringify({chrome:browser.version(),viewport:[1366,900],downMbps:10,upMbps:2,latencyMs:45,measurement:'Từ navigationStart tới cẩm nang mở bằng phím B; mỗi lượt dùng bộ nhớ đệm lạnh.',elapsedMs:runs},null,2));
  console.log(runs);
 }finally{await browser.close();}

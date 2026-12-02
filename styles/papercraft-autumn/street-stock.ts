@@ -1,75 +1,46 @@
 import * as T from 'three';
-import {rng} from './paper';
+import asphalt from './stock/asphalt.webp';
+import asphaltNormal from './stock/asphalt-normal.webp';
+import paving from './stock/paving.webp';
+import pavingNormal from './stock/paving-normal.webp';
 
-// One repeatable colour print per stock. Detail is baked once, and mipmaps filter the
-// aggregate and shallow stone joints at grazing angles and at the diorama camera distance.
-const size=512;
-type Finish='asphalt'|'paving';
-const prints=new Map<Finish,HTMLCanvasElement>();
-
-function grainField(cells:number,random:()=>number){
- const row=cells+1,values=new Float32Array(row*row);
- for(let j=0;j<cells;j++){
-  for(let i=0;i<cells;i++)values[j*row+i]=random()-.5;
-  values[j*row+cells]=values[j*row];
- }
- values.set(values.subarray(0,row),cells*row);
- const index=new Uint16Array(size),blend=new Float32Array(size);
- for(let px=0;px<size;px++){
-  const u=px*cells/size,t=u-Math.floor(u);
-  index[px]=Math.floor(u);blend[px]=t*t*(3-2*t);
- }
- return (x:number,y:number)=>{
-  const i=index[y]*row+index[x],tx=blend[x],ty=blend[y];
-  const a=values[i]+tx*(values[i+1]-values[i]);
-  const b=values[i+row]+tx*(values[i+row+1]-values[i+row]);
-  return a+ty*(b-a);
- };
+export async function loadStreetStock(){
+ const loader=new T.ImageLoader();
+ return Promise.all([asphalt,asphaltNormal,paving,pavingNormal].map(url=>loader.loadAsync(url)));
 }
 
-function print(finish:Finish){
- const canvas=document.createElement('canvas');canvas.width=canvas.height=size;
- const ctx=canvas.getContext('2d')!,pixels=ctx.createImageData(size,size),rgb=pixels.data;
- const paved=finish==='paving',random=rng(paved?751237:980461);
- const bloom=grainField(5,random),mottle=grainField(24,random),grit=grainField(paved?116:218,random);
- // A staggered bond. Share the first and last stone across the tile boundary.
- const rows=10,cols=6,w=size/cols,h=size/rows;
- const stones=Array.from({length:rows*cols},()=>({
-  value:(random()-.5)*14,warmth:(random()-.5)*9,chip:.5+random()*2.7,
- }));
- for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-  const cloud=bloom(x,y),speck=mottle(x,y),grain=grit(x,y);
-  const fiber=random()-.5;
-  let r:number,g:number,b:number;
-  if(!paved){
-   // Cool binder, small mineral clusters and a few light aggregate faces.
-   const mineral=grain*17+speck*7+cloud*10+fiber*11;
-   const pebble=grain>.31?(grain-.31)*47:grain<-.33?(grain+.33)*29:0;
-   const base=151+mineral+pebble;
-   r=base+6+speck*2;g=base+3;b=base-2-cloud*3;
-  }else{
-   const row=Math.floor(y/h),column=x/w+(row%2)*.5,col=Math.floor(column);
-   const stone=stones[row*cols+col%cols],px=(column-col)*w,py=y%h;
-   const ex=Math.min(px,w-px),ey=Math.min(py,h-py);
-   const corner=(ex+ey-stone.chip)*.707;
-   const edge=Math.min(ex,ey,corner)+grain*.75;
-   const grainValue=grain*14+speck*11+cloud*6+fiber*7;
-   const base=187+stone.value+grainValue;
-   const joint=Math.min(1,Math.max(0,(1.05-edge)/.9));
-   const lip=Math.max(0,1-Math.abs(edge-1.9)/1.35)*(px<w*.5&&ex<ey||py<h*.5&&ey<=ex?5:-4);
-   const tone=base+lip+joint*(145+grain*14-base);
-   r=tone+9+stone.warmth*.65;g=tone+5;b=tone-3-stone.warmth;
-  }
-  const i=(y*size+x)*4;rgb[i]=r;rgb[i+1]=g;rgb[i+2]=b;rgb[i+3]=255;
+export function streetMaterial(image:HTMLImageElement,normal:HTMLImageElement,stone:boolean){
+ const map=new T.Texture(image),normalMap=new T.Texture(normal);
+ map.colorSpace=T.SRGBColorSpace;
+ for(const t of [map,normalMap]){
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;t.needsUpdate=true;
  }
- ctx.putImageData(pixels,0,0);
- return canvas;
+ const material=new T.MeshPhongMaterial({
+  map,normalMap,normalScale:new T.Vector2().setScalar(stone?.72:.52),
+  specular:stone?0x222526:0x151617,shininess:stone?13:7,side:stone?T.DoubleSide:T.FrontSide,
+ });
+ return {map,normalMap,material};
 }
-export function streetStock(finish:Finish){
- let canvas=prints.get(finish);
- if(!canvas){canvas=print(finish);prints.set(finish,canvas);}
- const texture=new T.CanvasTexture(canvas);
- texture.colorSpace=T.SRGBColorSpace;
- texture.wrapS=texture.wrapT=T.RepeatWrapping;texture.anisotropy=8;
+
+// Print the flat drainage course on the asphalt side of the kerb. Its own UVs
+// run along each street, independently of the slab bond across the pavement.
+export function gutterPrint(){
+ const c=document.createElement('canvas');c.width=384;c.height=64;
+ const g=c.getContext('2d')!;let seed=1995;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ for(const [i,x] of [0,99,183,290].entries()){
+  const w=[99,84,107,94][i];
+  g.fillStyle=['#97978b','#a3a297','#91978f','#a19e90'][i];g.fillRect(x,0,w,64);
+  g.fillStyle='#777b71';g.fillRect(x,0,2,64);g.fillStyle='#b3b2a0';g.fillRect(x+2,0,2,64);
+ }
+ for(let i=0;i<2800;i++){
+  g.fillStyle=random()<.5?'rgba(41,56,50,.12)':'rgba(245,235,215,.18)';
+  g.fillRect(random()*384,random()*64,random()*2+1,1);
+ }
+ const rim=g.createLinearGradient(0,0,0,64);
+ rim.addColorStop(0,'rgba(49,53,43,.65)');rim.addColorStop(.13,'rgba(181,177,156,.12)');
+ rim.addColorStop(.87,'rgba(176,174,149,.02)');rim.addColorStop(1,'rgba(58,63,57,.44)');
+ g.fillStyle=rim;g.fillRect(0,0,384,64);
+ const texture=new T.CanvasTexture(c);texture.colorSpace=T.SRGBColorSpace;texture.wrapS=T.RepeatWrapping;texture.anisotropy=4;
  return texture;
 }

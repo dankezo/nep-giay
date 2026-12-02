@@ -5,13 +5,13 @@ import {jadeAxis,groundCoordinates} from '../../render/site-layout';
 import {jadeIsland} from './heritage-ground';
 import {courtArt} from './court-art';
 import {streetLots} from './streetscape';
-import {streetStock} from './street-stock';
+import {gutterPrint,streetMaterial} from './street-stock';
 import {lakePrint} from './lake-print';
 export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z);
 export type Placement={key:string,x:number,z:number,rot:number,size:number,y?:number};
 export function inside(p:Point,poly:Point[]) {let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z) && p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)yes=!yes;}return yes;}
-export function layout(world:World,material:T.MeshLambertMaterial,street:StreetSurface) {
- const group=new T.Group(),extraMaterials:T.MeshLambertMaterial[]=[],extraTextures:T.Texture[]=[];
+export function layout(world:World,material:T.MeshLambertMaterial,street:StreetSurface,stock:HTMLImageElement[]) {
+ const group=new T.Group(),extraMaterials:T.Material[]=[],extraTextures:T.Texture[]=[];
  const minX=Math.min(...world.nodes.map(p=>p.x)),maxX=Math.max(...world.nodes.map(p=>p.x)),minZ=Math.min(...world.nodes.map(p=>p.z)),maxZ=Math.max(...world.nodes.map(p=>p.z));
  const ground=new Card();ground.box((minX+maxX)/2,-.21,(minZ+maxZ)/2,maxX-minX+300,.4,maxZ-minZ+300,'#aaa783',skin.ground);
  const surface=new Card();
@@ -35,14 +35,12 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
  }
 
  // Continuous world-space UVs keep the paving joints aligned at every intersection.
- const paving=streetStock('paving'),streetTex=streetStock('asphalt');
- extraTextures.push(paving,streetTex);
- const paveMat=new T.MeshLambertMaterial({map:paving,side:T.DoubleSide});
- const roadMat=new T.MeshLambertMaterial({map:streetTex});
- extraMaterials.push(paveMat,roadMat);
+ const paving=streetMaterial(stock[2],stock[3],true),asphaltPrint=streetMaterial(stock[0],stock[1],false);
+ const paveMat=paving.material,roadMat=asphaltPrint.material;
+ extraMaterials.push(paveMat,roadMat);extraTextures.push(paving.map,paving.normalMap,asphaltPrint.map,asphaltPrint.normalMap);
  const pos:number[]=[],uv:number[]=[],norm:number[]=[];
  function point(x:number,z:number,y:number,nx=0,ny=1,nz=0){
-  pos.push(x,y,z);norm.push(nx,ny,nz);uv.push((x*.96-z*.28)/4.25,(x*.28+z*.96)/4.25);
+  pos.push(x,y,z);norm.push(nx,ny,nz);uv.push((x*.96-z*.28)/6.0,(x*.28+z*.96)/6.0);
  }
  for(const {a,b,radius,bridge,name,crossing} of street.segments){
    if(crossing==='access')continue;
@@ -59,6 +57,12 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
  }
 
  const edges=new Card(),asphalt=new Card();let roadIndex=0;
+ const gutterPositions:number[]=[],gutterUvs:number[]=[];
+ const junctionWidth=new Map<string,number>();
+ for(const {a,b,radius,name,bridge,promenade,crossing} of street.segments){
+  if(!name||bridge||promenade||crossing==='access')continue;
+  for(const node of [a,b])junctionWidth.set(node.id,Math.max(junctionWidth.get(node.id)??0,radius));
+ }
  for(const segment of street.segments){
   const {a,b,radius,name,sidewalkWidth}=segment;
   if(segment.bridge||segment.promenade||!name)continue;
@@ -66,6 +70,24 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
   const roadWidth=Math.max(.45,radius-sidewalkWidth);
   asphalt.box((a.x+b.x)/2,.051,(a.z+b.z)/2,roadWidth*2,.014,L,'#b8af95',skin.ground,0,rot);
   for(const p of [a,b])asphalt.cyl(p.x,.051,p.z,roadWidth,roadWidth,.014,'#b8af95',14);
+  const start=junctionWidth.get(a.id)??radius,end=L-(junctionWidth.get(b.id)??radius);
+  if(end-start>1.05&&roadWidth>.82){
+   for(const side of [-1,1]){
+    const near=side<0?0:1,far=1-near;
+    for(const [along,outer] of [[start,near],[end,near],[end,far],[start,near],[end,far],[start,far]]){
+     const across=side*(roadWidth-.19+outer*.19);
+     gutterPositions.push(a.x+dx*along-dz*across,.0605,a.z+dz*along+dx*across);
+     gutterUvs.push(along/3.05,outer);
+    }
+   }
+   if(roadIndex%5===2&&end-start>2.4){
+    const t=start+(end-start)*.38,across=roadWidth-.21,gx=a.x+t*dx-dz*across,gz=a.z+t*dz+dx*across;
+    edges.box(gx,.069,gz,.265,.012,.52,'#64665e',0,0,rot);
+    for(let j=-2;j<=2;j++){
+     const slide=j*.089;edges.box(gx+dx*slide,.080,gz+dz*slide,.194,.006,.035,'#393f3c',0,0,rot);
+    }
+   }
+  }
   roadIndex++;
   if(L>4.4){
    const t=roadIndex%2?.46:.61,cx=a.x+(b.x-a.x)*t,cz=a.z+(b.z-a.z)*t;
@@ -108,8 +130,14 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
   }
  }
  const roadGeo=asphalt.geometry(),v=roadGeo.attributes.position;
- for(let i=0;i<v.count;i++)roadGeo.attributes.uv.setXY(i,v.getX(i)/4.85,v.getZ(i)/4.85);
+ for(let i=0;i<v.count;i++)roadGeo.attributes.uv.setXY(i,v.getX(i)/6.1,v.getZ(i)/6.1);
  add(roadGeo,roadMat);
+ const gutterGeo=new T.BufferGeometry();
+ gutterGeo.setAttribute('position',new T.Float32BufferAttribute(gutterPositions,3));
+ gutterGeo.setAttribute('uv',new T.Float32BufferAttribute(gutterUvs,2));
+ gutterGeo.computeVertexNormals();
+ const drainMap=gutterPrint(),drainMat=new T.MeshLambertMaterial({map:drainMap,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+ extraTextures.push(drainMap);extraMaterials.push(drainMat);add(gutterGeo,drainMat);
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(norm,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));add(geo,paveMat);add(surface.geometry());
  add(edges.geometry());
  const crossing=jadeAxis(world);

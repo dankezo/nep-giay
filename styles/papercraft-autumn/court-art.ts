@@ -70,7 +70,7 @@ export function courtArt(s:Site){
  }else if(s.id==='dong-xuan'){
   for(const side of [-1,1])for(let j=0;j<3;j++){const x=side*(w-.42),p=d+.48+j*.89;
    for(const dx of [-.34,.34])m.box(x+dx,.44,p,.036,.80,.036,ink.wood);
-   m.box(x,.81,p,.89,.09,.63,j%2?ink.teal:ink.rust,skin.plain,-.14);
+   m.box(x,.81,p,.89,.09,.63,j%2?ink.teal:ink.rust,skin.cloth,-.14);
    m.box(x,.30,p,.74,.055,.40,ink.wood);
    for(let k=0;k<5;k++)m.cyl(x+(k-2)*.11,.38,p,.067,.058,.12,['#bb8645','#8a9c54','#c46444'][k%3],6);}
   // A handcart and open produce crates occupy the side of the trading apron.

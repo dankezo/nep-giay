@@ -13,7 +13,8 @@ for(const style of ['_placeholder','swap-test','papercraft-autumn'])test('click 
  await expect.poll(async()=>Math.hypot((await state(page)).pos.x-goal.x,(await state(page)).pos.z-goal.z)).toBeLessThan(.06);
  const next={x:start.x+.68,z:start.z-1.1};await clickGround(page,next,false);
  await expect.poll(async()=>Boolean((await state(page)).footTarget)).toBe(true);
- await page.keyboard.down('ArrowDown');await page.waitForTimeout(160);await page.keyboard.up('ArrowDown');
+ await page.keyboard.down('ArrowDown');
+ try{await expect.poll(async()=>(await state(page)).footTarget).toBeNull();}finally{await page.keyboard.up('ArrowDown');}
  expect((await state(page)).footTarget).toBeNull();await page.keyboard.press('m');await expect(page.locator('.bigmap')).toBeVisible();
 });
 test('tap walks to the pavement on an actual touch event',async({browser,baseURL})=>{

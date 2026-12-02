@@ -1,7 +1,6 @@
 import {nextBanter} from './banter';
 import type {RideMode,StreetRide} from '../render/contract';
 import './page.css';
-import {RecordPlayer} from '../core/records';
 import {nearPlaces} from '../core/nearby';
 import type {Daylight} from '../render/contract';
 import {composeDistricts} from '../render/site-layout';
@@ -23,14 +22,12 @@ let lightMode:LightMode=read('daylight','auto'),activeLight:Daylight='afternoon'
 const districts:Record<string,Pair>={'ho-guom':{vi:'Hồ Gươm',en:'Sword Lake'},'ho-tay':{vi:'Hồ Tây',en:'West Lake'},'pho-co':{vi:'Phố cổ',en:'Old Quarter'},'di-san':{vi:'Khu di sản',en:'Heritage district'},'pho-phap':{vi:'Khu phố Pháp',en:'French Quarter'},'long-bien':{vi:'Long Biên',en:'Long Biên'}};
 const lightsText:Record<LightMode,Pair>={auto:{vi:'Theo vòng ngày',en:'Day cycle'},morning:{vi:'Sáng',en:'Morning'},afternoon:{vi:'Chiều',en:'Afternoon'},night:{vi:'Tối',en:'Night'}};
 if(!Object.hasOwn(lightsText,lightMode))lightMode='auto';
-const recordsPlayer=new RecordPlayer();
 const trails=Object.values(qm)[0]?.trails??[];
 const $=<T extends Element=HTMLElement>(q:string)=>document.querySelector<T>(q)!;
 const qs=new URLSearchParams(location.search),urlLang=qs.get('lang'),savedLang=read<unknown>('language',null);
 let lang:Lang=initialLang(urlLang,savedLang,navigator.language),manualLang=false;
 const t=(k:keyof typeof vi)=>(lang==='vi'?vi:en)[k];
 const sound=new PaperSounds();sound.muted=read('muted',false);
-if(sound.muted)recordsPlayer.mute(true);
 const streets=new Streets(world),walker=new Walker(streets,world.spawn);
 const landmarks=new Map(world.landmarks.map(l=>[l.id,l])),stamps=cleanStamps(read('stamps',[]),new Set(landmarks.keys()));
 const name=(id:string)=>facts.get(id)?.name[lang]??id;
@@ -240,7 +237,6 @@ function renderModal(){
  if(modalType==='phone'){title=lang==='vi'?'Chọn cách đi':'Choose transport';cap=lang==='vi'?'Điện thoại':'Telephone';content='<div class="cab-select"><fieldset class="travel-options"><legend>'+(lang==='vi'?'Cách di chuyển':'Travel mode')+'</legend>'+Object.entries(travelModes).map(([key,label])=>'<label><input type="radio" name="travel-mode" value="'+key+'" '+(chosenTravel===key?'checked':'')+'><span>'+esc(label[lang])+'</span></label>').join('')+'</fieldset><label for="cab-dest">'+(lang==='vi'?'Chọn nơi muốn đến':'Choose your destination')+'</label><select id="cab-dest">'+world.landmarks.map(l=>'<option value="'+l.id+'" '+(l.id===(target??selected)?'selected':'')+'>'+esc(name(l.id))+'</option>').join('')+'</select>'+actionButton('hail','phone',lang==='vi'?'Khởi hành':'Set off')+'</div>';}
  if(modalType==='options'){title=t('options');cap=t('journal');
   content='<div class="option-row"><strong>'+t('lang')+'</strong><div class="langs">'+(['vi','en'] as const).map(v=>'<button data-lang="'+v+'" aria-pressed="'+(v===lang)+'">'+(v==='vi'?'Tiếng Việt':'English')+'</button>').join('')+'</div></div>'+
-  '<div class="option-row"><strong>'+(lang==='vi'?'Jazz không lời':'Instrumental jazz')+'</strong>'+actionButton('music-toggle','volume',recordsPlayer.enabled?(lang==='vi'?'Tắt nhạc':'Mute music'):(lang==='vi'?'Bật nhạc':'Play music'),'ink-button')+'</div>'+
   '<div class="option-row"><strong>'+t('sound')+'</strong>'+actionButton('sound',sound.muted?'mute':'volume',t(sound.muted?'unmute':'mute'),'ink-button')+'</div>'+
   '<div class="option-row"><strong>'+(lang==='vi'?'Ánh sáng':'Light')+'</strong><div class="time-picks">'+Object.entries(lightsText).map(([id,label])=>'<button data-light="'+id+'" aria-pressed="'+(lightMode===id)+'">'+label[lang]+'</button>').join('')+'</div></div>'+
   '<div class="option-row"><strong>'+t('zoom')+'</strong><div class="zoom-buttons">'+sceneButtons('zoom-out','minus','zoomOut')+'<output>'+Math.round(zoom*100)+'%</output>'+sceneButtons('zoom-in','plus','zoomIn')+'</div></div>'+
@@ -254,7 +250,7 @@ function renderModal(){
   content='<div class="factintro">'+stampPlate(cardId,true)+'<strong>'+esc(f.tagline[lang])+'</strong></div><p>'+esc(f.body[lang])+'</p>'+historyRows(f)+'<div class="factwow"><h3>'+icon('sun',17)+t('wow')+'</h3><p>'+esc(f.wow[lang])+'</p></div><h4>'+(lang==='vi'?'Nhìn kỹ':'Look closely')+'</h4><p>'+esc(observations[cardId][lang])+'</p><div class="study-links">'+(instance?.inspectLandmark?actionButton('study','compass',lang==='vi'?'Xoay mô hình':'Rotate the model','ink-button'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(observations[cardId].url)+'">'+(lang==='vi'?'Xem tư liệu gốc':'View the reference')+' ↗</a></div>'+(['ba-dinh','thap-rua','pho-duong-tau'].includes(cardId)?'<p class="scene-note">'+(lang==='vi'?({'ba-dinh':'Pháo hoa là hiệu ứng của trò chơi.','thap-rua':'Cảnh rùa ngậm gươm minh họa truyền thuyết.','pho-duong-tau':'Cơ cấu nâng hạ tàu là chi tiết tưởng tượng của sa bàn.'}[cardId]):({'ba-dinh':'The fireworks are a game effect.','thap-rua':'The turtle carrying a sword illustrates the legend.','pho-duong-tau':'The train lifts are an imagined diorama mechanism.'}[cardId]))+'</p>':'')+'<h4>'+t('source')+'</h4><div class="sources">'+[...sources.values()].map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.publisher)+' ↗</a>').join('')+'</div>';
  }
  if(modalType==='help'){title=t('help');cap=t('scene');content='<p>'+t('guideHelp')+'</p><p>'+t('tip')+'</p>'+actionButton('explore','compass',t('dismiss'))}
- if(modalType==='credits'){title=t('credits');cap='Nếp Giấy';content='<p>'+t('paperNote')+'</p><div class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Shikhar · papercraft ↗</a><a href="https://fonts.google.com" target="_blank" rel="noopener">Playfair Display · Source Sans 3 ↗</a><a href="https://incompetech.com/music/royalty-free/" target="_blank" rel="noopener">Kevin MacLeod · Local Forecast - Slower, Bossa Antigua, George Street Shuffle ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></div>'}
+ if(modalType==='credits'){title=t('credits');cap='Nếp Giấy';content='<p>'+t('paperNote')+'</p><div class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Shikhar · papercraft ↗</a><a href="https://fonts.google.com" target="_blank" rel="noopener">Playfair Display · Source Sans 3 ↗</a></div>'}
  if(modalType==='complete'){title=t('complete');cap=t('passport');content=stampPlate('thap-rua',true)+'<p>'+t('finishDetail')+'</p>'+actionButton('passport','book',t('passport'))}
  const tabs:[string,string,keyof typeof vi][]=[['journal','leaf','fieldbook'],['list','list','all'],['map','map','openMap'],['passport','stamp','passport'],['options','sun','options'],['help','help','help']];
  const contents=tabs.map(([key,sym,label])=>'<button class="chapter" data-nav="'+key+'" data-act="'+key+'" aria-current="'+(key===modalType?'page':'false')+'">'+icon(sym,17)+'<span>'+t(label)+'</span></button>').join('');
@@ -281,7 +277,6 @@ function act(action:string){
  if(ride==='ufo'&&action!=='home'||ride&&(action==='near-read'||action==='read'))return;
  switch(action){
  case 'explore':if(modalType)hideDialog();$('#scene').focus();break;
- case 'music-toggle':recordsPlayer.toggle();renderModal();break;
  case 'study':startStudy();break;
  case 'home':startHome();break;
  case 'view':viewIndex=(viewIndex+1)%views.length;if(!instance?.turnView&&(viewIndex===2||viewIndex===3))viewIndex=4;setGameView();break;
@@ -297,7 +292,7 @@ function act(action:string){
  case 'follow':cancelFootPath();if(!target)pin(selected);refreshRoute();auto=guide.length>0;renderAction();$('#scene').focus();break;
  case 'stop':endRide();auto=false;renderAction();break;
  case 'clear':clearTarget();break;
- case 'sound':sound.muted=!sound.muted;save('muted',sound.muted);recordsPlayer.mute(sound.muted);paintLabels();if(!sound.muted)sound.play('fold');break;
+ case 'sound':sound.muted=!sound.muted;save('muted',sound.muted);paintLabels();if(!sound.muted)sound.play('fold');break;
  case 'zoom-in':case 'zoom-out':zoom=Math.min(1.8,Math.max(.55,zoom+(action==='zoom-in'?.15:-.15)));instance?.setZoom?.(zoom);instance?.setCameraTarget(walker.pos,{zoom});if(modalType==='options')renderModal();break;
  }
 }
@@ -404,8 +399,6 @@ const drawing=$('#scene');
 drawing.addEventListener('pointerdown',e=>{if(!studyId)return;drag={x:e.clientX,y:e.clientY};drawing.setPointerCapture(e.pointerId);});
 drawing.addEventListener('pointermove',e=>{if(!studyId||!drag)return;orbit-=(e.clientX-drag.x)*.011;elevation=Math.max(.04,Math.min(1.23,elevation+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};poseStudy();});
 drawing.addEventListener('lostpointercapture',()=>{drag=null;});
-const musicGesture=()=>{if(!sound.muted)recordsPlayer.start();};
-document.addEventListener('pointerdown',musicGesture,{once:true});document.addEventListener('keydown',musicGesture,{once:true});
 startStick();
 const dlg=$<HTMLDialogElement>('#dlg');dlg.addEventListener('cancel',e=>{e.preventDefault();hideDialog()});dlg.addEventListener('click',e=>{if(e.target===dlg)hideDialog()});
 new ResizeObserver(resize).observe($('#scene'));void swap(packName);requestAnimationFrame(tick);

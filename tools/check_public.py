@@ -10,8 +10,7 @@ public = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else project / "dist"
 run([sys.executable, str(project / "tools/vendor/antiRea/verify-build.py"), str(public)], check=True)
 permitted = {"index.html", "licenses/credits.md", "licenses/WORLD.md", "licenses/world.json",
              "licenses/papercraft-MIT.txt", "licenses/three-MIT.txt", "licenses/Playfair-Display-OFL.txt",
-             "licenses/Source-Sans-3-OFL.txt", "music/records.json", "music/he-nang.mp3",
-             "music/vit-tren-ho.mp3", "music/chuyen-tau-dem.mp3"}
+             "licenses/Source-Sans-3-OFL.txt"}
 seen = set()
 for item in public.rglob("*"):
     path = item.relative_to(public).as_posix()
@@ -20,7 +19,8 @@ for item in public.rglob("*"):
     if not item.is_file():
         continue
     seen.add(path)
-    if path not in permitted and not re.fullmatch(r"assets/[\w-]+-[\w-]{8}\.(js|css|woff2)", path):
+    street_print = re.fullmatch(r"assets/(asphalt|paving)(-normal)?-[\w-]{8}\.webp", path)
+    if path not in permitted and not street_print and not re.fullmatch(r"assets/[\w-]+-[\w-]{8}\.(js|css|woff2)", path):
         raise SystemExit("Unexpected public file: " + path)
     if item.suffix == ".js" and "atlasReview" in item.read_text(encoding="utf-8"):
         raise SystemExit("Internal review API in " + path)
