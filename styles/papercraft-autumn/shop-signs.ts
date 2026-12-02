@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {Placement} from './streetscape';
 import {FlapSpring} from './vendor/paper-motion.js';
+import type {StreetSign} from '../../render/contract';
 import {houseSign} from './townhouses';
 
 const shops=['HÀNG LỤA','HIỆU MAY','TRÀ SEN','HÀNG VẢI','TIỆM HOA','TƠ TẰM','HÀNG XÉN','HIỆU SÁCH','TẠP HÓA','VÉ SỐ','XÔI NÓNG','XIÊN NƯỚNG','BÒ BÍA','CÀ PHÊ','SỬA XE','MẮT KÍNH','BÁNH MÌ'];
@@ -9,24 +10,30 @@ const colors=['#724235','#315950','#526348','#99573f','#42685c','#906742','#7547
 const spring=new FlapSpring({size:.36});spring.set(1);
 export const unfold=Array.from({length:145},(_,i)=>i?Number(spring.step(1/120)):0);
 export function flap(t:number){const at=Math.min(144,Math.max(0,t*120)),i=Math.floor(at);return unfold[i]+((unfold[i+1]??1)-unfold[i])*(at-i);}
-export function shopSigns(){
- const cv=document.createElement('canvas');cv.width=512;cv.height=shops.length*96;const ctx=cv.getContext('2d')!;
- for(const [i,title] of shops.entries()){
+export function shopSigns(directions:StreetSign[]=[]){
+ const titles=[...shops,...directions.map(s=>s.vi)];
+ const cv=document.createElement('canvas');cv.width=512;cv.height=titles.length*96;const ctx=cv.getContext('2d')!;
+ for(const [i,title] of titles.entries()){
   const y=i*96;ctx.fillStyle=colors[i%colors.length];ctx.fillRect(0,y,512,96);ctx.strokeStyle='#daba83';ctx.lineWidth=4;ctx.strokeRect(9,y+7,494,82);ctx.lineWidth=1;ctx.strokeRect(15,y+13,482,70);
-  ctx.fillStyle='#fff0c9';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 51px Georgia';ctx.fillText(title,256,y+50,461);
+  ctx.fillStyle='#fff0c9';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 51px Georgia';if(i<shops.length)ctx.fillText(title,256,y+50,461);
+  else{ctx.fillText(title,256,y+35,465);ctx.font='23px Georgia';ctx.fillText(directions[i-shops.length].en,256,y+72,455);}
  }
  const map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
  const mat=new T.MeshLambertMaterial({map,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
  const d=new T.Object3D(),group=new T.Group();
- const pools=shops.map((_,i)=>{
+ const pools=titles.map((_,i)=>{
   const g=new T.PlaneGeometry(1,.18).translate(0,-.09,0),uv=g.getAttribute('uv');
-  for(let k=0;k<uv.count;k++)uv.setY(k,(shops.length-1-i+uv.getY(k))/shops.length);
+  for(let k=0;k<uv.count;k++)uv.setY(k,(titles.length-1-i+uv.getY(k))/titles.length);
   const batch=new T.InstancedMesh(g,mat,128);batch.count=0;batch.frustumCulled=false;group.add(batch);return batch;
  });
  let houses:{p:Placement;type:number;slot:number;key:string;previous:number;visible:boolean;stall:boolean;depth:number;y:number}[]=[];const started=new Map<string,number>();
  function set(items:Placement[]){for(const batch of pools)batch.count=0;
-  houses=items.filter(p=>p.key.startsWith('house')||p.key.startsWith('stall')).flatMap(p=>{
+  houses=items.filter(p=>p.key.startsWith('house')||p.key.startsWith('stall')||p.key.startsWith('guidepost-')).flatMap(p=>{
    const stall=p.key.startsWith('stall'),variant=Number(p.key.slice(5));
+   if(p.key.startsWith('guidepost-')){
+    const type=shops.length+Number(p.key.slice(10)),batch=pools[type];
+    return [0,Math.PI].map(turn=>({p:{...p,rot:p.rot+turn},type,slot:batch.count++,stall:true,depth:.038,y:1.39,key:p.key+'/'+turn,previous:-1,visible:false}));
+   }
    const sign=stall?{shop:variant===4?16:9+variant,depth:variant===1||variant===4?.323:.375,y:1.23}:houseSign(variant);
    if(!sign)return [];
    const type=sign.shop,batch=pools[type];if(batch.count>=128)return [];
@@ -43,7 +50,7 @@ export function shopSigns(){
    if(entry.previous===pose&&entry.visible===visible)continue;
    entry.previous=pose;entry.visible=visible;changed.add(pools[type]);
    d.position.set(p.x+Math.sin(p.rot)*depth*p.size,y*p.size*folded+.07,p.z+Math.cos(p.rot)*depth*p.size);
-   d.rotation.set(0,p.rot,0);d.rotateX((1-amount)*1.48);d.scale.setScalar(visible?p.size*(stall?.61:.80):0);
+   d.rotation.set(0,p.rot,0);d.rotateX((1-amount)*1.48);if(p.key.startsWith('guidepost-'))d.scale.set(visible?1.08:0,visible?1.44:0,1);else d.scale.setScalar(visible?p.size*(stall?.61:.80):0);
    d.updateMatrix();pools[type].setMatrixAt(slot,d.matrix);
   }
   for(const p of changed)p.instanceMatrix.needsUpdate=true;

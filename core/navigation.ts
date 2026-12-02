@@ -65,7 +65,7 @@ export class Walker {
     else if(q.t>1-1e-7){this.a=this.b;this.t=0;}
   }
   route(end:string){
-    const q=this.streets.surface.nearest(this.position);
+    const q=this.streets.surface.routingEntry(this.position);
     if(!q)return {ids:[],meters:Infinity};
     const {segment,t,distance}=q,len=length(segment.a,segment.b);
     const offset=distance*segment.meters/len;
@@ -90,7 +90,7 @@ export class Walker {
       }
       if(detour)return [detour,{...target}];
     }
-    const start=surface.nearest(this.position),end=surface.nearest(target);
+    const start=surface.routingEntry(this.position),end=surface.routingEntry(target);
     if(!start||!end)return [];
     let points:Point[]=[],cost=Infinity;
     for(const node of [end.segment.a,end.segment.b]){

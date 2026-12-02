@@ -66,7 +66,7 @@ function cathedralQuarter(p:Point):Point{
  return {x,z};
 }
 export function jadeAxis(world:World){
- const edge=world.edges.find(e=>e.name==='Cầu Thê Húc');if(!edge)return null;
+ const edge=world.edges.find(e=>world.layoutVersion?e.crossing==='jade':e.name==='Cầu Thê Húc');if(!edge)return null;
  const a=world.nodes.find(n=>n.id===edge.a)!,b=world.nodes.find(n=>n.id===edge.b)!;
  const bank=a.x>b.x?a:b,gate=a.x>b.x?b:a,L=Math.hypot(bank.x-gate.x,bank.z-gate.z);
  const dx=(bank.x-gate.x)/L,dz=(bank.z-gate.z)/L,scale=plans['ngoc-son'][1];

@@ -1,6 +1,8 @@
 import * as T from 'three';
 import type {Point,World} from '../../render/contract';
 
+export function inside(p:Point,poly:Point[]) {let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z) && p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)yes=!yes;}return yes;}
+
 // A soft ink wash follows each surveyed bank. It is baked once so the water
 // pass only samples a small print, even on the long curves of West Lake.
 export function lakePrint(water:World['waters'][number],islands:Point[],clock:{value:number},night:{value:number}){

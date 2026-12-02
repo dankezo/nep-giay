@@ -6,6 +6,7 @@ import {Card,skin,ink,rng} from './paper';
 import {streetHouse} from './townhouses';
 import {railwayRow} from '../../render/house-frontages';
 import {hiredVehicle} from './neighbourhood';
+import {inside} from './lake-print';
 
 export function railway(){
  const m=new Card();
@@ -143,12 +144,21 @@ export function seasonalLife(world:World,surface:StreetSurface,mat:T.Material,ho
  let lastHorn=0,trafficTime=0;
  const tower=world.landmarks.find(s=>s.id==='thap-rua')!,random=rng(642);
  const seeds=Array.from({length:12},()=>[random()*Math.PI*2,1+random()*8,random()]);
- const west=world.waters.find(w=>w.id==='ho-tay'),pagoda=world.landmarks.find(l=>l.id==='tran-quoc')!;
- const moorings:Point[]=[];
- if(west)for(let rad=2.8;rad<11&&moorings.length<4;rad+=1.15)for(let j=0;j<24&&moorings.length<4;j++){
-  const a=j*2.399,p={x:pagoda.x+rad*Math.cos(a),z:pagoda.z+rad*Math.sin(a)};
-  if(moorings.every(q=>Math.hypot(q.x-p.x,q.z-p.z)>2.05)&&[-.68,.68].every(dx=>[-.68,.68].every(dz=>surface.travel({x:p.x+dx,z:p.z+dz})==='boat')))moorings.push(p);
+ const pagoda=world.landmarks.find(l=>l.id==='tran-quoc')!;
+ function openWater(id:string,anchor:Point,count:number){
+  const lake=world.waters.find(w=>w.id===id),places:Point[]=[];
+  if(!lake)return places;
+  for(let radius=2.8;radius<13&&places.length<count;radius+=.95)for(let i=0;i<24&&places.length<count;i++){
+   const angle=i*2.399,p={x:anchor.x+radius*Math.cos(angle),z:anchor.z+radius*Math.sin(angle)};
+   if(places.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<2.05))continue;
+   const clear=[-.80,0,.80].every(dx=>[-.80,0,.80].every(dz=>{
+    const q={x:p.x+dx,z:p.z+dz};return inside(q,lake.points)&&surface.travel(q)==='boat';
+   }));
+   if(clear)places.push(p);
+  }
+  return places;
  }
+ const moorings=openWater('ho-tay',pagoda,4),turtlePool=openWater('hoan-kiem',tower,1)[0];
  const fleet=moorings.map(p=>{const h=mesh(hull());h.position.set(p.x,.068,p.z);h.scale.setScalar(.89);return h;});
  const square=world.sites?.find(l=>l.id==='ba-dinh'),fireworks=squareLights(square);group.add(fireworks.group);
  let flareTime=-10,atSquare=false;
@@ -162,8 +172,8 @@ export function seasonalLife(world:World,surface:StreetSurface,mat:T.Material,ho
   fleet.forEach((h,i)=>{h.visible=Math.hypot(p.x-h.position.x,p.z-h.position.z)<25;h.rotation.set(.012*Math.sin(time*1.3+i),i*2.11+.17*Math.sin(time*.22+i),.031*Math.sin(time*1.05+i));});
   sword.visible=Math.floor(time/15)%2===0;
   const cycle=time%15,u=(cycle-2)/7;
-  turtle.position.set(tower.x-2.9+.52*Math.sin(time*.42),.059-.23*(1-Math.min(1,Math.max(0,Math.sin(u*Math.PI))*3)),tower.z+1.45+.52*Math.cos(time*.42));
-  turtle.rotation.y=-time*.42;turtle.visible=u>0&&u<1&&Math.hypot(p.x-tower.x,p.z-tower.z)<18;
+  if(turtlePool)turtle.position.set(turtlePool.x+.52*Math.sin(time*.42),.059-.23*(1-Math.min(1,Math.max(0,Math.sin(u*Math.PI))*3)),turtlePool.z+.52*Math.cos(time*.42));
+  turtle.rotation.y=-time*.42;turtle.visible=!!turtlePool&&u>0&&u<1&&Math.hypot(p.x-tower.x,p.z-tower.z)<18;
   rings.forEach((m,i)=>{
    const seed=seeds[i%12],phase=(time*.37+seed[2]+i*.26)%1;
    let x:number,z:number;

@@ -47,7 +47,7 @@ Nhìn xuống phố Hàng Đào sẽ thấy hạt đá chìm trong nhựa, hàng
 
 [Xem cùng mặt hồ, mái phố và đường tàu trước và sau khi đổi ánh sáng.](docs/media/lighting-study.jpg)
 
-- **Đường đi.** Thuật toán A* tìm đường trên dữ liệu OpenStreetMap đã lưu. Mỗi cạnh giữ số mét khảo sát riêng với chiều dài hiển thị. Nhờ vậy có thể nới sân Nhà thờ Lớn và vẫn chỉ đường theo mét. [Quy trình dựng bản đồ](docs/WORLD.md)
+- **Đường đi.** Từ Hồ Gươm, bảy khu nối nhau qua các vòng phố, sân và bờ nước. A* dùng cùng mạng đường với bản đồ lớn và nhỏ. HUD tính mét trên sa bàn. [Thiết kế và dữ liệu](docs/WORLD.md)
 - **Hình ảnh.** Three.js dựng mặt tiền gấp, lá giấy và mái ngói in. Trên hồ, một lớp màu bám theo đường bờ và những nét sáng đứt đoạn tạo gợn nước. Công trình bắt đầu dựng từ khi người chơi còn trên đường dẫn vào. [Hợp đồng gói đồ họa](docs/STYLE_PACK_SPEC.md)
 - **Tư liệu.** Từng điểm có tọa độ, thẻ Việt–Anh, mốc lịch sử và nguồn tra cứu. Khi trình duyệt chặn lưu trữ, hộ chiếu vẫn dùng được trong phiên chơi. [Dữ liệu địa danh](data/facts) · [Thêm một địa danh](prompts/ADD_LANDMARK.md)
 

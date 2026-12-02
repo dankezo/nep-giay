@@ -22,6 +22,7 @@ function dimensions(key:string):[number,number,Use]{
  if(key.startsWith('precinct-'))return [.91,.16,'furniture'];
  if(key.startsWith('stall'))return [.60,.39,'furniture'];
  if(key.startsWith('silk'))return [.50,.32,'furniture'];
+ if(key.startsWith('guidepost-'))return [.65,.18,'furniture'];
  if(key==='lamp')return [.18,.20,'furniture'];
  if(key==='bench')return [.42,.19,'furniture'];
  if(key==='motorbike'||key==='bike')return [.58,.24,'furniture'];
@@ -83,6 +84,20 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
   lots.push({...p,key,rot,size,y,anchor,footprint:{halfWidth:foot.halfWidth,halfDepth:foot.halfDepth}});
   occupied.push(foot);if(crown)crowns.push(crown);if(use==='home')walls.push(foot);
   return true;
+ }
+ // Turn a sign blade along the next connected street. Both faces carry the destination.
+ for(const [i,sign] of (world.directions??[]).entries()){
+  const at=nodes.get(sign.origin)!,toward=nodes.get(sign.via)!;
+  const bearing=Math.atan2(-(toward.z-at.z),toward.x-at.x);
+  let fitted=false;
+  for(const radius of [2.2,2.9,3.6,4.3]){
+   for(let j=0;j<16;j++){
+    const a=j*Math.PI/8;
+    const p={x:at.x+radius*Math.cos(a),z:at.z+radius*Math.sin(a)};
+    if(place('guidepost-'+i,p,bearing,1,'sign/'+sign.origin)){fitted=true;break;}
+   }
+   if(fitted)break;
+  }
  }
  // Public buildings claim their edge first: two flanks and a rear boundary leave the front open.
  for(const site of sites){
@@ -195,6 +210,17 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
      }
     }
    }
+  }
+ }
+ // Orchard rows and floodplain allotments run with the long side of each garden plot.
+ for(const space of spaces.filter(s=>s.kind==='riverbank'||s.id==='museum-orchard')){
+  if(space.points.length!==4)continue;
+  const [a,b,,d]=space.points,rows=Math.max(2,Math.floor(distance(a,b)/2.6)),depth=Math.max(2,Math.floor(distance(a,d)/2.7));
+  const rand=noise(space.id),river=space.kind==='riverbank',angle=Math.atan2(b.x-a.x,b.z-a.z);
+  for(let i=0;i<rows;i++)for(let j=0;j<depth;j++){
+   const u=(i+.4+rand()*.2)/rows,v=(j+.4+rand()*.2)/depth;
+   const p={x:a.x+(b.x-a.x)*u+(d.x-a.x)*v,z:a.z+(b.z-a.z)*u+(d.z-a.z)*v};
+   place(i%2===0&&j%2===0?(river?'tree5':'tree8'):(river?'garden3':'garden7'),p,angle,.88+rand()*.16,'plot/'+space.id);
   }
  }
  const spawn=nodes.get(world.spawn)!;

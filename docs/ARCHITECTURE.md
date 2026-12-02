@@ -4,4 +4,4 @@ Vite đóng gói trang tĩnh. src/main.ts giữ một trạng thái trò chơi g
 
 Thao tác bàn phím và cần điều khiển được chiếu lên hệ trục màn hình của gói đang mở. Mỗi hộp thoại dùng dialog.showModal() để giới hạn tiêu điểm và tạm dừng di chuyển. Dấu lưu theo mã địa danh qua bộ đọc/ghi chịu lỗi của localStorage. Tài nguyên WebGL, sự kiện và vòng vẽ thuộc từng instance. Khi đổi gói, tải gói mới và chuyển giao vị trí, trạng thái cùng đích hiện tại. Lỗi khởi tạo WebGL chuyển về bản hai chiều.
 
-Bản đồ nhỏ và danh sách sử dụng cùng world.json, facts và tập dấu. Bản vẽ lam áp dụng hình học 2D và ký hiệu bản đồ lên dữ liệu đó. Gói mặc định dùng Three.js, hình học dựng bằng mã, tấm họa tiết, ánh sáng và các bộ phận dựng riêng cho từng địa danh.
+Bản đồ nhỏ và danh sách sử dụng cùng data/play-world.json, facts và tập dấu. Bản vẽ lam áp dụng hình học 2D và ký hiệu bản đồ lên dữ liệu đó. Gói mặc định dùng Three.js, hình học dựng bằng mã, tấm họa tiết, ánh sáng và các bộ phận dựng riêng cho từng địa danh.

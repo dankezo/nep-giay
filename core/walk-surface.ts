@@ -1,6 +1,7 @@
 import {civicGrounds,civicEstates,inCivicGround,groundPoint} from '../render/civic-grounds';
 import {planGreenSpaces,rootRadius} from '../render/green-spaces';
 import type {GardenScene} from '../render/contract';
+import {playPlacements} from '../render/play-settlement';
 import {districtPlacements,type Placement} from '../render/settlement';
 import {cathedralStatue,groundCoordinates,localCoordinates,onParcel} from '../render/site-layout';
 import type {NodePoint, Point, World, Courtyard, Alley, LaneLot} from '../render/contract';
@@ -13,7 +14,7 @@ export const promenadeFittings=[
  {key:'tree1',x:-.74,z:9.54,angle:-.6,scale:1.48,radius:.23},
  {key:'tree2',x:-10.35,z:8.05,angle:.2,scale:1.46,radius:.23},
 ] as const;
-export type WalkSegment = {a:NodePoint; b:NodePoint; radius:number; sidewalkWidth:number; carriageway:boolean; promenade:boolean; bridge:boolean; crossing?:string; name?:string; meters:number};
+export type WalkSegment = {a:NodePoint; b:NodePoint; radius:number; sidewalkWidth:number; carriageway:boolean; promenade:boolean; bridge:boolean; district?:string; crossing?:string; name?:string; meters:number};
 export type StreetProjection = {segment:WalkSegment; point:Point; t:number; distance:number};
 
 type Box = {left:number; right:number; top:number; bottom:number};
@@ -58,6 +59,7 @@ export class WalkSurface {
   readonly segments:WalkSegment[]=[];
   readonly placements:Placement[]=[];
 
+  private readonly designed:boolean;
   private gardenRoadCells=new Map<string,WalkSegment[]>();
   private gardenZones:{center:Point;radius:number}[]=[];
   private outerBoundary:Point|undefined;
@@ -74,6 +76,7 @@ export class WalkSurface {
   readonly fixtures:readonly (Point & {key:string;angle:number;scale:number;radius:number})[];
   private readonly plots:NonNullable<World['sites']>;
   constructor(world:World){
+    this.designed=!!world.layoutVersion;
     this.plots=world.sites??[];
     const nodes=new Map(world.nodes.map(n=>[n.id,n]));
     const spawn=nodes.get(world.spawn)!;
@@ -86,7 +89,7 @@ export class WalkSurface {
       const center={x:s.x+Math.sin(s.angle)*(s.halfDepth+s.apron/2),z:s.z+Math.cos(s.angle)*(s.halfDepth+s.apron/2)};
       this.courtyards.push({center,halfWidth:s.halfWidth+.35,halfDepth:s.apron/2+.22,angle:s.angle});
     }
-    this.fixtures=hasPromenade?promenadeFittings:[];
+    this.fixtures=hasPromenade&&!world.layoutVersion?promenadeFittings:[];
     this.lakes=world.waters.filter(w=>w.points.length>=3).map(w=>({...w,bounds:{
       left:Math.min(...w.points.map(p=>p.x)),right:Math.max(...w.points.map(p=>p.x)),
       top:Math.min(...w.points.map(p=>p.z)),bottom:Math.max(...w.points.map(p=>p.z)),
@@ -95,9 +98,9 @@ export class WalkSurface {
       const a=nodes.get(edge.a),b=nodes.get(edge.b);
       if(!a||!b||length(a,b)<EPS)continue;
       const localWidth=edge.crossing==='access'?.32:oldTownWidths[edge.name??''];
-      const promenade=hasPromenade && !localWidth && (project(spawn,a,b).distance<8 || [a,b].every(p=>this.lakes.some(l=>boxesOverlap(bounds(p,p,2),l.bounds)&&this.bank(p,l).distance<1.3)));
+      const promenade=world.layoutVersion?edge.surface==='walk'&&!edge.crossing:hasPromenade && !localWidth && (project(spawn,a,b).distance<8 || [a,b].every(p=>this.lakes.some(l=>boxesOverlap(bounds(p,p,2),l.bounds)&&this.bank(p,l).distance<1.3)));
       const carriageway=edge.crossing!=='access'&&!promenade&&(edge.surface?edge.surface==='road':!!edge.name);
-      const segment={a,b,carriageway,crossing:edge.crossing,radius:localWidth??(edge.name==='Cầu Thê Húc'?.40:edge.name==='Cầu Long Biên'?.52:promenade?2.85:edge.name?2.75:1.75),sidewalkWidth:localWidth?localWidth*.30:edge.name?.90:.76,promenade,name:edge.name,meters:edge.meters,bridge:/^(cầu\s|bridge\s)|\sbridge$/iu.test(edge.name??'')};
+      const segment={a,b,carriageway,crossing:edge.crossing,district:edge.district,radius:edge.radius??localWidth??(edge.name==='Cầu Thê Húc'?.40:edge.name==='Cầu Long Biên'?.52:promenade?2.85:edge.name?2.75:1.75),sidewalkWidth:edge.sidewalkWidth??(localWidth?localWidth*.30:edge.name?.90:.76),promenade,name:edge.name,meters:edge.meters,bridge:world.layoutVersion?(edge.crossing==='jade'||edge.crossing==='iron'):/^(cầu\s|bridge\s)|\sbridge$/iu.test(edge.name??'')};
       this.segments.push(segment);
       if(world.sites&&!segment.bridge){
         const edge=bounds(a,b,segment.radius+4.5);
@@ -115,6 +118,17 @@ export class WalkSurface {
         }
     }
     for(const site of this.plots){
+      if(world.layoutVersion&&(site.kind==='court'||site.kind==='shore')){
+        const gate=nodes.get(site.arrival)!;
+        const front=groundCoordinates(site,0,site.halfDepth+site.apron);
+        const span=length(front,gate);
+        if(span>.05){
+          const walk={center:mix(front,gate,.5),angle:Math.atan2(gate.x-front.x,gate.z-front.z),
+            halfWidth:Math.min(1.75,site.halfWidth*.7),halfDepth:span/2+.08};
+          this.entranceWalks.push(walk);this.courtyards.push(walk);
+        }
+        continue;
+      }
       if(site.kind!=='court')continue;
       const dx=Math.sin(site.angle),dz=Math.cos(site.angle),outer=site.halfDepth+site.apron;
       const front={x:site.x+dx*outer,z:site.z+dz*outer};
@@ -172,17 +186,17 @@ export class WalkSurface {
         for(const v of [.054,.947])walk(0,v,1,v,.28);
       }else walk(.5,.14,.5,.88,.96);
     }
-    if(world.landmarks.length)this.planResidentialLanes(world);
+    if(world.landmarks.length&&!world.layoutVersion)this.planResidentialLanes(world);
     if(world.sites){
-      this.placements=districtPlacements(world,this);
+      this.placements=world.layoutVersion?playPlacements(world,this):districtPlacements(world,this);
       // Tree colliders follow the accepted planting position in solidLots.
       this.fixtures=this.fixtures.filter(f=>!f.key.startsWith('tree')&&this.placements.some(l=>l.key===f.key&&l.x===f.x&&l.z===f.z));
       this.gardenScenes=planGreenSpaces(world,this);
-      this.gardenZones=this.plots.filter(s=>['ho-guom','pho-co','pho-phap','di-san'].includes(s.district))
+      this.gardenZones=this.plots.filter(s=>world.layoutVersion?s.district!=='long-bien':['ho-guom','pho-co','pho-phap','di-san'].includes(s.district))
         .map(s=>({center:s,radius:s.district==='di-san'?14:21}));
-      this.outerBoundary=this.plots.find(s=>s.id==='long-bien');
-      for(const o of this.placements.filter(o=>o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall')||o.key==='sanitation'||o.key.startsWith('guest-'))){
-        const margin=o.size*1.65;
+      this.outerBoundary=world.layoutVersion?undefined:this.plots.find(s=>s.id==='long-bien');
+      for(const o of this.placements.filter(o=>o.footprint||o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall')||o.key==='sanitation'||o.key.startsWith('guest-'))){
+        const margin=o.footprint?Math.hypot(o.footprint.halfWidth,o.footprint.halfDepth):o.size*1.65;
         for(let x=Math.floor((o.x-margin)/8);x<=Math.floor((o.x+margin)/8);x++)
          for(let z=Math.floor((o.z-margin)/8);z<=Math.floor((o.z+margin)/8);z++){
           const key=x+','+z,items=this.solidLots.get(key)??[];items.push(o);this.solidLots.set(key,items);
@@ -255,11 +269,17 @@ export class WalkSurface {
     }
     return {distance:best,tangent};
   }
+  private intersectsPlacement(o:Placement,p:Point){
+    if(!o.footprint)return false;
+    const x=p.x-o.x,z=p.z-o.z,c=Math.cos(o.rot),s=Math.sin(o.rot);
+    return Math.abs(x*c-z*s)<o.footprint.halfWidth&&Math.abs(x*s+z*c)<o.footprint.halfDepth;
+  }
   contains(p:Point){
     if(!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
     const cell=Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE);
     if((this.solidLots.get(cell)??[]).some(l=>{
       if(l.key.startsWith('tree'))return length(l,p)<rootRadius(l.size);
+      if(l.footprint)return this.intersectsPlacement(l,p);
       if(l.key.startsWith('guest-'))return length(l,p)<.28*l.size;
       if(l.key!=='sanitation'&&l.key!=='stall1'&&l.key!=='stall4')return false;
       const x=p.x-l.x,z=p.z-l.z,c=Math.cos(l.rot),sn=Math.sin(l.rot);
@@ -285,6 +305,28 @@ export class WalkSurface {
     if(lake.id!=='hoan-kiem' && lake.id!=='ho-tay')return false;
     return hits.some(s=>project(p,s.a,s.b).distance<0.13) && this.bank(p,lake).distance<0.14;
   }
+  // A pocket lawn needs a dry connection to a public way. This prevents green
+  // pixels behind a continuous courtyard wall becoming phantom walk targets.
+  private clearGardenEntry(p:Point){
+    const cell=Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE);
+    for(const street of this.gardenRoadCells.get(cell)??[]){
+      if(street.district==='long-bien')continue;
+      const hit=project(p,street.a,street.b);
+      if(hit.distance>street.radius+4.5)continue;
+      const steps=Math.max(1,Math.ceil(hit.distance/STEP));
+      let clear=true;
+      for(let i=0;i<=steps;i++){
+        const q=mix(p,hit.point,i/steps),key=Math.floor(q.x/GRID_SIZE)+','+Math.floor(q.z/GRID_SIZE);
+        if(this.isWater(q)||this.plots.some(s=>s.kind!=='bridge'&&onParcel(s,q))||
+           this.gardenScenes.some(s=>length(s,q)<s.radius+.12)||this.monuments.some(m=>length(m,q)<m.radius)||
+           (this.solidLots.get(key)??[]).some(o=>o.key.startsWith('tree')?length(o,q)<rootRadius(o.size):this.intersectsPlacement(o,q))){
+          clear=false;break;
+        }
+      }
+      if(clear)return true;
+    }
+    return false;
+  }
   travel(p:Point):'foot'|'boat'|null {
     if(this.contains(p))return 'foot';
     if(!this.playBounds||!Number.isFinite(p.x+p.z)||!boxesOverlap(this.playBounds,bounds(p,p)))return null;
@@ -297,9 +339,11 @@ export class WalkSurface {
     const cell=Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE);
     const road=this.gardenRoadCells.get(cell)?.some(s=>project(p,s.a,s.b).distance<s.radius+4.5);
     if(!road)return null;
+    if(this.designed)return this.clearGardenEntry(p)?'foot':null;
     const occupied=(this.solidLots.get(cell)??[]).some(o=>{
       const dx=p.x-o.x,dz=p.z-o.z,c=Math.cos(o.rot),s=Math.sin(o.rot);
       if(o.key.startsWith('tree'))return Math.hypot(dx,dz)<rootRadius(o.size);
+      if(o.footprint)return this.intersectsPlacement(o,p);
       if(o.key.startsWith('guest-'))return Math.hypot(dx,dz)<.28*o.size;
       const house=o.key.startsWith('house');
       return Math.abs(dx*c-dz*s)<o.size*(house?.86:.55)+.12&&Math.abs(dx*s+dz*c)<o.size*(house?1.04:.35)+.12;
@@ -338,6 +382,13 @@ export class WalkSurface {
       if(best===null||projected.distance<best.distance)best={segment,...projected};
     }
     return best;
+  }
+  routingEntry(p:Point):StreetProjection|null{
+    const nearest=this.nearest(p);
+    if(!this.designed||!nearest||this.canTravel(p,nearest.point))return nearest;
+    const candidates=this.gardenRoadCells.get(Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE))??[];
+    return candidates.map(segment=>({segment,...project(p,segment.a,segment.b)}))
+      .sort((a,b)=>a.distance-b.distance).find(q=>this.canTravel(p,q.point))??nearest;
   }
   /** Also test midpoints between shoreline crossings, including small islands of water within a step. */
   private clearWater(a:Point,b:Point){

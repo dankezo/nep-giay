@@ -7,10 +7,9 @@ import {jadeIsland} from './heritage-ground';
 import {courtArt} from './court-art';
 import {streetLots} from './streetscape';
 import {gutterPrint,streetMaterial} from './street-stock';
-import {lakePrint} from './lake-print';
+import {inside,lakePrint} from './lake-print';
 export const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z);
 export type Placement={key:string,x:number,z:number,rot:number,size:number,y?:number};
-export function inside(p:Point,poly:Point[]) {let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a.z>p.z)!==(b.z>p.z) && p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)yes=!yes;}return yes;}
 export function layout(world:World,material:T.MeshLambertMaterial,street:StreetSurface,stock:HTMLImageElement[]) {
  const group=new T.Group(),extraMaterials:T.Material[]=[],extraTextures:T.Texture[]=[];
  const minX=Math.min(...world.nodes.map(p=>p.x)),maxX=Math.max(...world.nodes.map(p=>p.x)),minZ=Math.min(...world.nodes.map(p=>p.z)),maxZ=Math.max(...world.nodes.map(p=>p.z));
@@ -43,11 +42,12 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
  function point(x:number,z:number,y:number,nx=0,ny=1,nz=0){
   pos.push(x,y,z);norm.push(nx,ny,nz);uv.push((x*.96-z*.28)/6.0,(x*.28+z*.96)/6.0);
  }
- for(const {a,b,radius,bridge,name,crossing} of street.segments){
+ const jadeGate=jadeAxis(world)?.gate.id;
+ for(const {a,b,radius,bridge,crossing} of street.segments){
    if(crossing==='access')continue;
-   if(name==='Cầu Thê Húc'||a.id==='1893253440'||b.id==='1893253440')continue;
+   if(crossing==='jade'||a.id===jadeGate||b.id===jadeGate)continue;
    const dx=b.x-a.x,dz=b.z-a.z,angle=Math.atan2(dz,dx),r=radius,outline:Point[]=[];
-   if(bridge&&name!=='Cầu Long Biên'){surface.box((a.x+b.x)/2,.078,(a.z+b.z)/2,1.40,.064,dist(a,b),'#bda788',skin.wood,0,Math.atan2(dx,dz));}
+   if(bridge&&crossing!=='iron'){surface.box((a.x+b.x)/2,.078,(a.z+b.z)/2,1.40,.064,dist(a,b),'#bda788',skin.wood,0,Math.atan2(dx,dz));}
    for(let i=0;i<=14;i++){const t=angle+Math.PI*(.5+i/14);outline.push({x:a.x+Math.cos(t)*r,z:a.z+Math.sin(t)*r});}
    for(let i=0;i<=14;i++){const t=angle+Math.PI*(-.5+i/14);outline.push({x:b.x+Math.cos(t)*r,z:b.z+Math.sin(t)*r});}
    for(let i=0;i<outline.length;i++){const p=outline[i],q=outline[(i+1)%outline.length];point((a.x+b.x)/2,(a.z+b.z)/2,.045);point(q.x,q.z,.045);point(p.x,p.z,.045);}

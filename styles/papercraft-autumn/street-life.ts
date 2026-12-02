@@ -188,7 +188,7 @@ function addresses(world:World,surface:StreetSurface,nearLandmark:(p:Point)=>boo
   const span=kind==='shuttle'?.88:kind==='baskets'?.82:kind==='tickets'?.26:.68;
   const padding=kind==='tea'?.37:.25;
   const tangent={x:Math.cos(rotation),z:-Math.sin(rotation)},front={x:-tangent.z,z:tangent.x};
-  if(civicEstates(world).some(g=>inCivicGround(g,p,span+.5))||nearLandmark(p)||result.some(a=>distance(a,p)<separation))return;
+  if(civicEstates(world).some(g=>inCivicGround(g,p,span+.5))||surface.gardenScenes?.some(scene=>distance(scene,p)<scene.radius+span)||nearLandmark(p)||result.some(a=>distance(a,p)<separation))return;
   for(const u of [-span,0,span])for(const v of [-padding,padding]){
    const q={x:p.x+tangent.x*u+front.x*v,z:p.z+tangent.z*u+front.z*v};
    if(!surface.contains(q)||surface.isWater(q)||distanceFromRoad(q)<.83)return;
@@ -207,31 +207,25 @@ function addresses(world:World,surface:StreetSurface,nearLandmark:(p:Point)=>boo
   }
   result.push({...p,kind,rotation,phase:random()*TAU,stride});
  }
- // A lottery seller and a flower yoke occupy different shop bays on the opening promenade.
- for(const [kind,z] of [['tickets',3.64],['baskets',.05],['shuttle',-3.95]] as const){
-  let candidate:typeof surface.segments[number]|undefined,best=Infinity;
-  for(const s of surface.segments){
-   const distanceGuess=distanceToSegment({x:spawn.x,z},s.a,s.b);
-   if(!s.bridge&&distanceGuess<best){best=distanceGuess;candidate=s;}
-  }
-  if(!candidate)continue;
-  const {a,b,radius}=candidate,dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz);
-  if(!L)continue;
-  const fraction=Math.min(1,Math.max(0,((spawn.x-a.x)*dx+(z-a.z)*dz)/(L*L)));
-  const sign=dz>=0?1:-1;
-  const p={x:a.x+dx*fraction-sign*dz/L*(radius-.56),z:a.z+dz*fraction+sign*dx/L*(radius-.56)};
-  const rotation=Math.atan2(-dz*sign,dx*sign)+PI;
-  // Try neighbouring bays on this pavement if a fixture occupies the first one.
-  for(const offset of [0,.85,-.85,1.7,-1.7,2.55,-2.55]){
-   const before=result.length;
-   fit(kind,{x:p.x+dx/L*offset,z:p.z+dz/L*offset},rotation,2.2);
-   if(result.length>before)break;
+ // Sellers stand in separate dry, unobstructed bays on the promenade nearest home.
+ const promenades=surface.segments.filter(s=>s.promenade&&!s.bridge)
+  .sort((a,b)=>distanceToSegment(spawn,a.a,a.b)-distanceToSegment(spawn,b.a,b.b));
+ for(const kind of ['tickets','baskets','shuttle'] as const){
+  opening:for(const {a,b,radius} of promenades){
+   if(distanceToSegment(spawn,a,b)>12)break;
+   const length=distance(a,b);if(length<2.5)continue;
+   const dx=(b.x-a.x)/length,dz=(b.z-a.z)/length;
+   for(const t of [.5,.33,.66])for(const side of [-1,1]){
+    const offset=side*(radius-.43),p={x:a.x+dx*t*length-dz*offset,z:a.z+dz*t*length+dx*offset};
+    if(distance(p,spawn)<1.6)continue;
+    const count=result.length;
+    fit(kind,p,Math.atan2(-dz,dx)+(side>0?PI:0),2.8);
+    if(result.length>count)break opening;
+   }
   }
  }
- // The shop threshold between the ticket seller and the flower yoke has room for a game of đá cầu.
- if(!result.some(a=>a.kind==='shuttle'))fit('shuttle',{x:spawn.x-2.70,z:spawn.z-1.65},1.8238,2.15);
  for(const [i,segment] of surface.segments.entries()){
-  if(segment.bridge)continue;
+  if(segment.bridge||(!segment.carriageway&&!segment.promenade))continue;
   const {a,b,radius}=segment,dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz);
   if(L<.78)continue;
   const count=Math.max(1,Math.floor(L/6.9));

@@ -3,7 +3,7 @@ import type {RideMode,StreetRide} from '../render/contract';
 import './page.css';
 import {nearPlaces} from '../core/nearby';
 import type {Daylight} from '../render/contract';
-import {composeDistricts} from '../render/site-layout';
+import playMap from '../data/play-world.json';
 import {phonePortrait, labelTurnSheet, showTurnSheet, hideTurnSheet} from './phone-orientation';
 import {authorNote} from './author';
 import {bindWalkingStick} from './walking-stick';
@@ -15,14 +15,18 @@ import {loadPack,styles} from '../render/loader';import {PaperSounds} from '../c
 import {icon,escape as esc,illustration,leafSprig} from './art';import {mapPicture} from './maps';
 import fieldNotes from '../data/observations.json';
 const observations:Record<string,{vi:string;en:string;url:string}>=fieldNotes;
-const wm=import.meta.glob<World>('../data/world.json',{eager:true,import:'default'});
 const fm=import.meta.glob<Fact>('../data/facts/*.json',{eager:true,import:'default'});
 const qm=import.meta.glob<{trails:{id:string;name:Pair;landmarks:string[]}[]}>('../data/quests.json',{eager:true,import:'default'});
-const survey=Object.values(wm)[0],world=composeDistricts(survey),facts=new Map(Object.values(fm).map(f=>[f.id,f]));
+const world=playMap as World,facts=new Map(Object.values(fm).map(f=>[f.id,f]));
 const proximity=nearPlaces(world);
 type LightMode=Daylight|'auto';
 let lightMode:LightMode=read('daylight','auto'),activeLight:Daylight='afternoon',zoneId='',zoneName='',zoneTimer=0;
-const districts:Record<string,Pair>={'ho-guom':{vi:'Hồ Gươm',en:'Sword Lake'},'ho-tay':{vi:'Hồ Tây',en:'West Lake'},'pho-co':{vi:'Phố cổ',en:'Old Quarter'},'di-san':{vi:'Khu di sản',en:'Heritage district'},'pho-phap':{vi:'Khu phố Pháp',en:'French Quarter'},'long-bien':{vi:'Long Biên',en:'Long Biên'}};
+const districts:Record<string,Pair>={
+ 'ho-guom':{vi:'Hồ Gươm',en:'Sword Lake'},'ho-tay':{vi:'Hồ Tây',en:'West Lake'},
+ 'pho-co':{vi:'Phố cổ',en:'Old Quarter'},'di-san':{vi:'Ba Đình – Hoàng Thành',en:'Ba Đình and the Citadel'},
+ 'pho-phap':{vi:'Nhà Chung – Tràng Tiền',en:'Nhà Chung and Tràng Tiền'},'long-bien':{vi:'Bãi sông Long Biên',en:'Long Biên riverbank'},
+ 'van-mieu':{vi:'Văn Miếu – phố đường tàu',en:'Temple of Literature and railway quarter'}
+};
 const lightsText:Record<LightMode,Pair>={auto:{vi:'Theo vòng ngày',en:'Day cycle'},morning:{vi:'Sáng',en:'Morning'},afternoon:{vi:'Chiều',en:'Afternoon'},night:{vi:'Tối',en:'Night'}};
 if(!Object.hasOwn(lightsText,lightMode))lightMode='auto';
 const trails=Object.values(qm)[0]?.trails??[];
@@ -44,7 +48,8 @@ const fact=(id:string)=>facts.get(id)!;
 let savedBearing:number|undefined;
 let selected='thap-rua',target:string|null=null,auto=false,routeSteps:string[]=[],guide:Point[]=[],zoom=1,phase=0;
 let instance:StyleInstance|undefined,packName=qs.get('style')||'papercraft-autumn',styleEpoch=0;
-let modalType='',cardId='',listQuery='',activeTrail='',arrivalId:string|null=null,prevFocus:HTMLElement|null=null;
+let modalType='',cardId='',listQuery='',activeTrail=read('trail',''),arrivalId:string|null=null,prevFocus:HTMLElement|null=null;
+function nextTrailStop(){return trails.find(tr=>tr.id===activeTrail)?.landmarks.find(id=>!stamps.has(id));}
 function syncRenderPause(){instance?.setPaused?.(document.hidden||waitingForRotation()||touchControls.matches&&!!modalType);}
 const reviewEnabled=import.meta.env.DEV||import.meta.env.MODE==='review';
 const capture=reviewEnabled?qs.get('capture'):null;
@@ -100,7 +105,7 @@ let cabVisible=false;
 function showCab(value:boolean){cabVisible=value;instance?.setRide?.(value?ride:null);}
 function roadForCab(){
  const q=streets.surface.nearest(walker.pos);
- return !!q&&q.distance<q.segment.radius+q.segment.sidewalkWidth&&q.segment.crossing!=='jade'&&q.segment.name!=='Cầu Thê Húc'&&(!q.segment.bridge||q.segment.crossing==='iron')&&streets.surface.travel(walker.pos)==='foot';
+ return !!q&&(q.segment.carriageway||q.segment.crossing==='iron')&&q.distance<=q.segment.radius&&streets.surface.travel(walker.pos)==='foot';
 }
 const keys=new Set<string>(),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const sceneButtons=(action:string,ic:string,k:keyof typeof vi)=>'<button type="button" class="round" data-act="'+action+'" title="'+t(k)+'" aria-label="'+t(k)+'">'+icon(ic)+'</button>';
@@ -217,7 +222,7 @@ let openingTimer=0;
 function showDialog(type:string,origin:HTMLElement|null=document.activeElement as HTMLElement){
  if(!modalType)prevFocus=origin;
  instance?.setHero(walker.pos,walker.heading,'idle');phase=0;
- speaking=null;modalType=type;keys.clear();releaseStick();velocity.x=velocity.z=0;if(type==='list'){listQuery='';activeTrail=''}
+ speaking=null;modalType=type;keys.clear();releaseStick();velocity.x=velocity.z=0;if(type==='list')listQuery='';
  const d=$<HTMLDialogElement>('#dlg');const opening=!d.open;renderModal();
  syncRenderPause();
  if(opening){d.showModal();d.dataset.turn='open';sound.play('fold');window.clearTimeout(openingTimer);openingTimer=window.setTimeout(()=>delete d.dataset.turn,480)}
@@ -238,7 +243,15 @@ function openFact(id:string,fromPassport=false){
  if(target===id)clearTarget();
  instance?.placeMarker(id,'visited');renderBook();updateProgress(true);showDialog('fact',origin);if(first)achievement(id,'collect');
 }
-function listRows(){const trail=trails.find(tr=>tr.id===activeTrail);const ids=world.landmarks.map(l=>l.id).filter(id=>(!trail||trail.landmarks.includes(id))&&foldText(name(id)).includes(foldText(listQuery)));return ids.map(id=>row(id,'modal-pick')).join('')||'<p>'+t('noMatch')+'</p>'}
+function trailButton(){
+ const next=nextTrailStop();if(!next)return '';
+ return actionButton('next-stop','route',(lang==='vi'?'Điểm tiếp theo · ':'Next stop · ')+name(next),'ink-button');
+}
+function listRows(){
+ const trail=trails.find(tr=>tr.id===activeTrail),ids=trail?.landmarks??world.landmarks.map(l=>l.id);
+ const result=ids.filter(id=>foldText(name(id)).includes(foldText(listQuery))).map(id=>row(id,'modal-pick')).join('');
+ return (!listQuery?trailButton():'')+(result||'<p>'+t('noMatch')+'</p>');
+}
 function historyRows(f:ReturnType<typeof fact>){
  const rows=f.milestones??(f.history?[{...f.history,claim:f.id+'-date'}]:[]);
  if(!rows.length)return '';
@@ -263,13 +276,14 @@ function renderModal(){
   '<div class="option-row"><strong>'+t('zoom')+'</strong><div class="zoom-buttons">'+sceneButtons('zoom-out','minus','zoomOut')+'<output>'+Math.round(zoom*100)+'%</output>'+sceneButtons('zoom-in','plus','zoomIn')+'</div></div>'+
   (import.meta.env.DEV?'<label class="option-row">'+t('dev')+'<select id="dev-style">'+styles().map(s=>'<option '+(s===packName?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>':'')+actionButton('credits','info',t('credits'),'ink-link');
  }
- if(modalType==='map'){title=t('mapTitle');cap=t('atlas');content='<p>'+t('mapTip')+'</p><div class="bigmap">'+mapPicture(survey,streets.onSurvey(walker.pos),target??selected,stamps,facts,lang,false,guide.map(p=>streets.onSurvey(p)))+'</div><div class="legend"><i></i>'+t('you')+' <b></b>'+t('target')+'</div><div class="map-directory">'+world.landmarks.map(l=>'<button data-modal-pick="'+l.id+'">'+esc(name(l.id))+'</button>').join('')+'</div>'}
+ if(modalType==='map'){title=t('mapTitle');cap=t('atlas');content='<p>'+t('mapTip')+'</p><div class="bigmap">'+mapPicture(world,walker.pos,target??selected,stamps,facts,lang,false,guide,streets.surface)+'</div><div class="legend"><i></i>'+t('you')+' <b></b>'+t('target')+'</div><div class="map-directory">'+world.landmarks.map(l=>'<button data-modal-pick="'+l.id+'">'+esc(name(l.id))+'</button>').join('')+'</div>'}
  if(modalType==='list'){title=t('all');cap=world.landmarks.length+' '+t('sites');content='<label class="search">'+icon('search')+'<input id="search" type="search" placeholder="'+t('search')+'" aria-label="'+t('search')+'" value="'+esc(listQuery)+'"></label><div class="trailfilters"><button data-trail="" aria-pressed="'+(!activeTrail)+'">'+t('filterAll')+'</button>'+trails.map(tr=>'<button data-trail="'+tr.id+'" aria-pressed="'+(tr.id===activeTrail)+'">'+esc(tr.name[lang])+'</button>').join('')+'</div><div id="listrows">'+listRows()+'</div>'}
  if(modalType==='passport'){title=t('passport');cap=stamps.size+' / '+world.landmarks.length+' '+t('stamps');content='<p>'+t('passportTip')+'</p><div class="stampgrid">'+world.landmarks.map(l=>'<button class="passport-stamp '+(stamps.has(l.id)?'collected':'')+'" data-modal-pick="'+l.id+'">'+illustration(l.id)+'<strong>'+esc(name(l.id))+'</strong><small>'+t(stamps.has(l.id)?'visited':'unvisited')+'</small></button>').join('')+'</div>'}
  if(modalType==='fact'){
   const f=fact(cardId),sources=new Map(f.claims.flatMap(c=>c.sources).map(s=>[s.url,s]));title=f.name[lang];cap=t('card')+' · '+numberOf(cardId);
   content='<div class="factintro">'+stampPlate(cardId,true)+'<strong>'+esc(f.tagline[lang])+'</strong></div><p>'+esc(f.body[lang])+'</p>'+(f.background?'<p>'+esc(f.background[lang])+'</p>':'')+historyRows(f)+'<div class="factwow"><h3>'+icon('sun',17)+t('wow')+'</h3><p>'+esc(f.wow[lang])+'</p></div><h4>'+(lang==='vi'?'Nhìn kỹ':'Look closely')+'</h4><p>'+esc(observations[cardId][lang])+'</p><div class="study-links">'+(instance?.inspectLandmark?actionButton('study','compass',lang==='vi'?'Xoay mô hình':'Rotate the model','ink-button'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(observations[cardId].url)+'">'+(lang==='vi'?'Xem tư liệu gốc':'View the reference')+' ↗</a></div>'+(['ba-dinh','thap-rua','pho-duong-tau'].includes(cardId)?'<p class="scene-note">'+(lang==='vi'?({'ba-dinh':'Pháo hoa là hiệu ứng của trò chơi.','thap-rua':'Cảnh rùa ngậm gươm minh họa truyền thuyết.','pho-duong-tau':'Cơ cấu nâng hạ tàu là chi tiết tưởng tượng của sa bàn.'}[cardId]):({'ba-dinh':'The fireworks are a game effect.','thap-rua':'The turtle carrying a sword illustrates the legend.','pho-duong-tau':'The train lifts are an imagined diorama mechanism.'}[cardId]))+'</p>':'')+'<h4>'+t('source')+'</h4><div class="sources">'+[...sources.values()].map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.publisher)+' ↗</a>').join('')+'</div>';
  }
+ if(modalType==='fact'&&trails.find(tr=>tr.id===activeTrail)?.landmarks.includes(cardId))content+=trailButton();
  if(modalType==='help'){title=t('help');cap=t('scene');content='<p>'+t(touchControls.matches?'touchHelp':'guideHelp')+'</p><p>'+t('tip')+'</p>'+actionButton('explore','compass',t('dismiss'))}
  if(modalType==='author'){title='Danny Phan';cap=t('author')+' · Nếp Giấy';content=authorNote(lang)}
  if(modalType==='credits'){title=t('credits');cap='Nếp Giấy';content='<p>'+t('paperNote')+'</p><div class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Shikhar · papercraft ↗</a><a href="https://fonts.google.com" target="_blank" rel="noopener">Playfair Display · Source Sans 3 ↗</a></div>'}
@@ -326,6 +340,7 @@ function act(action:string){
  case 'close':hideDialog();break;
  case 'read':openFact(target??selected);break;case 'near-read':if(arrivalId)openFact(arrivalId);break;
  case 'directions':if(modalType)hideDialog();pin(selected);$('#scene').focus();break;
+ case 'next-stop':{const id=nextTrailStop();if(id){hideDialog();pin(id);$('#scene').focus();}break;}
  case 'follow':cancelFootPath();if(!target)pin(selected);refreshRoute();auto=guide.length>0;renderAction();$('#scene').focus();break;
  case 'stop':endRide();auto=false;renderAction();break;
  case 'large-print':
@@ -353,7 +368,7 @@ document.addEventListener('click',e=>{
  const el=(e.target as Element).closest<HTMLElement>('button,[data-pick],a');if(!el)return;sound.unlock();
  if(el.dataset.light&&Object.hasOwn(lightsText,el.dataset.light)){lightMode=el.dataset.light as LightMode;save('daylight',lightMode);updateLight(performance.now());renderModal();return}
  if(el.dataset.lang){changeLang(el.dataset.lang as Lang);return}
- if(el.hasAttribute('data-trail')){activeTrail=el.dataset.trail!;renderModal();return}
+ if(el.hasAttribute('data-trail')){activeTrail=el.dataset.trail!;save('trail',activeTrail);renderModal();return}
  if(el.dataset.modalPick||el.dataset.pick){
   const id=(el.dataset.modalPick??el.dataset.pick)!;
   if(modalType==='passport'&&stamps.has(id)){openFact(id,true);return}

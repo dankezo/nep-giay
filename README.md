@@ -47,7 +47,7 @@ Look down on Hàng Đào. Fine aggregate catches the sun on the asphalt, a narro
 
 [See the lake, shop roofs and railway before and after the lighting pass.](docs/media/lighting-study.jpg)
 
-- **Streets.** A* routes over a pinned OpenStreetMap walking graph. Each edge keeps its measured length in metres while artists can reshape its display geometry. This gives the cathedral room for a forecourt and keeps the directions meaningful. [Map pipeline](docs/WORLD.md)
+- **Streets.** Seven walkable districts loop out from Sword Lake. A* follows the same streets shown on both maps. HUD distances use metres within the diorama. [Level design and map data](docs/WORLD.md)
 - **Rendering.** Three.js draws folded façades, inked roof tiles and paper foliage. A small painted mask along each shoreline and moving broken strokes suggest reflected light on the lakes. Landmarks unfold ahead of the surrounding street as the player approaches their footprint or entrance. [Style contract](docs/STYLE_PACK_SPEC.md)
 - **Content.** Each stop has coordinates, a Vietnamese–English card, historical notes and sources. The passport is stored locally with an in-memory fallback. [Landmark data](data/facts) · [Add a landmark](prompts/ADD_LANDMARK.md)
 

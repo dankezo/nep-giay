@@ -22,9 +22,10 @@ export function jadeIsland(c:Crossing){
  m.box(center.x,.265,center.z,3.56*growth,.054,2.87*growth,'#c2b18b',skin.brick,0,c.angle);
  for(let i=0;i<72;i++){
   const a=i*2*Math.PI/72,rx=2.38+.06*Math.sin(a*5),rz=2.03+.05*Math.cos(a*3);
-  const p={x:center.x+Math.cos(a)*rx*growth,z:center.z+Math.sin(a)*rz*growth};
+  const u=Math.cos(a)*rx*growth,v=Math.sin(a)*rz*growth;
+  const p={x:center.x+dx*u-dz*v,z:center.z+dz*u+dx*v};
   m.box(p.x,.16,p.z,.23+rand()*.07,.11+rand()*.06,.18,['#7f8171','#a39a83','#8f9077'][i%3],skin.brick,0,-a);
-  if(p.x>gate.x-.54&&Math.abs(p.z-gate.z)<.76)continue;
+  if((p.x-gate.x)*dx+(p.z-gate.z)*dz>-.54&&Math.abs(v)<.76)continue;
   if(i%3===0){m.cyl(p.x-.05,.30,p.z,.11,.19,.22,['#627842','#7d8d46','#819849'][i%3],9,1.16);
    for(let j=0;j<4;j++)m.leaf(p.x+.11*Math.cos(j*1.5),.26,p.z+.12*Math.sin(j*1.5),.12,.25,'#79904f',j*1.57,.35);}
  }

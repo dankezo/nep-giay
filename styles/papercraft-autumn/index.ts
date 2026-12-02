@@ -15,7 +15,7 @@ import type {Daylight} from '../../render/contract';
 import lights from './tokens/lights.json';
 import lensSettings from './tokens/lens.json';
 import manifest from './style.json';
-import {Card,ink,tree,printAtlas} from './paper';
+import {Card,ink,skin,tree,printAtlas} from './paper';
 import {shadeRecesses} from './recess-light';
 import {streetHouse} from './townhouses';
 import {townhouse} from '../../render/house-frontages';
@@ -26,6 +26,7 @@ import {jadeAxis,onParcel} from '../../render/site-layout';
 import {bridgeLevel} from './heritage-ground';
 import {createStreetLife} from './street-life';
 import {gardenPatch} from './gardens';
+import {precinctProp,precinctPropKeys} from './precinct-props';
 import {animateMealHand} from './meal-hand';
 import {pavementCart} from './pavement-carts';
 import {shopSigns,flap} from './shop-signs';
@@ -125,7 +126,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
   m.onBeforeCompile=function(shader,r){before.call(this,shader,r);shader.fragmentShader=shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',stablePCF);};
   m.customProgramCacheKey=()=>key+'-stable-sun';
  }
- const signs=shopSigns();scene.add(signs.group);
+ const signs=shopSigns(world.directions??[]);scene.add(signs.group);
  const prefabs=new Map<string,T.BufferGeometry>();
  const load=(key:string,card:Card)=>{
   const geometry=card.geometry();
@@ -135,6 +136,14 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  for(const i of [0,2,3])load('stall'+i,kiosk(i));
  load('stall1',pavementCart('xoi'));load('stall4',pavementCart('banh-mi'));load('sanitation',pavementCart('sanitation'));
  for(let i=0;i<9;i++)load('garden'+i,gardenPatch(i));
+ for(const [i] of (world.directions??[]).entries()){
+  const post=new Card();post.box(-.43,.71,0,.09,1.43,.09,'#536354',skin.wood);
+  post.box(0,1.28,0,1.13,.32,.072,'#38564e',skin.wood);
+  post.beam([.55,1.427,0],[.68,1.28,0],.043,'#dabd86');
+  post.beam([.68,1.28,0],[.55,1.134,0],.043,'#dabd86');
+  load('guidepost-'+i,post);
+ }
+ for(const key of precinctPropKeys)load(key,precinctProp(key));
  for(let i=0;i<3;i++)load('silk'+i,silkStall(i));
  for(let i=0;i<10;i++)load('tree'+i,tree(i));
  for(let i=0;i<6;i++)load('person'+i,figure(i));
@@ -241,11 +250,11 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const d=new T.Object3D(),instances=new Map<string,T.InstancedMesh>();let wires:T.Mesh|undefined;
  type Cover={mesh:T.InstancedMesh;index:number;p:Point;radius:number;height:number;fade:number};
  let covers:Cover[]=[];
- type Fold={mesh:T.InstancedMesh;index:number;x:number;z:number;angle:number;scale:number;id:string;opening:number;goal:number};
+ type Fold={mesh:T.InstancedMesh;index:number;x:number;y:number;z:number;angle:number;scale:number;id:string;opening:number;goal:number};
  const opens=new Map<string,number>();let folds:Fold[]=[];
  const foldPose=(f:Fold,t:number)=>{
    const ease=t===1?1:flap(t*.94);
-   d.position.set(f.x,.072,f.z);d.rotation.set(0,f.angle,0);
+   d.position.set(f.x,f.y,f.z);d.rotation.set(0,f.angle,0);
    d.scale.set(f.scale*(t===0?.0001:1),f.scale*Math.max(.001,ease),f.scale*(t===0?.0001:1+.025*Math.sin(t*Math.PI)));
    if(!f.id.startsWith('house'))d.rotateX(.065*(1-ease));const hinge=f.mesh.geometry.getAttribute('flapOpen');if(hinge){hinge.setX(f.index,t===1?1:flap(Math.max(0,t*.94-.14)));hinge.needsUpdate=true;}d.updateMatrix();f.mesh.setMatrixAt(f.index,d.matrix);f.mesh.instanceMatrix.needsUpdate=true;
  };
@@ -271,7 +280,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
         const id=key+':'+p.x.toFixed(3)+':'+p.z.toFixed(3);
         if(!opts.reducedMotion&&(key.startsWith('house')||key.startsWith('tree'))){
          const radius=dist(center,p),opening=opens.get(id)??(dist(spawn,p)<14||radius<8?1:0);
-         const f={id,mesh,index:i,x:p.x,z:p.z,angle:p.rot,scale:p.size,opening,goal:opening};
+         const f={id,mesh,index:i,x:p.x,y:p.y??.068,z:p.z,angle:p.rot,scale:p.size,opening,goal:opening};
          folds.push(f);foldPose(f,opening);
         }
        }
@@ -281,10 +290,9 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
    if(!wires){wires=new T.Mesh(value.wires,material);scene.add(wires);}
  }
  const cyclist=new T.Group(),cycle=new T.Mesh(prefabs.get('bike')!,material),rider=new T.Mesh(prefabs.get('person1')!,material);rider.position.set(-.06,.14,0);rider.scale.setScalar(.75);cyclist.add(cycle,rider);cycle.castShadow=true;rider.castShadow=true;scene.add(cyclist);
- const cyclistNodes=world.nodes.filter(n=>dist(n,spawn)<12),byId=new Map(world.nodes.map(n=>[n.id,n]));
- const nearbySet=new Set(cyclistNodes.map(n=>n.id));const cycleEdges=world.edges.filter(e=>nearbySet.has(e.a)&&nearbySet.has(e.b)).map(e=>[byId.get(e.a)!,byId.get(e.b)!]).sort((a,b)=>dist(b[0],b[1])-dist(a[0],a[1]));
- const cycleEdge=cycleEdges.find(([a,b])=>dist(a,b)>1.5);
- const cycleTrack=cycleEdge?neighbourhoodLoop(cycleEdge,.40):undefined;
+ const cycleEdge=opts.surface.segments.filter(s=>s.carriageway&&!s.bridge&&dist(s.a,s.b)>3.5)
+  .sort((a,b)=>Math.min(dist(spawn,a.a),dist(spawn,a.b))-Math.min(dist(spawn,b.a),dist(spawn,b.b)))[0];
+ const cycleTrack=cycleEdge?neighbourhoodLoop([cycleEdge.a,cycleEdge.b],.40):undefined;
  const leafModel=new Card();
  leafModel.leaf(0,0,0,.112,.19,'#bd8436');const leaves=new T.InstancedMesh(leafModel.geometry(),material,72);
  leaves.frustumCulled=false;scene.add(leaves);const emitters:{x:number;z:number;size:number;seed:number}[]=[];
@@ -298,7 +306,8 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
   }
   for(const s of spans){const dx=s.b.x-s.a.x,dz=s.b.z-s.a.z,L=Math.hypot(dx,dz),t=((p.x-s.a.x)*dx+(p.z-s.a.z)*dz)/(L*L);
    if(t>=-.002&&t<=1.002&&Math.abs((p.x-s.a.x)*dz-(p.z-s.a.z)*dx)/L<.8){
-    const ramp=s.a.id==='14358375413'?t*L:s.b.id==='14358375413'?(1-t)*L:5;
+    const abutment=(id:string)=>id==='west-ramp'||id==='landing';
+    const ramp=abutment(s.a.id)?t*L:abutment(s.b.id)?(1-t)*L:5;
     return .078+Math.min(1,Math.max(0,ramp/2.6))*1.08;
    }}
   const shore=world.sites?.find(l=>l.kind==='shore'&&onParcel(l,p,.1,true));return shore?.kind==='shore'?.248:.078;
@@ -377,7 +386,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
   }
   let desired=width/height<.85&&dist(current,spawn)<10?.74:.546;
   if(subject&&subject.id!=='thap-rua'&&subject.kind!=='bridge'){
-    desired=subject.id==='ngoc-son'?1.18:subject.kind==='street'?.23:subject.angle+(subject.id==='chua-mot-cot'?.78:.28);
+    desired=subject.id==='ngoc-son'?1.18:subject.kind==='street'?subject.angle+.38:subject.angle+(subject.id==='chua-mot-cot'?.78:.28);
 
   }
   const facade=!!subject&&['court','shore','gate'].includes(subject.kind);
@@ -398,7 +407,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  function updateCamera(snap=false,dt=1/60) {
     const inFlight=rideMode==='ufo',k=snap||inFlight?1:1-Math.exp(-8.7*dt);current.x+=(want.x-current.x)*k;current.z+=(want.z-current.z)*k;
     const immersive=lowView();
-    const subject=immersive||inFlight?undefined:aim(dt,snap),focus=subject?.id!=='thap-rua'&&subject?.kind!=='bridge'&&subject?.kind!=='street'?subject:undefined;
+    const subject=immersive||inFlight?undefined:aim(dt,snap),focus=world.layoutVersion?subject:subject?.id!=='thap-rua'&&subject?.kind!=='bridge'&&subject?.kind!=='street'?subject:undefined;
     const ratio=width/height,near=Math.max(0,1-dist(current,spawn)/14);
     // Frame the tower island and the lakeside walker together on a tall phone.
     const lakePan=phone&&ratio<.85?near*.85:0;

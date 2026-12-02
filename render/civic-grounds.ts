@@ -10,6 +10,13 @@ export function groundPoint(g:Grounds,u:number,v:number){
 export function civicGrounds(world:World){
  const saved=cache.get(world);if(saved)return saved;
  const grounds:Grounds[]=[];
+ if(world.layoutVersion){
+  for(const [id,key] of [['ba-dinh','ba-dinh'],['hoang-thanh','ky-dai']] as const){
+   const space=world.openSpaces?.find(s=>s.id===key);
+   if(space?.points.length===4)grounds.push({id,corners:space.points as Grounds['corners'],axis:.5});
+  }
+  cache.set(world,grounds);return grounds;
+ }
  const [sw,se,ne,nw]=['98047390','13089508833','98047219','10161188214'].map(id=>world.nodes.find(n=>n.id===id));
  const mausoleum=world.sites?.find(s=>s.id==='ba-dinh');
  if(sw&&se&&ne&&nw&&mausoleum){
@@ -29,6 +36,7 @@ export function civicGrounds(world:World){
 // The planted grounds behind the monuments belong to the same civic blocks.
 const estates=new WeakMap<World,Grounds[]>();
 export function civicEstates(world:World){
+ if(world.layoutVersion)return civicGrounds(world);
  const cached=estates.get(world);if(cached)return cached;
  const result=civicGrounds(world).map(g=>{
   const [w,e,s,n]=g.id==='ba-dinh'?[-1.1,1.1,-.07,1.06]:[-.74,1.74,-.05,1.25];

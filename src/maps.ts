@@ -33,7 +33,8 @@ function waterPaths(world:World){
 }
 export function mapPicture(world:World,player:Point,selected:string,visited:Set<string>,facts:Map<string,Fact>,lang:Lang,small=false,guide:Point[]=[],surface?:StreetSurface){
  const landmarks=world.landmarks;
- const xs=landmarks.map(p=>p.x),zs=landmarks.map(p=>p.z);
+ const extent=small?[]:[...world.nodes,...landmarks];
+ const xs=extent.map(p=>p.x),zs=extent.map(p=>p.z);
  const minX=small?player.x-11:Math.min(...xs,player.x)-8,maxX=small?player.x+11:Math.max(...xs,player.x)+8;
  const minZ=small?player.z-8:Math.min(...zs,player.z)-8,maxZ=small?player.z+8:Math.max(...zs,player.z)+8;
  const width=small?150:640,height=small?104:430,sc=Math.min(width/(maxX-minX),height/(maxZ-minZ));

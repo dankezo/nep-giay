@@ -1,8 +1,10 @@
 import {gaitRate,initialGait,plantedFoot} from '../render/gait';
+import {civicGrounds} from '../render/civic-grounds';
 import type {RideMode,Point,StyleInstance,World,MountOpts} from '../render/contract';
 export function mapView(el:HTMLElement,w:World,o:MountOpts,blue:boolean):StyleInstance{
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');el.append(canvas);
  const ctx=canvas.getContext('2d')!,nodes=new Map(w.nodes.map(n=>[n.id,n]));
+ const greens=civicGrounds(w);
  let width=1,height=1,dpr=1,zoom=1,hero:Point={...nodes.get(w.spawn)!},center={...hero},guide:Point[]=[],heading=0;
  let timeOfDay='afternoon',shade=0,previous=0,viewFactor=1,ride:RideMode=null,flight=0;
  const marks=new Map<string,string>();let frame=0;
@@ -14,7 +16,12 @@ export function mapView(el:HTMLElement,w:World,o:MountOpts,blue:boolean):StyleIn
   frame=0;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=blue?'#143d4b':'#dfdfcf';ctx.fillRect(0,0,width,height);
   if(blue){ctx.strokeStyle='#24515e';ctx.lineWidth=.65;const s=scale()*4;ctx.beginPath();for(let i=X(0)%s;i<width;i+=s){ctx.moveTo(i,0);ctx.lineTo(i,height)}for(let i=Z(0)%s;i<height;i+=s){ctx.moveTo(0,i);ctx.lineTo(width,i)}ctx.stroke()}
   for(const wat of w.waters){way(wat.points);ctx.closePath();for(const hole of wat.holes??[]){hole.forEach((q,i)=>{if(i)ctx.lineTo(X(q.x),Z(q.z));else ctx.moveTo(X(q.x),Z(q.z));});ctx.closePath();}ctx.fillStyle=blue?'#285e69':'#9cb9b4';ctx.fill('evenodd');ctx.strokeStyle=blue?'#8bc8bb':'#91a39c';ctx.lineWidth=2;ctx.stroke()}
-  ctx.strokeStyle=blue?'#729490':'#e6cfad';ctx.lineCap='round';for(const s of o.surface.segments){ctx.beginPath();ctx.moveTo(X(s.a.x),Z(s.a.z));ctx.lineTo(X(s.b.x),Z(s.b.z));ctx.lineWidth=Math.max(1.6,2*s.radius*scale());ctx.stroke()}
+  for(const green of greens){way(green.corners);ctx.closePath();ctx.fillStyle=blue?'#315958':'#b6c495';ctx.fill();}
+  ctx.lineCap='round';for(const s of o.surface.segments){
+   ctx.strokeStyle=s.crossing==='jade'?(blue?'#cb8063':'#b56a50'):s.crossing==='iron'?(blue?'#9caeaa':'#88837d'):blue?'#729490':'#e6cfad';
+   way([s.a,s.b]);ctx.lineWidth=Math.max(1.6,2*s.radius*scale());ctx.stroke();
+  }
+  ctx.strokeStyle=blue?'#729490':'#e6cfad';
   for(const lane of o.surface.alleys){way([lane.a,lane.b]);ctx.lineWidth=Math.max(1,2*lane.radius*scale());ctx.stroke()}
   ctx.fillStyle=blue?'#729490':'#e6cfad';for(const c of o.surface.courtyards){ctx.save();ctx.translate(X(c.center.x),Z(c.center.z));ctx.rotate(-(c.angle??0));ctx.fillRect(-c.halfWidth*scale(),-c.halfDepth*scale(),2*c.halfWidth*scale(),2*c.halfDepth*scale());ctx.restore()}
   if(blue){
