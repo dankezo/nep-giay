@@ -20,7 +20,7 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
  const groundPaper=tiledMaterial(2,1),waterTime={value:0},waterNight={value:0};
  function add(g:T.BufferGeometry,mat:T.Material=material){const m=new T.Mesh(g,mat);m.receiveShadow=true;group.add(m);}
  const groundGeo=ground.geometry(),gpos=groundGeo.attributes.position;for(let i=0;i<gpos.count;i++)groundGeo.attributes.uv.setXY(i,gpos.getX(i)/3.7,gpos.getZ(i)/3.7);add(groundGeo,groundPaper);
- const polygons=world.waters.map(w=>w.points).filter(p=>p.length>=3);
+
 
  for(const water of world.waters){const points=water.points;
    const shape=new T.Shape(points.map(p=>new T.Vector2(p.x,-p.z)));for(const hole of water.holes??[])shape.holes.push(new T.Path(hole.map(p=>new T.Vector2(p.x,-p.z))));const geo=new T.ShapeGeometry(shape);
@@ -159,11 +159,15 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
  add(litter.geometry());
  const waterMarks=new Card(),random=rng(1992);
 
- for(const poly of polygons){const lx=Math.min(...poly.map(p=>p.x)),hx=Math.max(...poly.map(p=>p.x)),lz=Math.min(...poly.map(p=>p.z)),hz=Math.max(...poly.map(p=>p.z));
+ for(const water of world.waters){
+   const poly=water.points;
+   if(poly.length<3)continue;
+   const [longInk,shortInk,crestInk]=water.id==='hoan-kiem' ? ['#608b77','#487765','#6a9480'] : ['#699a82','#4b876f','#74a28a'];
+   const lx=Math.min(...poly.map(p=>p.x)),hx=Math.max(...poly.map(p=>p.x)),lz=Math.min(...poly.map(p=>p.z)),hz=Math.max(...poly.map(p=>p.z));
    const area=(hx-lx)*(hz-lz),count=Math.min(1900,Math.ceil(area*.19));
    for(let i=0;i<count;i++){const p={x:lx+random()*(hx-lx),z:lz+random()*(hz-lz)};if(!inside(p,poly)||!street.isWater(p))continue;
-    const len=.13+random()**2*.74;waterMarks.box(p.x,.068,p.z,len,.008,.012+random()*.016,random()>.29?'#699a82':'#4b876f',0,0,-.4);
-    if(i%6===0)waterMarks.box(p.x+.19,.068,p.z+.07,len*.55,.006,.015,'#74a28a',0,0,-.4);
+    const len=.13+random()**2*.74;waterMarks.box(p.x,.068,p.z,len,.008,.012+random()*.016,random()>.29?longInk:shortInk,0,0,-.4);
+    if(i%6===0)waterMarks.box(p.x+.19,.068,p.z+.07,len*.55,.006,.015,crestInk,0,0,-.4);
    }}
  add(waterMarks.geometry());
  const populate=streetLots(world,street);
