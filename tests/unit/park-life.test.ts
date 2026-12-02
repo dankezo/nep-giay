@@ -28,7 +28,8 @@ it('reserves the garden scenes around their furniture, pets and seated visitors'
 it('keeps riders on dry roads and carries position and heading through turns and loop joins',()=>{
  const pose=new Object3D(),routes=scooterItineraries(surface);
  expect(routes.length).toBeGreaterThan(5);
- const roads=surface.segments.filter(s=>s.name&&!s.bridge&&!s.promenade);
+ const surveyed=new Set(world.edges.filter(e=>e.surface==='road'&&!e.crossing).map(e=>e.a+'/'+e.b));
+ const roads=surface.segments.filter(s=>surveyed.has(s.a.id+'/'+s.b.id)&&!s.bridge&&!s.promenade);
  for(const route of routes){
   let worstStep=0,largestTurn=0,offRoad=0;
   const steps=Math.ceil(route.length/.10),sample=route.length/steps;

@@ -40,7 +40,7 @@ export function neighbourhoodLoop(nodes:readonly Point[],width=.55){
 }
 export function scooterItineraries(surface:StreetSurface){
  const probe=new T.Object3D();
- const streets=surface.segments.filter(e=>e.name&&!e.bridge&&!e.promenade&&length(e.a,e.b)>.6);
+ const streets=surface.segments.filter(e=>e.carriageway&&!e.bridge&&length(e.a,e.b)>.6);
  const byNode=new Map<string,Road[]>();for(const e of streets)for(const p of [e.a,e.b]){
   const items=byNode.get(p.id)??[];items.push(e);byNode.set(p.id,items);
  }

@@ -1,4 +1,5 @@
 import type {Point,StreetSurface,World,GardenScene} from './contract';
+import {civicGrounds,civicEstates,groundPoint,inCivicGround} from './civic-grounds';
 import {onParcel} from './site-layout';
 
 type Lot=StreetSurface['placements'][number];
@@ -13,7 +14,7 @@ function hitsLine(p:Point,a:Point,b:Point,width:number){
 }
 export function clearsWays(surface:StreetSurface,p:Point,pad:number,includeSidewalk=false){
  for(const s of surface.segments){
-  const edge=includeSidewalk||s.bridge?s.radius:s.radius-(s.promenade||!s.name? .65:s.sidewalkWidth);
+  const edge=includeSidewalk||s.bridge?s.radius:s.radius-(!s.carriageway? .65:s.sidewalkWidth);
   if(hitsLine(p,s.a,s.b,edge+pad))return false;
  }
  return !surface.alleys.some(s=>hitsLine(p,s.a,s.b,s.radius+pad));
@@ -21,7 +22,7 @@ export function clearsWays(surface:StreetSurface,p:Point,pad:number,includeSidew
 export const rootRadius=(size:number)=>size*.30+.08;
 function offCarriageway(surface:StreetSurface,l:Lot){
  const thickness=l.key==='bench'?.49:l.key.startsWith('stall')?.63:l.key==='cart'?.67:l.key==='lamp'?.16:.22;
- return !surface.segments.some(s=>s.name&&!s.promenade&&!s.bridge&&hitsLine(l,s.a,s.b,s.radius-s.sidewalkWidth+thickness*l.size));
+ return !surface.segments.some(s=>s.carriageway&&!s.bridge&&hitsLine(l,s.a,s.b,s.radius-s.sidewalkWidth+thickness*l.size));
 }
 function lotRadius(l:Lot){
  if(l.key.startsWith('tree'))return rootRadius(l.size);
@@ -33,11 +34,11 @@ function lotRadius(l:Lot){
 export function plantTrees(world:World,surface:StreetSurface,lots:Lot[]){
  const furnishings=lots.filter(p=>!p.key.startsWith('tree')&&offCarriageway(surface,p));
  const fixed=furnishings.filter(p=>!p.key.startsWith('garden'));
- const planted:Lot[]=[];
+ const planted:Lot[]=[],grounds=civicGrounds(world);
  for(const original of lots.filter(l=>l.key.startsWith('tree'))){
   const root=rootRadius(original.size);
   const island=world.sites?.find(s=>s.id==='ngoc-son'&&distance(s,original)<2.6);
-  const fits=(p:Point)=>clearsWays(surface,p,root)&&(!surface.isWater(p)||!!island&&distance(island,p)<2.55)
+  const fits=(p:Point)=>!grounds.some(g=>inCivicGround(g,p,root))&&clearsWays(surface,p,root)&&(!surface.isWater(p)||!!island&&distance(island,p)<2.55)
    &&!world.sites?.some(s=>s!==island&&onParcel(s,p,root,true))
    &&!fixed.some(l=>distance(l,p)<root+lotRadius(l))&&!planted.some(l=>distance(l,p)<root+rootRadius(l.size)+.5);
   let point:Point|undefined=fits(original)?original:undefined;
@@ -46,6 +47,13 @@ export function plantTrees(world:World,surface:StreetSurface,lots:Lot[]){
     if(fits(q)){point=q;break;}}
   }
   if(point)planted.push({...original,...point});
+ }
+ const citadel=grounds.find(g=>g.id==='hoang-thanh');
+ if(citadel)for(const u of [.14,.86])for(const [i,v] of [.24,.38,.52,.66,.80].entries()){
+  const p=groundPoint(citadel,u,v),size=1.1+.06*(i%2),root=rootRadius(size);
+  if(!clearsWays(surface,p,root+.12,true)||world.sites?.some(s=>onParcel(s,p,root+.30,true))||
+   fixed.some(l=>distance(l,p)<root+lotRadius(l))||planted.some(l=>distance(l,p)<2.45))continue;
+  planted.push({...p,key:'tree3',size,rot:i*1.37+u});
  }
  return [...furnishings,...planted];
 }
@@ -56,6 +64,7 @@ const programme=[
 ] as const;
 const room={chess:1.13,flowers:1.04,pets:1.26,reading:1.0,picnic:1.38};
 export function planGreenSpaces(world:World,surface:StreetSurface){
+ const grounds=civicEstates(world);
  const scenes:GardenScene[]=[],trees=surface.placements.filter(p=>p.key.startsWith('tree'));
  const solid=surface.placements.filter(p=>!p.key.startsWith('garden')),candidates:Point[]=[];
  for(const tree of trees)for(const offset of [2.65,3.65])for(let i=0;i<12;i++){
@@ -67,7 +76,7 @@ export function planGreenSpaces(world:World,surface:StreetSurface){
   const radius=room[kind],inShade=kind==='reading'||kind==='picnic';
   const nearest=candidates.filter(p=>distance(p,site)<38).sort((a,b)=>distance(a,site)-distance(b,site));
   for(const p of nearest){
-   if(surface.contains(p)||scenes.some(q=>distance(q,p)<radius+q.radius+2.2)||!clearsWays(surface,p,radius+.16,true))continue;
+   if(grounds.some(g=>inCivicGround(g,p,radius))||surface.contains(p)||scenes.some(q=>distance(q,p)<radius+q.radius+2.2)||!clearsWays(surface,p,radius+.16,true))continue;
    if(world.sites?.some(s=>onParcel(s,p,radius+.3,true))||solid.some(q=>distance(q,p)<lotRadius(q)+radius+.15))continue;
    if(inShade&&!trees.some(q=>distance(q,p)<4.3))continue;
    if(surface.isWater(p)||Array.from({length:8},(_,i)=>i*Math.PI/4).some(a=>surface.isWater({x:p.x+radius*Math.cos(a),z:p.z+radius*Math.sin(a)})))continue;

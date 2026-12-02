@@ -1,3 +1,4 @@
+import {civicGrounds,civicEstates,inCivicGround,groundPoint} from '../render/civic-grounds';
 import {planGreenSpaces,rootRadius} from '../render/green-spaces';
 import type {GardenScene} from '../render/contract';
 import {districtPlacements,type Placement} from '../render/settlement';
@@ -12,7 +13,7 @@ export const promenadeFittings=[
  {key:'tree1',x:-.74,z:9.54,angle:-.6,scale:1.48,radius:.23},
  {key:'tree2',x:-10.35,z:8.05,angle:.2,scale:1.46,radius:.23},
 ] as const;
-export type WalkSegment = {a:NodePoint; b:NodePoint; radius:number; sidewalkWidth:number; promenade:boolean; bridge:boolean; crossing?:string; name?:string; meters:number};
+export type WalkSegment = {a:NodePoint; b:NodePoint; radius:number; sidewalkWidth:number; carriageway:boolean; promenade:boolean; bridge:boolean; crossing?:string; name?:string; meters:number};
 export type StreetProjection = {segment:WalkSegment; point:Point; t:number; distance:number};
 
 type Box = {left:number; right:number; top:number; bottom:number};
@@ -22,6 +23,7 @@ const GRID_SIZE = 8;
 // Half widths include the pavements in the west-bank streets. The short
 // approach on Nhà Thờ reads as a shop street ending at a pedestrian square.
 const oldTownWidths:Record<string,number>={
+ 'Đường Hùng Vương':2.65,'Đường Độc Lập':2.3,'Đường Điện Biên Phủ':2.24,'Đường Hoàng Diệu':2.13,'Phố Hoàng Văn Thụ':1.93,'Phố Chùa Một Cột':1.52,
  'Phố Nhà Thờ':1.54,'Phố Nhà Chung':1.72,'Phố Lý Quốc Sư':1.55,'Phố Ấu Triệu':1.30,'Phố Hàng Trống':1.80,
  'Phố Cầu Đông':1.48,'Phố Hàng Khoai':1.66,'Phố Nguyễn Thiện Thuật':1.46,'Phố Đồng Xuân':1.95
 };
@@ -94,7 +96,8 @@ export class WalkSurface {
       if(!a||!b||length(a,b)<EPS)continue;
       const localWidth=edge.crossing==='access'?.32:oldTownWidths[edge.name??''];
       const promenade=hasPromenade && !localWidth && (project(spawn,a,b).distance<8 || [a,b].every(p=>this.lakes.some(l=>boxesOverlap(bounds(p,p,2),l.bounds)&&this.bank(p,l).distance<1.3)));
-      const segment={a,b,crossing:edge.crossing,radius:localWidth??(edge.name==='Cầu Thê Húc'?.40:edge.name==='Cầu Long Biên'?.52:promenade?2.85:edge.name?2.75:1.75),sidewalkWidth:localWidth?localWidth*.30:edge.name?.90:.76,promenade,name:edge.name,meters:edge.meters,bridge:/^(cầu\s|bridge\s)|\sbridge$/iu.test(edge.name??'')};
+      const carriageway=edge.crossing!=='access'&&!promenade&&(edge.surface?edge.surface==='road':!!edge.name);
+      const segment={a,b,carriageway,crossing:edge.crossing,radius:localWidth??(edge.name==='Cầu Thê Húc'?.40:edge.name==='Cầu Long Biên'?.52:promenade?2.85:edge.name?2.75:1.75),sidewalkWidth:localWidth?localWidth*.30:edge.name?.90:.76,promenade,name:edge.name,meters:edge.meters,bridge:/^(cầu\s|bridge\s)|\sbridge$/iu.test(edge.name??'')};
       this.segments.push(segment);
       if(world.sites&&!segment.bridge){
         const edge=bounds(a,b,segment.radius+4.5);
@@ -157,6 +160,18 @@ export class WalkSurface {
       const walk={center:{x:front.x+towardX*best/2,z:front.z+towardZ*best/2},angle:Math.atan2(towardX,towardZ),halfWidth:Math.min(1.16,site.halfWidth*.48),halfDepth:best/2+.1};
       this.entranceWalks.push(walk);this.courtyards.push(walk);
     }
+    for(const g of civicGrounds(world)){
+      const walk=(u:number,v:number,U:number,V:number,halfWidth:number)=>{
+        const a=groundPoint(g,u,v),b=groundPoint(g,U,V);
+        this.courtyards.push({center:mix(a,b,.5),halfWidth,halfDepth:length(a,b)/2,angle:Math.atan2(b.x-a.x,b.z-a.z)});
+      };
+      if(g.id==='ba-dinh'){
+        const flag=groundPoint(g,.30,g.axis);this.monuments.push({...flag,radius:.26});
+        walk(0,g.axis,1,g.axis,.68);
+        for(const u of [.11,.88])walk(u,.054,u,.947,.36);
+        for(const v of [.054,.947])walk(0,v,1,v,.28);
+      }else walk(.5,.14,.5,.88,.96);
+    }
     if(world.landmarks.length)this.planResidentialLanes(world);
     if(world.sites){
       this.placements=districtPlacements(world,this);
@@ -179,7 +194,8 @@ export class WalkSurface {
   }
   private planResidentialLanes(world:World){
     const gates=world.landmarks.flatMap(l=>[l,world.nodes.find(n=>n.id===l.arrival)??l]);
-    const reserved=(p:Point,space:number)=>gates.some(g=>length(g,p)<8+space)||this.lakes.some(l=>boxesOverlap(bounds(p,p,space+.12),l.bounds)&&(inLake(p,l)||this.bank(p,l).distance<space+.12));
+    const grounds=civicEstates(world);
+    const reserved=(p:Point,space:number)=>grounds.some(g=>inCivicGround(g,p,space+1))||gates.some(g=>length(g,p)<8+space)||this.lakes.some(l=>boxesOverlap(bounds(p,p,space+.12),l.bounds)&&(inLake(p,l)||this.bank(p,l).distance<space+.12));
     const streetClear=(p:Point,buffer:number,skip?:WalkSegment)=>this.segments.every(s=>s===skip||
       !boxesOverlap(bounds(p,p,buffer),bounds(s.a,s.b,s.radius))||project(p,s.a,s.b).distance>s.radius+buffer);
     let seq=0;
@@ -303,7 +319,7 @@ export class WalkSurface {
       if(s.crossing==='access')continue;
       const d=project(p,s.a,s.b).distance;
       if(d>=s.radius)continue;
-      if(s.bridge||s.promenade||!s.name||d<s.radius-s.sidewalkWidth+.035)return false;
+      if(s.bridge||!s.carriageway||d<s.radius-s.sidewalkWidth+.035)return false;
       sidewalk=true;
     }
     return sidewalk&&!this.localAlleys(p).some(l=>project(p,l.a,l.b).distance<l.radius+.13);

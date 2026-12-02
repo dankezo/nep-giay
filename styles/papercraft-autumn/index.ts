@@ -16,6 +16,7 @@ import lights from './tokens/lights.json';
 import lensSettings from './tokens/lens.json';
 import manifest from './style.json';
 import {Card,ink,tree,printAtlas} from './paper';
+import {shadeRecesses} from './recess-light';
 import {streetHouse} from './townhouses';
 import {townhouse} from '../../render/house-frontages';
 import {landmark,figure,bicycle,prop,createWalker,streetCustomer} from './pieces';
@@ -92,6 +93,8 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const spawn=world.nodes.find(n=>n.id===world.spawn)??world.nodes[0];
  // A painted horizon softens the visible edge of the diorama in the two low views.
  const horizons={morning:new T.Color('#e3eeef'),afternoon:new T.Color('#edece4'),night:new T.Color('#687792')};
+ const fogTones={morning:new T.Color('#d2e1e8'),afternoon:new T.Color('#dde4e4'),night:horizons.night};
+ const fromFog=fogTones.afternoon.clone(),fogTint=fromFog.clone();
  const horizon=horizons.afternoon.clone(),fromHorizon=horizon.clone();
  renderer.setClearColor(horizon);
  // Keep the same material programs for all views. Enabling fog on the first
@@ -124,7 +127,11 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  }
  const signs=shopSigns();scene.add(signs.group);
  const prefabs=new Map<string,T.BufferGeometry>();
- const load=(key:string,card:Card)=>prefabs.set(key,card.geometry());
+ const load=(key:string,card:Card)=>{
+  const geometry=card.geometry();
+  if(key.startsWith('house'))shadeRecesses(geometry);
+  prefabs.set(key,geometry);
+ };
  for(const i of [0,2,3])load('stall'+i,kiosk(i));
  load('stall1',pavementCart('xoi'));load('stall4',pavementCart('banh-mi'));load('sanitation',pavementCart('sanitation'));
  for(let i=0;i<9;i++)load('garden'+i,gardenPatch(i));
@@ -140,7 +147,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const seasons=seasonalLife(world,opts.surface,material,()=>opts.onSound?.('horn'));scene.add(seasons.group);
  let lightPhase:Daylight='afternoon';
  const lightPresets={
-   morning:['#d8e6f4','#d1d2c7','#fffdf7',1.50,2.86,14,11,-7],
+   morning:['#d8e6f4','#c2cad0','#fffdf7',1.23,3.289,14,11,-7],
    afternoon:[lights.sky,lights.bounce,lights.key,lights.fill,lights.strength,...lights.offset],
    night:['#a7bde3','#8d7189','#c9ddff',.99,.88,-6,15,-7]
  } as const;
@@ -150,7 +157,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const endSky=new T.Color(),endBounce=new T.Color(),endKey=new T.Color(),endOffset=new T.Vector3();
  function setDaylight(value:Daylight){
   if(value===lightPhase)return;
-  fromHorizon.copy(horizon);fromSky.copy(fill.color);fromBounce.copy(fill.groundColor);fromKey.copy(sun.color);fromOffset.copy(lightOffset);
+  fromFog.copy(fogTint);fromHorizon.copy(horizon);fromSky.copy(fill.color);fromBounce.copy(fill.groundColor);fromKey.copy(sun.color);fromOffset.copy(lightOffset);
   fromStrength=sun.intensity;fromAmbient=fill.intensity;fromNight=nightFactor;lightPhase=value;lightMix=0;
   const [sky,bounce,key,,,x,y,z]=lightPresets[value];endSky.set(sky);endBounce.set(bounce);endKey.set(key);endOffset.set(x,y,z);
   dirty=true;
@@ -158,6 +165,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  function blendLight(dt:number){
   if(lightMix===1)return;
   lightMix=Math.min(1,lightMix+(opts.reducedMotion?1:dt/3.4));const u=lightMix*lightMix*(3-2*lightMix);
+  fogTint.lerpColors(fromFog,fogTones[lightPhase],u);
   horizon.lerpColors(fromHorizon,horizons[lightPhase],u);renderer.setClearColor(horizon);
   fill.color.lerpColors(fromSky,endSky,u);fill.groundColor.lerpColors(fromBounce,endBounce,u);sun.color.lerpColors(fromKey,endKey,u);
   const preset=lightPresets[lightPhase];fill.intensity=T.MathUtils.lerp(fromAmbient,preset[3],u);sun.intensity=T.MathUtils.lerp(fromStrength,preset[4],u);
@@ -455,10 +463,12 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
     }
     camera.lookAt(cameraAim);
     if(camera.fov!==fov||camera.near!==nearPlane){camera.fov=fov;camera.near=nearPlane;camera.updateProjectionMatrix();}
-    lowFog.near=T.MathUtils.lerp(160,15,haze);lowFog.far=T.MathUtils.lerp(200,43,haze);
+    const clearRange=camera.position.distanceTo(cameraAim)+1.6;
+    lowFog.near=T.MathUtils.lerp(T.MathUtils.lerp(clearRange,10,haze),T.MathUtils.lerp(160,15,haze),nightFactor);
+    lowFog.far=T.MathUtils.lerp(T.MathUtils.lerp(clearRange+72,45,haze),T.MathUtils.lerp(200,43,haze),nightFactor);
     const depression=Math.atan2(camera.position.y-cameraAim.y,Math.hypot(camera.position.x-cameraAim.x,camera.position.z-cameraAim.z));
     lowSky.visible=depression<T.MathUtils.degToRad(fov*.5)+.04;
-    lowFog.color.copy(horizon);
+    lowFog.color.copy(fogTint);
     if(lowSky.visible){
       lowSky.position.copy(camera.position);
       skyMaterial.uniforms.night.value=nightFactor;

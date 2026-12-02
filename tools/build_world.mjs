@@ -88,7 +88,7 @@ class MinHeap {
 }
 const used=new Map();
 function retain(a,b){if(!used.has(a))used.set(a,new Set());used.get(a).add(b);}
-function keepRoute(start,end){
+function keepRoute(start,end,street){
   const cost=new Map([[start,0]]), prev=new Map(), q=new MinHeap();
   q.push(start,0);
   while(q.entries.length){
@@ -96,12 +96,13 @@ function keepRoute(start,end){
     if(distance!==cost.get(id))continue;
     if(id===end)break;
     for(const [next,edge] of graph.get(id)){
+      if(street && edge.name!==street)continue;
       const newDistance=distance+edge.meters;
       if(newDistance >= (cost.get(next)??Infinity))continue;
       cost.set(next,newDistance);prev.set(next,id);q.push(next,newDistance);
     }
   }
-  if(!cost.has(end))throw Error('Disconnected path '+start+' to '+end);
+  if(!cost.has(end))throw Error('Disconnected path '+start+' to '+end+' '+(street??''));
   for(let n=end;n!==start;){
     const p=prev.get(n); retain(n,p);retain(p,n);n=p;
   }
@@ -124,6 +125,10 @@ for(const route of settings.links){
     keepRoute(start,end);
   }
 }
+
+// Preserve both ends of each civic boulevard. The shortest tourist itinerary
+// alone only includes the few metres leading to a gate.
+for(const [street,start,end] of settings.civicStreets)keepRoute(start,end,street);
 
 // Keep the streets enclosing the market and both sides of the two through streets.
 // Shortest paths alone terminate at the sight and discard these adjoining frontages.
@@ -157,6 +162,14 @@ function simplified(points,tolerance){
   return [...keep].sort((a,b)=>a-b);
 }
 const terminals = new Set(keyNodes.values());
+for(const [,a,b] of settings.civicStreets){terminals.add(a);terminals.add(b);}
+// A change from a street to a footpath remains visible even on a straight chain.
+const roadClass=e=>['path','footway','steps','pedestrian','cycleway'].includes(e.highway)?'walk':'road';
+for(const [id,neighbours] of used){
+ if(neighbours.size!==2)continue;
+ const [a,b]=[...neighbours].map(n=>graph.get(id).get(n));
+ if(roadClass(a)!==roadClass(b))terminals.add(id);
+}
 // Keep both surveyed ends of the red footbridge as distinct route nodes and preserve its name.
 const redBridge=data.features.find(f=>f.properties.osm==='way/9566542');
 if(!redBridge)throw Error('Missing Thê Húc bridge in the saved OSM extract');
@@ -183,7 +196,7 @@ for(const start of [...terminals].sort((a,b)=>a-b)){
         if(e.name)labels.set(e.name,(labels.get(e.name)??0)+e.meters);
       }
       const name=[...labels.keys()].sort((x,y)=>labels.get(y)-labels.get(x))[0]??'';
-      edges.push({a:String(a),b:String(b),meters:round(length),...(name?{name}:{})});
+      edges.push({a:String(a),b:String(b),meters:round(length),surface:roadClass(graph.get(chain[from]).get(chain[from+1])),...(name?{name}:{})});
       rendered.add(a);rendered.add(b);
     }
   }

@@ -1,3 +1,4 @@
+import {civicEstates,inCivicGround} from './civic-grounds';
 import {streetCustomers} from './street-customers';
 import {clearsWays,plantTrees,rootRadius} from './green-spaces';
 import {alleyRow,cathedralRow,lakeRow,railwayRow,silkRow,streetRow,townhouse as h} from './house-frontages';
@@ -31,13 +32,15 @@ function housesOverlap(a:Placement,b:Point,angle:number,size:number){
 }
 export function districtPlacements(world:World,street:StreetSurface){
  const spawn=world.nodes.find(n=>n.id===world.spawn)!,features=world.sites??[],lots:Placement[]=[],homes:{p:Point;r:number}[]=[];
+ const precincts=civicEstates(world);
+ const reserved=(p:Point,pad=0)=>precincts.some(g=>inCivicGround(g,p,pad));
  const lines=street.segments;
  const margin=(p:Point)=>{let m=Infinity;for(const s of lines){
    if(p.x<Math.min(s.a.x,s.b.x)-6||p.x>Math.max(s.a.x,s.b.x)+6||p.z<Math.min(s.a.z,s.b.z)-6||p.z>Math.max(s.a.z,s.b.z)+6)continue;
    m=Math.min(m,dist(p,projection(p,s.a,s.b))-s.radius);
  }return m;};
  const island=jadeAxis(world);
- const landmarkClear=(p:Point)=>!(street.entranceWalks??[]).some(c=>{
+ const landmarkClear=(p:Point)=>!reserved(p,1.25)&&!(street.entranceWalks??[]).some(c=>{
   const dx=p.x-c.center.x,dz=p.z-c.center.z,a=c.angle??0;
   return Math.abs(dx*Math.cos(a)-dz*Math.sin(a))<c.halfWidth+1.45&&Math.abs(dx*Math.sin(a)+dz*Math.cos(a))<c.halfDepth+1.45;
  })&&!lines.some(e=>e.crossing==='iron'&&dist(p,projection(p,e.a,e.b))<4.5)&&features.every(l=>{
@@ -51,6 +54,7 @@ export function districtPlacements(world:World,street:StreetSurface){
  }) && (!island||dist(p,island.bank)>1.45);
  const buildings:Placement[]=[];
  const place=(key:string,p:Point,rot:number,size:number)=>{
+  if(!key.startsWith('tree')&&reserved(p,key.startsWith('house')?1.55*size:.45*size))return false;
   const lot={key,x:p.x,z:p.z,rot,size};
   if(key.startsWith('house')){
    if(features.some(s=>s.kind==='court'&&houseTouchesCourt(s,p,rot,size))||buildings.some(b=>housesOverlap(b,p,rot,size)))return false;

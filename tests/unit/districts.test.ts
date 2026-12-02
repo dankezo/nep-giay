@@ -2,11 +2,34 @@ import {describe,expect,it} from 'vitest';
 import raw from '../../data/world.json';
 import {cathedralStatue,composeDistricts,groundCoordinates,jadeAxis} from '../../render/site-layout';
 import {Streets,Walker} from '../../core/navigation';
+import {civicEstates,civicGrounds,groundPoint,inCivicGround} from '../../render/civic-grounds';
 import {townhouse} from '../../render/house-frontages';
 import {streetHouse} from '../../styles/papercraft-autumn/townhouses';
 
 const world=composeDistricts(raw),streets=new Streets(world),survey=new Streets(raw);
 describe('Mặt bằng các khu phố',()=>{
+ it('vào Quảng trường Ba Đình từ đường Độc Lập, qua trục cờ đến bậc Lăng',()=>{
+  const g=civicGrounds(world).find(g=>g.id==='ba-dinh')!,s=streets.surface;
+  const site=world.sites!.find(s=>s.id==='ba-dinh')!,gate=streets.at(site.arrival);
+  const street=s.segments.filter(e=>e.name==='Đường Hùng Vương');
+  expect(street.filter(e=>e.a.id===gate.id||e.b.id===gate.id)).toHaveLength(2);
+  expect(street.some(e=>!e.carriageway)).toBe(true);
+  expect(site.x).toBeLessThan(gate.x);expect(Math.sin(site.angle)).toBeGreaterThan(.90);
+  const flag=groundPoint(g,.30,g.axis);expect(s.travel(flag)).toBeNull();
+  const east=groundPoint(g,1,g.axis+.014),west=groundPoint(g,0,g.axis+.014);
+  expect(s.canWalkStraight(east,west)).toBe(true);
+  expect(s.canWalkStraight(west,gate)).toBe(true);
+  expect(s.canWalkStraight(gate,groundCoordinates(site,0,site.halfDepth+.15))).toBe(true);
+ });
+ it('giữ lối vườn Cột Cờ – Đoan Môn và ranh giới hai khu di sản',()=>{
+  const s=streets.surface,g=civicGrounds(world).find(p=>p.id==='hoang-thanh')!;
+  expect(groundPoint(g,.5,.8).z).toBeLessThan(groundPoint(g,.5,.20).z);
+  expect(s.canWalkStraight(groundPoint(g,.5,.20),groundPoint(g,.5,.78))).toBe(true);
+  for(const estate of civicEstates(world)){
+   expect(s.placements.filter(p=>/^(house|stall|cart|sanitation)/.test(p.key)&&inCivicGround(estate,p))).toEqual([]);
+   expect(s.alleys.filter(a=>inCivicGround(estate,a.b))).toEqual([]);
+  }
+ });
  it('đặt xe hàng trên đất khô, giữ điểm đứng trước quầy và tách xe gom rác khỏi đồ ăn',()=>{
   const s=streets.surface,lots=s.placements;
   const food=lots.filter(l=>l.key==='stall1'||l.key==='stall4'),bins=lots.filter(l=>l.key==='sanitation');

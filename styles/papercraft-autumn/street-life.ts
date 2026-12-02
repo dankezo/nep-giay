@@ -1,5 +1,6 @@
 import {portrait,jacketPrint} from './figure-print';
 import * as THREE from 'three';
+import {civicEstates,inCivicGround} from '../../render/civic-grounds';
 import type {Point, StreetSurface, World} from '../../render/contract';
 import {Card, ink, rng, skin} from './paper';
 import {bicycle} from './pieces';
@@ -187,7 +188,7 @@ function addresses(world:World,surface:StreetSurface,nearLandmark:(p:Point)=>boo
   const span=kind==='shuttle'?.88:kind==='baskets'?.82:kind==='tickets'?.26:.68;
   const padding=kind==='tea'?.37:.25;
   const tangent={x:Math.cos(rotation),z:-Math.sin(rotation)},front={x:-tangent.z,z:tangent.x};
-  if(nearLandmark(p)||result.some(a=>distance(a,p)<separation))return;
+  if(civicEstates(world).some(g=>inCivicGround(g,p,span+.5))||nearLandmark(p)||result.some(a=>distance(a,p)<separation))return;
   for(const u of [-span,0,span])for(const v of [-padding,padding]){
    const q={x:p.x+tangent.x*u+front.x*v,z:p.z+tangent.z*u+front.z*v};
    if(!surface.contains(q)||surface.isWater(q)||distanceFromRoad(q)<.83)return;

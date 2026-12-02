@@ -2,7 +2,7 @@ export type Point = {x:number;z:number};
 export type NodePoint = Point & {id:string;survey?:Point};
 export type Landmark = Point & {id:string;arrival:string;district:string};
 export type Site = Landmark & {scale:number;angle:number;halfWidth:number;halfDepth:number;apron:number;kind:'court'|'island'|'gate'|'street'|'bridge'|'shore'};
-export type World = {nodes:NodePoint[];edges:{a:string;b:string;meters:number;crossing?:string;name?:string}[];landmarks:Landmark[];spawn:string;sites?:Site[];waters:{id:string;points:Point[];holes?:Point[][]}[]};
+export type World = {nodes:NodePoint[];edges:{a:string;b:string;meters:number;surface?:string;crossing?:string;name?:string}[];landmarks:Landmark[];spawn:string;sites?:Site[];waters:{id:string;points:Point[];holes?:Point[][]}[]};
 export type Lang = 'vi'|'en';
 export type Pair = Record<Lang,string>;
 export type Fact = {id:string;name:Pair;tagline:Pair;body:Pair;background?:Pair;wow:Pair;history?:Pair & {date:string};milestones?:(Pair & {date:string;claim:string})[];coords:{lat:number;lon:number;coordsSource:string};claims:{id:string;sources:{title:string;publisher:string;url:string}[]}[]};
@@ -23,7 +23,7 @@ export interface StreetSurface {
  readonly courtyards:readonly Courtyard[];
  readonly entranceWalks?:readonly Courtyard[];
  readonly fixtures:readonly (Point & {key:string;angle:number;scale:number;radius:number})[];
- readonly segments:readonly {a:NodePoint;b:NodePoint;radius:number;sidewalkWidth:number;promenade:boolean;bridge?:boolean;crossing?:string;name?:string}[];
+ readonly segments:readonly {a:NodePoint;b:NodePoint;radius:number;sidewalkWidth:number;carriageway?:boolean;promenade:boolean;bridge?:boolean;crossing?:string;name?:string}[];
  isSidewalk?(p:Point):boolean;
  contains(p:Point):boolean;
  isWater(p:Point):boolean;

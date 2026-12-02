@@ -1,6 +1,6 @@
 import type {Site} from '../../render/contract';
 import {cathedralStatue} from '../../render/site-layout';
-import {Card,ink,skin,rng,nationalFlag} from './paper';
+import {Card,ink,skin,rng} from './paper';
 
 export function silkStall(variant:number){
  const m=new Card(),fabric=['#975343','#3b7372','#c89945','#c9796a','#627942','#d7bf8b'];
@@ -51,13 +51,8 @@ export function courtArt(s:Site){
  m.box(0,floor-.032,0,2*w+.14,.067,2*d+.13,'#b5a58a',skin.brick);
  m.box(0,floor-.024,d+a/2,2*w+.72,.06,a+.25,s.id==='van-mieu'?'#bf896d':'#d7c3a0',skin.brick);
  }
- const z=d+a*.5;
  if(s.id==='ba-dinh'){
   for(const side of [-1,1])sentry(m,side*.69*s.scale,1.10*s.scale,floor+.012);
-  for(const side of [-1,1])for(let col=0;col<4;col++)for(let j=0;j<5;j++)
-   m.box(side*(.79+col*1.05),floor+.009,d+.46+j*(a-.45)/5,.92,.035,(a-.9)/5,'#829059',skin.ground);
-  m.box(0,floor+.055,z,.37,.08,.37,ink.stone);m.cyl(0,1.21,z,.028,.045,2.29,ink.bone);
-  nationalFlag(m,.25,2.17,z,.47);
  }else if(s.id==='van-mieu'){
   for(const side of [-1,1]){
    for(let j=0;j<3;j++){const p=d+.47+j*1.36;

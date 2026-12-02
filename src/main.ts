@@ -113,7 +113,7 @@ const numberOf=(id:string)=>String(world.landmarks.findIndex(l=>l.id===id)+1).pa
 const routeTo=(id:string)=>walker.route(landmark(id).arrival);
 function actionButton(act:string,ic:string,label:string,cls='primary'){return '<button class="'+cls+'" data-act="'+act+'">'+icon(ic,17)+esc(label)+'</button>'}
 function initShell(){
- $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true"><b>[I]</b>'+icon('book',17)+'</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><button type="button" id="author-key" data-act="author" aria-haspopup="dialog">'+icon('leaf',15)+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
+ $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true"><b>[I]</b>'+icon('book',17)+'</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><button type="button" id="author-key" data-act="author" aria-haspopup="dialog">'+icon('leaf',15)+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
 }
 function paintLabels(){
  labelTurnSheet(lang);
@@ -126,7 +126,10 @@ function paintLabels(){
  const tool=(sel:string,ic:string,label:string)=>{const b=$(sel);const key=ic==='home'?'H':'C';b.innerHTML=icon(ic,20)+'<kbd aria-hidden="true">['+key+']</kbd>';b.setAttribute('aria-keyshortcuts',key);b.setAttribute('aria-label',label+' ['+key+']');b.title=label+' ['+key+']';};
  tool('#home-key','home',lang==='vi'?'Về bờ Hồ Gươm':'Return to the lakeside');
  tool('#street-tools [data-act="phone"]','phone',lang==='vi'?'Chọn cách đi':'Choose transport');viewLabel();
- if(!instance)$('#loading').textContent=t('unready');
+ if(!instance){
+  const opening=$('#loading');opening.querySelector('h1')!.innerHTML=lang==='vi'?'Hà Nội<span>mùa thu</span>':'Hanoi<span>in autumn</span>';
+  opening.querySelector('p')!.textContent=t('unready');
+ }
  renderBook();updateProgress(true);if(modalType)renderModal();
 }
 function stampPlate(id:string,large=false){
@@ -385,7 +388,7 @@ async function swap(name:string){
   instance=view;if(!instance.turnView&&[2,3].includes(viewIndex))viewIndex=0;instance.setView?.(views[viewIndex]);instance.setRide?.(streetRide()&&!cabVisible?null:ride);instance.setDaylight?.(activeLight);document.body.dataset.light=activeLight;packName=name;resize();instance.setHero(walker.pos,walker.heading,'idle');instance.setCameraTarget(walker.pos,{snap:true,zoom});if(savedBearing!==undefined)instance.restoreBearing?.(savedBearing);for(const l of world.landmarks)instance.placeMarker(l.id,l.id===target?'target':stamps.has(l.id)?'visited':'landmark');if(target)refreshRoute();if(lastFootPoint)instance.setFootTarget?.(lastFootPoint);
   instance.setLowPower?.(touchControls.matches&&lowPower);syncRenderPause();
   $('#loading').hidden=true;document.body.dataset.ready='true';document.body.dataset.style=name;performance.mark('scene-ready');
- }catch(err){layer.remove();if(epoch!==styleEpoch)return;console.error(err);if(name!=='_placeholder'){announce(t('fallback'));await swap('_placeholder')}else{$('#loading').textContent=t('loadError')}}
+ }catch(err){layer.remove();if(epoch!==styleEpoch)return;console.error(err);if(name!=='_placeholder'){announce(t('fallback'));await swap('_placeholder')}else{const message=$('#loading p');if(message)message.textContent=t('loadError')}}
 }
 let promptId='',promptLang='',headX=NaN,headY=NaN;
 function positionReadPrompt(){

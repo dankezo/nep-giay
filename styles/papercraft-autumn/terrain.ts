@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {World,Point,StreetSurface} from '../../render/contract';
-import {Card,rng,skin} from './paper';
+import {civicGrounds,groundPoint} from '../../render/civic-grounds';
+import {Card,rng,skin,nationalFlag} from './paper';
 import {jadeAxis,groundCoordinates} from '../../render/site-layout';
 import {jadeIsland} from './heritage-ground';
 import {courtArt} from './court-art';
@@ -56,16 +57,48 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
   point(left,back,.046);point(left,front,.046);point(right,front,.046);point(right,front,.046);point(right,back,.046);point(left,back,.046);
  }
 
+ // Formal lawns end inside the surveyed streets. Their paths share the ground plane
+ // with the retained OSM walks. They never cover a street or create a raised curb.
+ for(const grounds of civicGrounds(world)){
+  const formal=grounds.id==='ba-dinh',grass=new Card();
+  const patch=(u:number,v:number,U:number,V:number,y:number,color:string)=>{
+   const corners=[[u,v],[U,v],[U,V],[u,V]].map(([x,z])=>groundPoint(grounds,x,z));
+   for(const i of [0,1,2,0,2,3]){
+    const p=corners[i];grass.positions.push(p.x,y,p.z);grass.normals.push(0,1,0);
+    const col=new T.Color(color);grass.colors.push(col.r,col.g,col.b);grass.uvs.push(p.x/5,p.z/5);
+   }
+  };
+  if(formal){
+   patch(.085,.045,.91,.955,.014,'#d0cfc1');
+   for(const [start,stop] of [[.062,grounds.axis-.023],[grounds.axis+.023,.938]]){
+    const rows=Math.max(2,Math.round((stop-start)*20));
+    for(let i=0;i<rows;i++)for(let j=0;j<4;j++){
+     const v=start+(stop-start)*i/rows,u=.14+.177*j;
+     patch(u,v,u+.157,v+(stop-start)/rows-.008,.029,(i+j)%3?'#81945e':'#889965');
+    }
+   }
+   const pole=groundPoint(grounds,.30,grounds.axis);
+   surface.box(pole.x,.095,pole.z,.52,.15,.52,'#938f84');
+   surface.cyl(pole.x,1.92,pole.z,.030,.055,3.6,'#dddcd3',10);
+   nationalFlag(surface,pole.x+.38,3.49,pole.z,.74);
+  }else{
+   // Two long panels frame the visitor axis between Kỳ Đài and Đoan Môn.
+   const paving=[groundPoint(grounds,.42,.14),groundPoint(grounds,.58,.14),groundPoint(grounds,.58,.88),groundPoint(grounds,.42,.88)];
+   for(const i of [0,1,2,0,2,3])point(paving[i].x,paving[i].z,.039);
+   for(const [u,U] of [[.08,.42],[.58,.92]])patch(u,.16,U,.83,.022,'#91a076');
+  }
+  add(grass.geometry(),groundPaper);
+ }
  const edges=new Card(),asphalt=new Card();let roadIndex=0;
  const gutterPositions:number[]=[],gutterUvs:number[]=[];
  const junctionWidth=new Map<string,number>();
- for(const {a,b,radius,name,bridge,promenade,crossing} of street.segments){
-  if(!name||bridge||promenade||crossing==='access')continue;
+ for(const {a,b,radius,carriageway,bridge} of street.segments){
+  if(!carriageway||bridge)continue;
   for(const node of [a,b])junctionWidth.set(node.id,Math.max(junctionWidth.get(node.id)??0,radius));
  }
  for(const segment of street.segments){
-  const {a,b,radius,name,sidewalkWidth}=segment;
-  if(segment.bridge||segment.promenade||!name)continue;
+  const {a,b,radius,sidewalkWidth}=segment;
+  if(segment.bridge||!segment.carriageway)continue;
   const L=dist(a,b),rot=Math.atan2(b.x-a.x,b.z-a.z),dx=(b.x-a.x)/L,dz=(b.z-a.z)/L;
   const roadWidth=Math.max(.45,radius-sidewalkWidth);
   asphalt.box((a.x+b.x)/2,.051,(a.z+b.z)/2,roadWidth*2,.014,L,'#b8af95',skin.ground,0,rot);

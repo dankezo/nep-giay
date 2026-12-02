@@ -1,3 +1,4 @@
+import {civicGrounds} from '../render/civic-grounds';
 import type {World,Point,Lang,Fact,StreetSurface} from '../render/contract';
 import {groundCoordinates,jadeAxis} from '../render/site-layout';
 import {escape} from './art';
@@ -44,6 +45,7 @@ export function mapPicture(world:World,player:Point,selected:string,visited:Set<
  const roads=mapRoads(world).filter(e=>visible(e.a,e.b)).map(e=>path([e.a,e.b])).join('');
  const lanes=surface?.alleys.filter(a=>visible(a.a,a.b)).map(a=>path([a.a,a.b])).join('')??'';
  const buildings=small?(surface?.placements??[]).filter(o=>o.key.startsWith('house')&&visible(o)).map(o=>'<rect x="-4" y="-5" width="8" height="10" transform="translate('+x(o.x)+' '+z(o.z)+') rotate('+(-o.rot*180/Math.PI)+') scale('+(o.size*sc/5.5)+')" fill="#cfbb96" stroke="#b5a588" stroke-width=".45"/>').join(''):'';
+ const greens=civicGrounds(world).map(g=>'<polygon points="'+vertices(g.corners)+'" fill="'+(g.id==='ba-dinh'?'#adbd91':'#bbc5a1')+'"/>').join('');
  const plots=(world.sites??[]).filter(s=>visible(s)).map(s=>{const w=s.halfWidth,d=s.halfDepth;
   return '<polygon points="'+vertices([[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>groundCoordinates(s,u,v)))+'" fill="'+(s.kind==='island'||s.kind==='shore'?'#93a071':'#c99f73')+'" stroke="#998966" stroke-width=".5"/>';
  }).join('');
@@ -60,5 +62,5 @@ export function mapPicture(world:World,player:Point,selected:string,visited:Set<
  const factor=off?Math.min((width/2-10)/Math.max(.001,Math.abs(tx)),(height/2-9)/Math.max(.001,Math.abs(tz))):0;
  const edge=off?'<g data-rim transform="translate('+(width/2+tx*factor)+' '+(height/2+tz*factor)+') rotate('+(Math.atan2(tz,tx)*180/Math.PI)+')"><path d="M6 0-4 -4-2 0-4 4Z" fill="#923d28" stroke="#fff0d2" stroke-width="1"/></g>':'';
 
- return '<svg viewBox="0 0 '+width+' '+height+'" '+(small?'aria-hidden="true"':'role="group"')+'><rect x="-50%" y="-50%" width="200%" height="200%" fill="#eae5cc"/>'+waters+buildings+'<path d="'+roads+'" fill="none" stroke="#c5b89b" stroke-width="'+(small?5:3.4)+'"/><path d="'+roads+'" fill="none" stroke="#fff5dc" stroke-width="'+(small?3:1.8)+'"/><path d="'+lanes+'" fill="none" stroke="#fff3d8" stroke-width="1.2"/>'+plots+bridge+(guide.length?'<path data-trail fill="none" stroke="#a0442d" stroke-width="2" stroke-dasharray="4 2" d="'+path([player,...guide])+'"/>':'')+markers+edge+(dest?'<circle cx="'+x(dest.x)+'" cy="'+z(dest.z)+'" r="2.5" fill="#a3412f"/>':'')+'<circle data-player cx="'+x(player.x)+'" cy="'+z(player.z)+'" r="'+(small?4:5.8)+'" fill="#244f40" stroke="#fff" stroke-width="2"/></svg>';
+ return '<svg viewBox="0 0 '+width+' '+height+'" '+(small?'aria-hidden="true"':'role="group"')+'><rect x="-50%" y="-50%" width="200%" height="200%" fill="#eae5cc"/>'+waters+greens+buildings+'<path d="'+roads+'" fill="none" stroke="#c5b89b" stroke-width="'+(small?5:3.4)+'"/><path d="'+roads+'" fill="none" stroke="#fff5dc" stroke-width="'+(small?3:1.8)+'"/><path d="'+lanes+'" fill="none" stroke="#fff3d8" stroke-width="1.2"/>'+plots+bridge+(guide.length?'<path data-trail fill="none" stroke="#a0442d" stroke-width="2" stroke-dasharray="4 2" d="'+path([player,...guide])+'"/>':'')+markers+edge+(dest?'<circle cx="'+x(dest.x)+'" cy="'+z(dest.z)+'" r="2.5" fill="#a3412f"/>':'')+'<circle data-player cx="'+x(player.x)+'" cy="'+z(player.z)+'" r="'+(small?4:5.8)+'" fill="#244f40" stroke="#fff" stroke-width="2"/></svg>';
 }

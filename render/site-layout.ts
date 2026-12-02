@@ -11,7 +11,7 @@ const plans:Record<string,Plan>={
  'hang-dao':['street',1.52,1.42,.70,103,0], 'dong-xuan':['court',1.94,1.80,1.0,-81,3.1],
  'o-quan-chuong':['gate',1.73,1.40,.80,100,0], 'long-bien':['bridge',1.45,2.36,.56,0,0],
  'doan-mon':['court',1.86,1.89,.94,-11,3.6], 'van-mieu':['court',1.58,1.33,1.17,-12,5.45],
- 'chua-mot-cot':['court',1.52,1.69,1.80,80,2.85], 'ba-dinh':['court',1.78,2.75,1.17,80,5.4],
+ 'chua-mot-cot':['court',1.52,1.69,1.80,80,2.85], 'ba-dinh':['court',2.12,2.90,1.17,80,3.65],
  'hoa-lo':['court',1.93,2.44,1.56,23,1.0], 'tran-quoc':['shore',1.48,1.46,1.15,92,2.7],
  'phu-tay-ho':['shore',1.57,1.78,1.20,140,3.1], 'my-thuat':['court',1.66,2.02,1.12,-12,3.1],
  'lich-su':['court',1.77,2.12,1.12,-84,4.1], 'cot-co':['court',1.69,1.16,1.18,24,3.1]
@@ -24,7 +24,6 @@ const streetFronts:Record<string,readonly [number,number,number]>={
  'doan-mon':[1.316,-6.772,-11.0],
  'van-mieu':[-2.12,-10.6,11.31],
  'chua-mot-cot':[-7.028,-1.239,80.0],
- 'ba-dinh':[-10.50,1.8,99.73],
  'hoa-lo':[-6.044,4.556,132.031],
  'my-thuat':[1.827,-8.819,-0.056],
  'lich-su':[8.585,-0.902,-84.0],
@@ -116,9 +115,12 @@ export function composeDistricts(source:World):World{
   // Blend out over adjoining streets before the lake and the Long Biên ramp.
   const falloff=(distance:number,inner:number,outer:number)=>Math.max(0,Math.min(1,(outer-distance)/(outer-inner)));
   const weight=falloff(Math.abs(p.x+11),12,42)*falloff(Math.abs(p.z+56),7,22);
-  const civic=falloff(Math.abs(p.x+91),10,25)*falloff(Math.abs(p.z+48),6,22);
-  return {x:base.x+(2*(p.x+11)-15-base.x)*weight+(p.x+91)*civic,
-          z:base.z+(2*(p.z+56)-57-base.z)*weight+(p.z+48)*civic};
+  // Stretch the western blocks monotonically. Tapering an offset back to zero
+  // here reverses the order of short streets between the citadel and Ba Đình.
+  const west=Math.max(0,Math.min(48,-p.x-53));
+  const civicZ=Math.min(1,west/11)*Math.max(-23,Math.min(22,p.z+42));
+  return {x:base.x+(2*(p.x+11)-15-base.x)*weight-1.55*west,
+          z:base.z+(2*(p.z+56)-57-base.z)*weight+.76*civicZ};
  };
  for(const n of world.nodes)Object.assign(n,expandQuarter(n));
  // Keep the real road node on the continuous carriageway. Only the short walk to
@@ -150,6 +152,13 @@ export function composeDistricts(source:World):World{
   if(l.id==='nha-hat-lon'||l.id==='nha-tho-lon'||l.id==='dong-xuan'){
    const center=expandQuarter(l);
    Object.assign(s,center,{angle:Math.atan2(gate.x-center.x,gate.z-center.z)});
+  }else if(l.id==='ba-dinh'){
+   const edge=world.edges.find(e=>e.name==='Đường Hùng Vương'&&(e.a===gate.id||e.b===gate.id));
+   const tangent=edge&&nodes.get(edge.a===gate.id?edge.b:edge.a);
+   const bearing=tangent?Math.atan2(tangent.z-gate.z,gate.x-tangent.x):angle;
+   s.angle=Math.sin(bearing)>0?bearing:bearing+Math.PI;
+   const setback=s.halfDepth+s.apron+2.8;
+   Object.assign(s,groundCoordinates({...s,x:gate.x,z:gate.z},0,-setback));
   }else if(l.id==='pho-duong-tau'){
    const link=world.edges.find(e=>e.crossing==='access'&&e.b===l.arrival)!;
    const road=nodes.get(link.a)!;
