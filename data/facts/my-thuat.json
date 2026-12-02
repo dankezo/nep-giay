@@ -150,6 +150,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "my-thuat-background",
+      "text_en": "In the ceramics galleries, colour is a clue to the maker’s craft. Look for green celadon, brown-painted ware from the Lý and Trần dynasties, and fine networks of cracks in glaze. In the folk sculpture collection the materials change to carved wood, terracotta and metal.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Vietnam National Fine Arts Museum: A must-see destination in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/vietnam-national-fine-arts-museum-must-see-destination-hanoi/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Trong các phòng gốm, màu men cũng kể chuyện thời đại. Có sắc xanh của men ngọc, những nét nâu vẽ trên gốm hoa nâu thời Lý, Trần và những đường rạn nhỏ trên men. Sang phòng tượng dân gian, chất liệu đổi thành gỗ chạm, đất nung hay kim loại.",
+          "matchTerms": [
+            "terracotta",
+            "crackle-glazed",
+            "brown-flowered"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "my-thuat-milestone-2011",
+      "text_en": "2011 · The museum opened its Creative Space for Children, where young visitors could explore painting, ceramics and sculpture through its collections.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Vietnam National Fine Arts Museum: A must-see destination in Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/vietnam-national-fine-arts-museum-must-see-destination-hanoi/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Bảo tàng mở Không gian sáng tạo cho trẻ em. Từ các sưu tập của bảo tàng, trẻ có thể thử vẽ, làm gốm và tìm hiểu điêu khắc.",
+          "matchTerms": [
+            "established in 2011",
+            "Creative Space for Children"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -166,10 +209,20 @@
       "claim": "my-thuat-date"
     },
     {
+      "date": "2011",
+      "vi": "Bảo tàng mở Không gian sáng tạo cho trẻ em. Từ các sưu tập của bảo tàng, trẻ có thể thử vẽ, làm gốm và tìm hiểu điêu khắc.",
+      "en": "The museum opened its Creative Space for Children, where young visitors could explore painting, ceramics and sculpture through its collections.",
+      "claim": "my-thuat-milestone-2011"
+    },
+    {
       "date": "2026",
       "vi": "Triển lãm kỷ niệm của bảo tàng giới thiệu 60 tác phẩm sưu tầm trong mười năm, gồm cả những tác phẩm được hiến tặng.",
       "en": "An anniversary exhibition presented 60 works acquired over ten years, including gifts to the museum.",
       "claim": "my-thuat-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Trong các phòng gốm, màu men cũng kể chuyện thời đại. Có sắc xanh của men ngọc, những nét nâu vẽ trên gốm hoa nâu thời Lý, Trần và những đường rạn nhỏ trên men. Sang phòng tượng dân gian, chất liệu đổi thành gỗ chạm, đất nung hay kim loại.",
+    "en": "In the ceramics galleries, colour is a clue to the maker’s craft. Look for green celadon, brown-painted ware from the Lý and Trần dynasties, and fine networks of cracks in glaze. In the folk sculpture collection the materials change to carved wood, terracotta and metal."
+  }
 }

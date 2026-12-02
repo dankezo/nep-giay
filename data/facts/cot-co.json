@@ -127,6 +127,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cot-co-background",
+      "text_en": "The second terrace lets you read the compass in its doorways. Nghênh Húc on the east gate welcomes the morning sun. Hồi Quang on the west gate evokes reflected light. The north gate carries no inscription.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Hanoi Flag Tower – A Historic Symbol of the Capital - Imperial Citadel of Thang Long",
+          "url": "https://hoangthanhthanglong.vn/en/hanoi-flag-tower/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Có thể đọc phương hướng ngay trên tầng đế thứ hai. Cửa đông mang chữ Nghênh Húc, nghĩa là đón nắng sớm. Đi vòng sang phía tây sẽ gặp chữ Hồi Quang, gợi ánh sáng phản chiếu. Cửa phía bắc để trống.",
+          "matchTerms": [
+            "Nghênh Húc",
+            "Hồi Quang",
+            "Hướng Minh"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -148,5 +170,9 @@
       "en": "The national flag was hoisted over the tower on the day Vietnamese forces took control of Hanoi.",
       "claim": "cot-co-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Có thể đọc phương hướng ngay trên tầng đế thứ hai. Cửa đông mang chữ Nghênh Húc, nghĩa là đón nắng sớm. Đi vòng sang phía tây sẽ gặp chữ Hồi Quang, gợi ánh sáng phản chiếu. Cửa phía bắc để trống.",
+    "en": "The second terrace lets you read the compass in its doorways. Nghênh Húc on the east gate welcomes the morning sun. Hồi Quang on the west gate evokes reflected light. The north gate carries no inscription."
+  }
 }

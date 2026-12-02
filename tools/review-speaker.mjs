@@ -35,11 +35,11 @@ try{
  await page.goto((process.env.ATLAS_URL||'http://127.0.0.1:4179/')+'?lang=vi&capture=test');
  await page.waitForSelector('body[data-style="papercraft-autumn"]');
  assert(points.length);await page.evaluate(p=>window.atlasReview.stand(p),points[0]);
- await page.waitForSelector('#npc-line:not([hidden])',{timeout:18000});
+ await page.waitForSelector('#npc-line[aria-hidden="false"]',{timeout:18000});
  async function anchor(){
   return page.evaluate(reader=>{
    const el=document.getElementById('npc-line'),r=el.getBoundingClientRect(),floor=window.atlasReview.project(reader);
-   return {x:r.x+r.width/2,y:r.bottom+4,footX:floor.x,footY:floor.z,line:el.textContent,visible:!el.hidden};
+   return {x:r.x+r.width/2,y:r.bottom+4,footX:floor.x,footY:floor.z,line:el.textContent,visible:el.ariaHidden==='false'};
   },reader);
  }
  const before=await anchor();await page.screenshot({path:out+'/thoai-truoc-khi-doi-goc.jpg',quality:90});
@@ -49,7 +49,7 @@ try{
  for(const v of poses){assert(v.visible);assert(Math.abs(v.x-v.footX)<18,JSON.stringify(v));assert(v.footY-v.y>3&&v.footY-v.y<110,JSON.stringify(v));}
  assert(Math.abs((after.x-before.x)-(after.footX-before.footX))<8);
  assert(Math.abs(after.x-before.x)>60);
- await page.evaluate(()=>window.atlasReview.view('hoa-lo'));await page.waitForSelector('#npc-line[hidden]',{state:'attached'});
+ await page.evaluate(()=>window.atlasReview.view('hoa-lo'));await page.waitForSelector('#npc-line',{state:'hidden'});
  const passes=await page.evaluate(()=>window.printPasses);
  assert(passes.sun&&passes.foldedDepth,JSON.stringify(passes));assert.deepEqual(errors,[]);
  await writeFile(out+'/thoai-va-bong.json',JSON.stringify({browser:browser.version(),reader,poses,shaders:passes},null,2)+'\n');

@@ -93,15 +93,16 @@
       ],
       "sources": [
         {
-          "title": "Ban Quản lý Di tích Nhà tù Hỏa Lò · Di tích Nhà tù Hỏa Lò",
-          "publisher": "Ban Quản lý Di tích Nhà tù Hỏa Lò",
-          "url": "https://hoalo.vn/Articles/38/48/qua-trinh-hinh-thanh-va-xay-dung.html",
+          "publisher": "Hà Nội Go",
+          "title": "Hoa Lo Prison",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/nha-tu-hoa-lo-6vlhk",
           "tier": 1,
-          "accessed": "2026-12-01",
-          "evidence": "1896 · Nhà tù Hỏa Lò khởi công trên đất làng Phụ Khánh, nơi người dân từng làm bếp và đồ gốm.",
+          "accessed": "2026-12-02",
+          "evidence": "Nhà tù Hỏa Lò khởi công trên đất làng Phụ Khánh, nơi người dân từng làm bếp và đồ gốm.",
           "matchTerms": [
             "1896",
-            "Phụ Khánh"
+            "Phu Khanh Village",
+            "pottery"
           ]
         }
       ]
@@ -114,12 +115,12 @@
       ],
       "sources": [
         {
-          "title": "Thông cáo về cuộc giao lưu Hành trình tìm về ký ức",
-          "publisher": "Ban Quản lý Di tích Nhà tù Hỏa Lò",
-          "url": "https://hoalo.vn/Articles/12/2333/Thong-cao-bao-chi.html",
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "Tham quan, học tập, trao đổi nghiệp vụ tại một số bảo tàng ở Hà Nội năm 2014",
+          "url": "https://baotanglichsu.vn/vi/Articles/3090/17168/tham-quan-hoc-tap-trao-djoi-nghiep-vu-tai-mot-so-bao-tang-o-ha-noi-nam-2014.html",
           "tier": 1,
-          "accessed": "2026-12-01",
-          "evidence": "1964–1973 · Trong những năm chiến tranh, một phần nhà tù được dùng để giam phi công Mỹ bị bắt.",
+          "accessed": "2026-12-02",
+          "evidence": "Trong những năm chiến tranh, một phần nhà tù được dùng để giam phi công Mỹ bị bắt.",
           "matchTerms": [
             "1964",
             "1973",
@@ -130,21 +131,55 @@
     },
     {
       "id": "hoa-lo-event-2",
-      "text_en": "15.08.2016 · The family of former prisoner Walter Eugene Wilber donated keepsakes to the site. They became part of the exhibition on prisoners’ lives.",
+      "text_en": "15.08.2016 · Thomas Wilber gave the museum keepsakes belonging to his father, former pilot Walter Wilber. Among them was a birthday letter his father had posted to Thomas shortly before his capture.",
       "appearsIn": [
         "history"
       ],
       "sources": [
         {
-          "title": "Thông cáo về cuộc giao lưu Hành trình tìm về ký ức",
-          "publisher": "Ban Quản lý Di tích Nhà tù Hỏa Lò",
-          "url": "https://hoalo.vn/Articles/12/2333/Thong-cao-bao-chi.html",
-          "tier": 1,
-          "accessed": "2026-12-01",
-          "evidence": "15.08.2016 · Gia đình cựu tù binh Walter Eugene Wilber trao kỷ vật cho di tích. Những hiện vật ấy được đưa vào trưng bày về đời sống của tù binh.",
+          "publisher": "Việt Nam News",
+          "title": "Son gifts dad’s POW memorabilia to prison",
+          "url": "https://vietnamnews.vn/life-style/301195/son-gifts-dad-s-pow-memorabilia-to-prison.html",
+          "tier": 2,
+          "accessed": "2026-12-02",
+          "evidence": "Thomas Wilber tặng di tích kỷ vật của cha mình, cựu phi công Walter Wilber. Trong số đó có lá thư cha gửi mừng sinh nhật Thomas trước khi bị bắt.",
           "matchTerms": [
-            "15/8/2016",
-            "Wilber"
+            "August 16, 2016",
+            "yesterday",
+            "birthday"
+          ]
+        },
+        {
+          "publisher": "Báo Công an Nhân dân",
+          "title": "Những kỷ vật hiến tặng cho nhà tù Hỏa Lò của gia đình một cố phi công Mỹ",
+          "url": "https://cand.vn/Kinh-te-Van-hoa-The-Thao/Nhung-ky-vat-hien-tang-cho-nha-tu-Hoa-Lo-cua-gia-dinh-mot-co-phi-cong-My-i401711/",
+          "tier": 2,
+          "accessed": "2026-12-02",
+          "evidence": "Thomas Wilber tặng di tích kỷ vật của cha mình, cựu phi công Walter Wilber. Trong số đó có lá thư cha gửi mừng sinh nhật Thomas trước khi bị bắt.",
+          "matchTerms": [
+            "15-8-2016",
+            "sinh nhật"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hoa-lo-background",
+      "text_en": "A tropical almond tree in the prison courtyard was part of the inmates’ daily lives. They gathered its kernels and used the tree to make medicine, flutes and chopsticks. These small things tell a story the iron gate alone cannot.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Sacred Night - Unbroken Vietnamese Spirit: A Prisoner’s Life at Hoa Lo",
+          "url": "https://vietnam.travel/things-to-do/prisoner-life-at-hoa-lo/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Trong sân trại giam có cây bàng gắn với đời sống của tù nhân. Họ lấy hạt bàng để ăn, tận dụng cây làm thuốc, làm sáo và đũa. Những vật nhỏ ấy kể một phần đời trong tù mà nhìn từ cổng sắt khó hình dung.",
+          "matchTerms": [
+            "tropical almond tree",
+            "flutes and chopsticks"
           ]
         }
       ]
@@ -171,9 +206,13 @@
     },
     {
       "date": "15.08.2016",
-      "vi": "Gia đình cựu tù binh Walter Eugene Wilber trao kỷ vật cho di tích. Những hiện vật ấy được đưa vào trưng bày về đời sống của tù binh.",
-      "en": "The family of former prisoner Walter Eugene Wilber donated keepsakes to the site. They became part of the exhibition on prisoners’ lives.",
+      "vi": "Thomas Wilber tặng di tích kỷ vật của cha mình, cựu phi công Walter Wilber. Trong số đó có lá thư cha gửi mừng sinh nhật Thomas trước khi bị bắt.",
+      "en": "Thomas Wilber gave the museum keepsakes belonging to his father, former pilot Walter Wilber. Among them was a birthday letter his father had posted to Thomas shortly before his capture.",
       "claim": "hoa-lo-event-2"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Trong sân trại giam có cây bàng gắn với đời sống của tù nhân. Họ lấy hạt bàng để ăn, tận dụng cây làm thuốc, làm sáo và đũa. Những vật nhỏ ấy kể một phần đời trong tù mà nhìn từ cổng sắt khó hình dung.",
+    "en": "A tropical almond tree in the prison courtyard was part of the inmates’ daily lives. They gathered its kernels and used the tree to make medicine, flutes and chopsticks. These small things tell a story the iron gate alone cannot."
+  }
 }

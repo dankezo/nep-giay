@@ -125,6 +125,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "hang-dao-background",
+      "text_en": "A shopper could go from dyed cloth on Hàng Đào to a silversmith on Hàng Bạc. The two street names preserve a map of trades that once clustered together, even as the goods in the shopfronts have changed.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Shopping in Ha Noi - Markets and Malls",
+          "url": "https://vietnam.travel/things-to-do/shopping-hanoi-markets-and-malls/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Đi từ Hàng Đào sang Hàng Bạc, người ta từng có thể tìm người bán vải nhuộm rồi gặp ngay thợ chạm bạc. Tên hai phố còn lưu cách người làm cùng nghề tụ lại buôn bán, dù hàng hóa trên quầy đã đổi khác.",
+          "matchTerms": [
+            "craft guilds",
+            "hammered silver",
+            "pink"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hang-dao-milestone-2020",
+      "text_en": "2020 · The southern Old Quarter’s walking streets were connected to the pedestrian area on the north shore of Hoàn Kiếm Lake, extending the route from the shopping streets to the water.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "UBND Thành phố Hà Nội · Phố Hàng Đào",
+          "publisher": "UBND Thành phố Hà Nội",
+          "url": "https://hanoi.gov.vn/thong-tin-chi-dao-cua-ubnd-thanh-pho-ha-noi-chu-tich-ubnd-thanh-pho-ha-noi/nhieu-su-kien-van-hoa-ky-niem-20-nam-pho-co-ha-noi-duoc-xep-hang-di-tich-lich-su-quoc-gia-4241128220132197.htm",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Các phố đi bộ phía nam khu phố cổ được nối với mạng đi bộ ở bờ bắc Hồ Gươm. Từ tuyến phố buôn, người đi bộ có thể tiếp tục xuống hồ.",
+          "matchTerms": [
+            "Năm 2020",
+            "phía nam Phố cổ"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -145,6 +188,16 @@
       "vi": "Mười năm sau khi tuyến Hàng Đào – Đồng Xuân mở cho người đi bộ, quận Hoàn Kiếm mở rộng không gian đi bộ trong khu phố cổ.",
       "en": "Ten years after the Hàng Đào–Đồng Xuân pedestrian route opened, Hoàn Kiếm district extended pedestrian access in the Old Quarter.",
       "claim": "hang-dao-event-1"
+    },
+    {
+      "date": "2020",
+      "vi": "Các phố đi bộ phía nam khu phố cổ được nối với mạng đi bộ ở bờ bắc Hồ Gươm. Từ tuyến phố buôn, người đi bộ có thể tiếp tục xuống hồ.",
+      "en": "The southern Old Quarter’s walking streets were connected to the pedestrian area on the north shore of Hoàn Kiếm Lake, extending the route from the shopping streets to the water.",
+      "claim": "hang-dao-milestone-2020"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Đi từ Hàng Đào sang Hàng Bạc, người ta từng có thể tìm người bán vải nhuộm rồi gặp ngay thợ chạm bạc. Tên hai phố còn lưu cách người làm cùng nghề tụ lại buôn bán, dù hàng hóa trên quầy đã đổi khác.",
+    "en": "A shopper could go from dyed cloth on Hàng Đào to a silversmith on Hàng Bạc. The two street names preserve a map of trades that once clustered together, even as the goods in the shopfronts have changed."
+  }
 }

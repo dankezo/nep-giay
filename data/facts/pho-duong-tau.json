@@ -125,6 +125,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pho-duong-tau-background",
+      "text_en": "At Phùng Hưng and Gầm Cầu, look at the arches that carry the railway towards Long Biên Bridge. Above them the railway links station and river crossing. Below, the same arches stand among shops and form part of a city street.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Phố đường tàu Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/place/pho-duong-tau-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Ở đoạn Phùng Hưng – Gầm Cầu, hãy nhìn các vòm đỡ đường sắt. Chúng thuộc đường dẫn về cầu Long Biên. Phía trên, đường ray nối ga với cầu. Ngay phía dưới, các vòm và cửa hàng lại hợp thành một mặt phố.",
+          "matchTerms": [
+            "Gầm Cầu",
+            "vòm cầu",
+            "cầu Long Biên"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -146,5 +168,9 @@
       "en": "Images of the tracks running past doorsteps began circulating widely in the press and on social media, bringing the street international attention.",
       "claim": "pho-duong-tau-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Ở đoạn Phùng Hưng – Gầm Cầu, hãy nhìn các vòm đỡ đường sắt. Chúng thuộc đường dẫn về cầu Long Biên. Phía trên, đường ray nối ga với cầu. Ngay phía dưới, các vòm và cửa hàng lại hợp thành một mặt phố.",
+    "en": "At Phùng Hưng and Gầm Cầu, look at the arches that carry the railway towards Long Biên Bridge. Above them the railway links station and river crossing. Below, the same arches stand among shops and form part of a city street."
+  }
 }

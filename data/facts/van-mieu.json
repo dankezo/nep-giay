@@ -126,6 +126,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "van-mieu-background",
+      "text_en": "Students at the academy studied classical texts, composed poetry and practised penmanship. Students’ essays were once read at Khuê Văn Các. Farther on, in the academy precinct, a statue of the teacher Chu Văn An recalls the people who taught those scholars.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Six heritage sites that capture the story and spirit of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Học trò Quốc Tử Giám học kinh điển, tập làm thơ và luyện chữ. Ở Khuê Văn Các, người ta từng đọc bài văn của sĩ tử. Đi tiếp đến khu Thái Học sẽ gặp tượng thầy Chu Văn An, nối câu chuyện khoa cử với người đứng lớp.",
+          "matchTerms": [
+            "poetry and penmanship",
+            "essays",
+            "Chu Van An"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "van-mieu-milestone-2000",
+      "text_en": "2000 · The academy precinct was rebuilt after the earlier buildings were lost in wartime. Its exhibits carry the story of the school and its teachers into the present.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "title": "Six heritage sites that capture the story and spirit of Ha Noi",
+          "url": "https://vietnam.travel/things-to-do/hanoi-six-heritage-sites/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Khu Thái Học được dựng lại trên nền trường Giám xưa sau khi công trình cũ bị phá hủy trong chiến tranh. Đây là nơi kể tiếp câu chuyện về trường học và người thầy.",
+          "matchTerms": [
+            "reconstructed in 2000",
+            "Chu Van An"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -146,6 +189,16 @@
       "vi": "Vua Lý Nhân Tông cho lập Quốc Tử Giám cạnh Văn Miếu. Từ đây, việc thờ các bậc hiền triết gắn với việc đào tạo người học.",
       "en": "King Lý Nhân Tông founded the Imperial Academy beside the Temple of Literature, bringing teaching and the commemoration of scholars together.",
       "claim": "van-mieu-event-1"
+    },
+    {
+      "date": "2000",
+      "vi": "Khu Thái Học được dựng lại trên nền trường Giám xưa sau khi công trình cũ bị phá hủy trong chiến tranh. Đây là nơi kể tiếp câu chuyện về trường học và người thầy.",
+      "en": "The academy precinct was rebuilt after the earlier buildings were lost in wartime. Its exhibits carry the story of the school and its teachers into the present.",
+      "claim": "van-mieu-milestone-2000"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Học trò Quốc Tử Giám học kinh điển, tập làm thơ và luyện chữ. Ở Khuê Văn Các, người ta từng đọc bài văn của sĩ tử. Đi tiếp đến khu Thái Học sẽ gặp tượng thầy Chu Văn An, nối câu chuyện khoa cử với người đứng lớp.",
+    "en": "Students at the academy studied classical texts, composed poetry and practised penmanship. Students’ essays were once read at Khuê Văn Các. Farther on, in the academy precinct, a statue of the teacher Chu Văn An recalls the people who taught those scholars."
+  }
 }

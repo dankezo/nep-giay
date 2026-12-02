@@ -136,7 +136,8 @@
                 "body",
                 "wow",
                 "tagline",
-                "history"
+                "history",
+                "background"
               ]
             }
           },
@@ -256,6 +257,9 @@
           }
         }
       }
+    },
+    "background": {
+      "$ref": "#/properties/body"
     }
   }
 }

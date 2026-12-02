@@ -125,6 +125,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nha-tho-lon-background",
+      "text_en": "Hanoians commonly call it Nhà thờ Lớn, the Great Church. Its dedication is to Saint Joseph, and it is the seat of the Archdiocese of Hà Nội. For its anniversary, worshippers from across the archdiocese joined the local parish here for Mass.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Tổng Giáo phận Hà Nội · Nhà thờ Lớn Hà Nội",
+          "publisher": "Tổng Giáo phận Hà Nội",
+          "url": "https://www.tonggiaophanhanoi.org/thanh-le-ta-on-ki-niem-135-nam-xay-dung-nha-tho-chinh-toa-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Người Hà Nội quen gọi là Nhà thờ Lớn, còn tước hiệu của nhà thờ là Thánh Giuse. Đây là nhà thờ chính tòa của Tổng giáo phận Hà Nội. Trong dịp kỷ niệm ngày xây dựng, giáo dân nhiều nơi lại cùng về đây dự lễ với giáo xứ.",
+          "matchTerms": [
+            "Thánh Giuse",
+            "nhà thờ Mẹ",
+            "giáo xứ Chính tòa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-tho-lon-milestone-16-12-2022",
+      "text_en": "16.12.2022 · Parishioners marked the 135th anniversary of the dedication with a thanksgiving Mass. The archbishop acknowledged the parish and donors who had helped restore the cathedral.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "title": "Tổng Giáo phận Hà Nội · Nhà thờ Lớn Hà Nội",
+          "publisher": "Tổng Giáo phận Hà Nội",
+          "url": "https://www.tonggiaophanhanoi.org/thanh-le-ta-on-ki-niem-135-nam-xay-dung-nha-tho-chinh-toa-ha-noi/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Giáo dân dự lễ tạ ơn nhân 135 năm khánh thành. Trong buổi lễ, Tổng giám mục ghi nhận công sức của giáo xứ và những người góp phần trùng tu nhà thờ.",
+          "matchTerms": [
+            "16/12/2022",
+            "trùng tu"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -145,6 +188,16 @@
       "vi": "Thánh lễ đầu tiên diễn ra đêm Giáng sinh 1886. Nhà thờ chính thức khánh thành cuối năm 1887.",
       "en": "The first Mass took place on Christmas Eve 1886. The cathedral was formally inaugurated in late 1887.",
       "claim": "nha-tho-lon-date"
+    },
+    {
+      "date": "16.12.2022",
+      "vi": "Giáo dân dự lễ tạ ơn nhân 135 năm khánh thành. Trong buổi lễ, Tổng giám mục ghi nhận công sức của giáo xứ và những người góp phần trùng tu nhà thờ.",
+      "en": "Parishioners marked the 135th anniversary of the dedication with a thanksgiving Mass. The archbishop acknowledged the parish and donors who had helped restore the cathedral.",
+      "claim": "nha-tho-lon-milestone-16-12-2022"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Người Hà Nội quen gọi là Nhà thờ Lớn, còn tước hiệu của nhà thờ là Thánh Giuse. Đây là nhà thờ chính tòa của Tổng giáo phận Hà Nội. Trong dịp kỷ niệm ngày xây dựng, giáo dân nhiều nơi lại cùng về đây dự lễ với giáo xứ.",
+    "en": "Hanoians commonly call it Nhà thờ Lớn, the Great Church. Its dedication is to Saint Joseph, and it is the seat of the Archdiocese of Hà Nội. For its anniversary, worshippers from across the archdiocese joined the local parish here for Mass."
+  }
 }

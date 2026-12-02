@@ -56,7 +56,7 @@ const ids = new Set();
 for (const card of cards) {
   if (ids.has(card.id)) issues.push(card.id + ' · Mã trùng.');
   ids.add(card.id);
-  for (const [field,max] of [['name',Infinity],['tagline',12],['body',55],['wow',30]]) {
+  for (const [field,max] of [['name',Infinity],['tagline',12],['body',55],...(card.background?[['background',55]]:[]),['wow',30]]) {
     for (const lang of ['vi','en']) {
       const text = card[field]?.[lang]?.trim();
       if (!text || text.split(/\s+/).length > max) issues.push([card.id,field,lang,'độ dài'].join(' · '));
@@ -85,7 +85,7 @@ for (const card of cards) {
       entries.push({card,claim,source:s});
     }
   }
-  if (!covered.has('body') || !covered.has('wow')) issues.push(card.id + ' · Phần thẻ chưa gắn với nhận định.');
+  if (!covered.has('body') || !covered.has('wow') || (card.background && !covered.has('background'))) issues.push(card.id + ' · Phần thẻ chưa gắn với nhận định.');
 }
 const quests = JSON.parse(await readFile(path.join(root, 'data', 'quests.json'), 'utf8'));
 const byId = new Map(cards.map(card => [card.id, card]));

@@ -126,6 +126,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ngoc-son-background",
+      "text_en": "The approach tells its own story about writing. On Độc Tôn hill, the Pen Tower bears the words Tả Thanh Thiên, meaning to write on the blue sky. A little farther on, a peach-shaped stone inkstone stands before the red bridge.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Đền Ngọc Sơn",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Lối qua cầu còn là một câu chuyện về chữ nghĩa. Trên núi Độc Tôn, Tháp Bút mang chữ Tả Thanh Thiên, nghĩa là viết lên trời xanh. Đi thêm một đoạn sẽ gặp Đài Nghiên với nghiên đá tạc hình quả đào, rồi mới tới cầu Thê Húc.",
+          "matchTerms": [
+            "Doc Ton",
+            "Ink Slab",
+            "peach"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -147,5 +169,9 @@
       "en": "Hoàn Kiếm Lake and Ngọc Sơn Temple were jointly designated a special national heritage site.",
       "claim": "ngoc-son-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Lối qua cầu còn là một câu chuyện về chữ nghĩa. Trên núi Độc Tôn, Tháp Bút mang chữ Tả Thanh Thiên, nghĩa là viết lên trời xanh. Đi thêm một đoạn sẽ gặp Đài Nghiên với nghiên đá tạc hình quả đào, rồi mới tới cầu Thê Húc.",
+    "en": "The approach tells its own story about writing. On Độc Tôn hill, the Pen Tower bears the words Tả Thanh Thiên, meaning to write on the blue sky. A little farther on, a peach-shaped stone inkstone stands before the red bridge."
+  }
 }

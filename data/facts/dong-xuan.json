@@ -127,6 +127,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "dong-xuan-background",
+      "text_en": "The nearby Red River wharves help explain how a market inside the city served traders from much farther away. The Doumer Bridge and tramway later brought new routes for goods alongside the older river trade.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Chợ Đồng Xuân",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/cho-dong-xuan",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Vị trí gần bến sông Hồng giúp giải thích vì sao một chợ trong phố lại gắn bó với người buôn từ xa. Khi có thêm cầu Doumer và tàu điện, hàng qua Đồng Xuân theo cả đường sông lẫn những tuyến giao thương mới.",
+          "matchTerms": [
+            "cầu Doumer",
+            "đường ray tàu điện",
+            "bến sông Hồng"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -148,5 +170,9 @@
       "en": "Đồng Xuân Market was built near the old Cầu Đông market and the Red River landing.",
       "claim": "dong-xuan-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Vị trí gần bến sông Hồng giúp giải thích vì sao một chợ trong phố lại gắn bó với người buôn từ xa. Khi có thêm cầu Doumer và tàu điện, hàng qua Đồng Xuân theo cả đường sông lẫn những tuyến giao thương mới.",
+    "en": "The nearby Red River wharves help explain how a market inside the city served traders from much farther away. The Doumer Bridge and tramway later brought new routes for goods alongside the older river trade."
+  }
 }

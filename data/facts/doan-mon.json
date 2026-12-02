@@ -125,6 +125,27 @@
           ]
         }
       ]
+    },
+    {
+      "id": "doan-mon-background",
+      "text_en": "Beneath the royal passage, archaeologists uncovered a brick courtyard from the Lê dynasty. Deeper down lay a Trần-period path paved with lemon-blossom tiles. Those two walking surfaces preserve successive chapters of the capital under the same gateway.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
+          "title": "Doan Mon (Main Gate) - Imperial Citadel of Thang Long",
+          "url": "https://hoangthanhthanglong.vn/en/doan-mon-main-gate/",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Ngay dưới lối vua từng đi, các nhà khảo cổ tìm thấy một khoảng sân lát gạch thời Lê. Đào sâu hơn, họ gặp dấu một con đường thời Trần lát gạch hoa chanh. Hai mặt đường nằm chồng lên nhau kể lại hai đời kinh thành.",
+          "matchTerms": [
+            "lemon flower",
+            "paved courtyard"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -146,5 +167,9 @@
       "en": "The Central Sector of the Imperial Citadel, which includes Đoan Môn, was inscribed on the World Heritage List.",
       "claim": "doan-mon-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Ngay dưới lối vua từng đi, các nhà khảo cổ tìm thấy một khoảng sân lát gạch thời Lê. Đào sâu hơn, họ gặp dấu một con đường thời Trần lát gạch hoa chanh. Hai mặt đường nằm chồng lên nhau kể lại hai đời kinh thành.",
+    "en": "Beneath the royal passage, archaeologists uncovered a brick courtyard from the Lê dynasty. Deeper down lay a Trần-period path paved with lemon-blossom tiles. Those two walking surfaces preserve successive chapters of the capital under the same gateway."
+  }
 }

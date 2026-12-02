@@ -124,6 +124,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "phu-tay-ho-background",
+      "text_en": "In the worship of the Mother Goddesses, the three realms are sky, water, and mountains and forests. Rituals can bring together costume, music and dance, passing on stories of the spirits from one generation to the next.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "UNESCO · Phủ Tây Hồ",
+          "publisher": "UNESCO",
+          "url": "https://ich.unesco.org/en/RL/practices-related-to-the-viet-beliefs-in-the-mother-goddesses-of-three-realms-01064",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Trong tín ngưỡng thờ Mẫu Tam phủ, ba miền được nhắc đến là trời, nước và rừng núi. Những buổi lễ có thể kết hợp trang phục, âm nhạc và múa. Đó là một cách cộng đồng truyền lại chuyện về các vị thánh qua nhiều thế hệ.",
+          "matchTerms": [
+            "mountains and forests",
+            "costumes",
+            "dance"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -145,5 +167,9 @@
       "en": "UNESCO inscribed the Việt practice of worshipping the Mother Goddesses of Three Realms. Liễu Hạnh, honoured at this shrine, is central to that tradition.",
       "claim": "phu-tay-ho-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Trong tín ngưỡng thờ Mẫu Tam phủ, ba miền được nhắc đến là trời, nước và rừng núi. Những buổi lễ có thể kết hợp trang phục, âm nhạc và múa. Đó là một cách cộng đồng truyền lại chuyện về các vị thánh qua nhiều thế hệ.",
+    "en": "In the worship of the Mother Goddesses, the three realms are sky, water, and mountains and forests. Rituals can bring together costume, music and dance, passing on stories of the spirits from one generation to the next."
+  }
 }

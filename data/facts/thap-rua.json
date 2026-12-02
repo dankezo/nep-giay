@@ -149,6 +149,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "thap-rua-background",
+      "text_en": "In the legend, after defeating the Ming army, Lê Lợi takes a boat onto the lake and gives the sword back to the Golden Turtle. Hoàn Kiếm recalls that act of return. From the eastern shore you can see the tower’s rows of arched openings on the mound.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Đền Ngọc Sơn",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-hoan-kiem-va-den-ngoc-son-ctv-53wqrq",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Theo truyền thuyết, sau khi thắng quân Minh, vua Lê Lợi đi thuyền trên hồ và trao lại gươm cho Rùa Vàng. Tên Hoàn Kiếm nhắc đến lần trả gươm ấy. Ngoài đời, từ bờ đông có thể nhìn rõ những tầng cửa vòm của tháp trên gò giữa hồ.",
+          "matchTerms": [
+            "King Le Loi",
+            "Golden Turtle",
+            "tiered arched windows"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -170,5 +192,9 @@
       "en": "On 1 September the pedestrian zone around Hoàn Kiếm Lake opened, giving walkers a lakeside vantage point for Turtle Tower.",
       "claim": "thap-rua-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Theo truyền thuyết, sau khi thắng quân Minh, vua Lê Lợi đi thuyền trên hồ và trao lại gươm cho Rùa Vàng. Tên Hoàn Kiếm nhắc đến lần trả gươm ấy. Ngoài đời, từ bờ đông có thể nhìn rõ những tầng cửa vòm của tháp trên gò giữa hồ.",
+    "en": "In the legend, after defeating the Ming army, Lê Lợi takes a boat onto the lake and gives the sword back to the Golden Turtle. Hoàn Kiếm recalls that act of return. From the eastern shore you can see the tower’s rows of arched openings on the mound."
+  }
 }

@@ -26,7 +26,8 @@
       "id": "ba-dinh-body",
       "text_en": "On 2 September 1945, Hồ Chí Minh proclaimed Vietnam’s independence at Ba Đình Square.",
       "appearsIn": [
-        "body"
+        "body",
+        "history"
       ],
       "sources": [
         {
@@ -140,6 +141,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ba-dinh-background",
+      "text_en": "Before the mausoleum took its present form, people could see the shortlisted designs and comment on them. The exhibition reached Hải Phòng, Sơn La and Nghệ An as well as Hà Nội and Thái Nguyên.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Lăng Chủ tịch Hồ Chí Minh, nơi hội tụ tình cảm và niềm tin của nhân dân cả nước",
+          "publisher": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/lang-chu-tich-ho-chi-minh-noi-hoi-tu-tinh-cam-va-niem-tin-cua-nhan-dan-ca-nuoc-post502946.html",
+          "tier": 2,
+          "accessed": "2026-12-02",
+          "evidence": "Trước khi Lăng có hình dáng như hôm nay, người dân được xem và góp ý vào các bản thiết kế. Những phương án lọt qua vòng chọn được mang đi trưng bày từ Hải Phòng đến Sơn La, Nghệ An và cả ở Hà Nội, Thái Nguyên.",
+          "matchTerms": [
+            "trưng bày",
+            "Sơn La",
+            "Nghệ An"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -149,6 +172,12 @@
     "en": "Construction of the mausoleum began in 1973. It was inaugurated in 1975, thirty years after the Declaration of Independence was read in the square."
   },
   "milestones": [
+    {
+      "date": "02.09.1945",
+      "vi": "Đám đông tập hợp tại Ba Đình để nghe Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập. Ngày này trở thành ngày Quốc khánh.",
+      "en": "A crowd gathered at Ba Đình to hear Hồ Chí Minh read the Declaration of Independence. The anniversary is celebrated as National Day.",
+      "claim": "ba-dinh-body"
+    },
     {
       "date": "1970",
       "vi": "Các phương án thiết kế Lăng được trưng bày để người dân góp ý trước khi xây dựng.",
@@ -161,5 +190,9 @@
       "en": "Construction of the mausoleum began in 1973. It was inaugurated in 1975, thirty years after the Declaration of Independence was read in the square.",
       "claim": "ba-dinh-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Trước khi Lăng có hình dáng như hôm nay, người dân được xem và góp ý vào các bản thiết kế. Những phương án lọt qua vòng chọn được mang đi trưng bày từ Hải Phòng đến Sơn La, Nghệ An và cả ở Hà Nội, Thái Nguyên.",
+    "en": "Before the mausoleum took its present form, people could see the shortlisted designs and comment on them. The exhibition reached Hải Phòng, Sơn La and Nghệ An as well as Hà Nội and Thái Nguyên."
+  }
 }

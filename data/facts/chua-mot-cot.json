@@ -148,6 +148,27 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chua-mot-cot-background",
+      "text_en": "In the founding story, King Lý Thái Tông dreams that Quan Âm, seated on a lotus, takes his hand and draws him up. The monk Thiền Tuệ advises him to build the lotus seat he saw. The name Diên Hựu expresses a wish for lasting blessings.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Chùa Một Cột, cơ sở dữ liệu điểm đến",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "url": "https://csdl.vietnamtourism.gov.vn/dest/?item=54",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Theo chuyện xưa, vua Lý Thái Tông nằm mộng thấy Phật Quan Âm ngồi trên tòa sen và đưa tay dẫn mình lên. Nhà sư Thiền Tuệ khuyên vua dựng lại tòa sen trong mộng. Tên Diên Hựu gửi gắm lời cầu cho phúc lành bền lâu.",
+          "matchTerms": [
+            "Thiền Tuệ",
+            "phúc lành dài lâu"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -175,5 +196,9 @@
       "en": "The pavilion was rebuilt in its earlier form. This is the shrine visitors see today.",
       "claim": "chua-mot-cot-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Theo chuyện xưa, vua Lý Thái Tông nằm mộng thấy Phật Quan Âm ngồi trên tòa sen và đưa tay dẫn mình lên. Nhà sư Thiền Tuệ khuyên vua dựng lại tòa sen trong mộng. Tên Diên Hựu gửi gắm lời cầu cho phúc lành bền lâu.",
+    "en": "In the founding story, King Lý Thái Tông dreams that Quan Âm, seated on a lotus, takes his hand and draws him up. The monk Thiền Tuệ advises him to build the lotus seat he saw. The name Diên Hựu expresses a wish for lasting blessings."
+  }
 }

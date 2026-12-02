@@ -127,6 +127,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "long-bien-background",
+      "text_en": "The track between the steel trusses linked Hà Nội to Hải Phòng and the northern provinces. Trade below follows a different timetable. As the city lights come on, fruit deliveries from across the region converge on Long Biên wholesale market.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Hà Nội Go · Cầu Long Biên",
+          "publisher": "Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/place/cau-long-bien",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Đường ray ở giữa những dầm thép từng nối Hà Nội với Hải Phòng và các tỉnh phía bắc. Dưới chân cầu, hàng hóa lại có nhịp đi riêng. Khi lên đèn, những chuyến hoa quả từ nhiều nơi dồn về chợ đầu mối Long Biên.",
+          "matchTerms": [
+            "đường ray chạy giữa",
+            "Hải Phòng",
+            "hoa quả"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -148,5 +170,9 @@
       "en": "Withdrawing troops crossed Long Biên Bridge as they left Hanoi. The railway bridge witnessed the city changing hands.",
       "claim": "long-bien-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Đường ray ở giữa những dầm thép từng nối Hà Nội với Hải Phòng và các tỉnh phía bắc. Dưới chân cầu, hàng hóa lại có nhịp đi riêng. Khi lên đèn, những chuyến hoa quả từ nhiều nơi dồn về chợ đầu mối Long Biên.",
+    "en": "The track between the steel trusses linked Hà Nội to Hải Phòng and the northern provinces. Trade below follows a different timetable. As the city lights come on, fruit deliveries from across the region converge on Long Biên wholesale market."
+  }
 }

@@ -126,6 +126,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lich-su-background",
+      "text_en": "The museum compares the hall’s tiered silhouette to the bell tower of Keo Pagoda in Thái Bình. Along the galleries a lower roof reaches out beyond the walls on paired columns, sheltering the doors from sun and rain.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "The Vietnam National Museum of History - an impression of Indochinese architectural style",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Bảo tàng ví dáng mái cao của sảnh với tháp chuông chùa Keo ở Thái Bình. Ở các gian bên, mái dưới vươn xa khỏi tường, tựa trên hàng cột đôi. Đứng bên cửa có thể thấy phần mái ấy che nắng mưa cho cả lối vào.",
+          "matchTerms": [
+            "Keo Pagoda",
+            "protect the doors",
+            "double columns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lich-su-milestone-1929",
+      "text_en": "1929 · Construction began behind the Opera House. One side of the building faced the Red River at the end of what is now Trần Quang Khải Street.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "publisher": "Bảo tàng Lịch sử Quốc gia",
+          "title": "The Vietnam National Museum of History - an impression of Indochinese architectural style",
+          "url": "https://baotanglichsu.vn/en/Articles/3181/16824/the-vietnam-national-museum-of-history-an-impression-of-indochinese-architectural-style.html",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Công trình bắt đầu được xây trên khu đất sau Nhà hát Lớn. Một phía của tòa nhà hướng ra sông Hồng, ở cuối con đường nay là Trần Quang Khải.",
+          "matchTerms": [
+            "constructed in 1929",
+            "Red River"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -142,10 +185,20 @@
       "claim": "lich-su-event-1"
     },
     {
+      "date": "1929",
+      "vi": "Công trình bắt đầu được xây trên khu đất sau Nhà hát Lớn. Một phía của tòa nhà hướng ra sông Hồng, ở cuối con đường nay là Trần Quang Khải.",
+      "en": "Construction began behind the Opera House. One side of the building faced the Red River at the end of what is now Trần Quang Khải Street.",
+      "claim": "lich-su-milestone-1929"
+    },
+    {
       "date": "1932",
       "vi": "Bảo tàng Louis Finot khánh thành. Tòa nhà ở Tràng Tiền hiện thuộc Bảo tàng Lịch sử quốc gia.",
       "en": "The Louis Finot Museum was inaugurated. Its Tràng Tiền building now belongs to the Vietnam National Museum of History.",
       "claim": "lich-su-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Bảo tàng ví dáng mái cao của sảnh với tháp chuông chùa Keo ở Thái Bình. Ở các gian bên, mái dưới vươn xa khỏi tường, tựa trên hàng cột đôi. Đứng bên cửa có thể thấy phần mái ấy che nắng mưa cho cả lối vào.",
+    "en": "The museum compares the hall’s tiered silhouette to the bell tower of Keo Pagoda in Thái Bình. Along the galleries a lower roof reaches out beyond the walls on paired columns, sheltering the doors from sun and rain."
+  }
 }

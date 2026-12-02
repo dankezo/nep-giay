@@ -48,7 +48,8 @@ function cancelFootPath(){
 }
 const views=['street','high','shoulder','first','reverse'] as const;
 let viewIndex=0,ride:RideMode=null,flightStart=0,flightFrom:Point={x:0,z:0},speechUntil=0;
-let nextSpeech=1600;
+const speechFadeMs=300;
+let nextSpeech=2400;
 function viewLabel(){
  const b=$('#street-tools [data-act="view"]'),names=lang==='vi'?['Sa bàn','Từ trên cao','Sau vai','Góc thứ nhất','Góc đối diện']:['Diorama','Bird’s-eye view','Over the shoulder','First person','Reverse view'];
  b.innerHTML=icon('camera',21)+'<kbd aria-hidden="true">[V]</kbd>';b.setAttribute('aria-keyshortcuts','V');b.title=(lang==='vi'?'Đổi góc nhìn · ':'Change view · ')+names[viewIndex];b.setAttribute('aria-label',b.title+' [V]');b.dataset.viewName=names[viewIndex];
@@ -102,7 +103,7 @@ const numberOf=(id:string)=>String(world.landmarks.findIndex(l=>l.id===id)+1).pa
 const routeTo=(id:string)=>walker.route(landmark(id).arrival);
 function actionButton(act:string,ic:string,label:string,cls='primary'){return '<button class="'+cls+'" data-act="'+act+'">'+icon(ic,17)+esc(label)+'</button>'}
 function initShell(){
- $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true">[I]</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" hidden></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
+ $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true">[I]</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
 }
 function paintLabels(){
  document.documentElement.lang=lang;document.title=t('title')+' '+t('season')+' · Nếp Giấy';
@@ -247,14 +248,14 @@ function renderModal(){
  if(modalType==='passport'){title=t('passport');cap=stamps.size+' / '+world.landmarks.length+' '+t('stamps');content='<p>'+t('passportTip')+'</p><div class="stampgrid">'+world.landmarks.map(l=>'<button class="passport-stamp '+(stamps.has(l.id)?'collected':'')+'" data-modal-pick="'+l.id+'">'+illustration(l.id)+'<strong>'+esc(name(l.id))+'</strong><small>'+t(stamps.has(l.id)?'visited':'unvisited')+'</small></button>').join('')+'</div>'}
  if(modalType==='fact'){
   const f=fact(cardId),sources=new Map(f.claims.flatMap(c=>c.sources).map(s=>[s.url,s]));title=f.name[lang];cap=t('card')+' · '+numberOf(cardId);
-  content='<div class="factintro">'+stampPlate(cardId,true)+'<strong>'+esc(f.tagline[lang])+'</strong></div><p>'+esc(f.body[lang])+'</p>'+historyRows(f)+'<div class="factwow"><h3>'+icon('sun',17)+t('wow')+'</h3><p>'+esc(f.wow[lang])+'</p></div><h4>'+(lang==='vi'?'Nhìn kỹ':'Look closely')+'</h4><p>'+esc(observations[cardId][lang])+'</p><div class="study-links">'+(instance?.inspectLandmark?actionButton('study','compass',lang==='vi'?'Xoay mô hình':'Rotate the model','ink-button'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(observations[cardId].url)+'">'+(lang==='vi'?'Xem tư liệu gốc':'View the reference')+' ↗</a></div>'+(['ba-dinh','thap-rua','pho-duong-tau'].includes(cardId)?'<p class="scene-note">'+(lang==='vi'?({'ba-dinh':'Pháo hoa là hiệu ứng của trò chơi.','thap-rua':'Cảnh rùa ngậm gươm minh họa truyền thuyết.','pho-duong-tau':'Cơ cấu nâng hạ tàu là chi tiết tưởng tượng của sa bàn.'}[cardId]):({'ba-dinh':'The fireworks are a game effect.','thap-rua':'The turtle carrying a sword illustrates the legend.','pho-duong-tau':'The train lifts are an imagined diorama mechanism.'}[cardId]))+'</p>':'')+'<h4>'+t('source')+'</h4><div class="sources">'+[...sources.values()].map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.publisher)+' ↗</a>').join('')+'</div>';
+  content='<div class="factintro">'+stampPlate(cardId,true)+'<strong>'+esc(f.tagline[lang])+'</strong></div><p>'+esc(f.body[lang])+'</p>'+(f.background?'<p>'+esc(f.background[lang])+'</p>':'')+historyRows(f)+'<div class="factwow"><h3>'+icon('sun',17)+t('wow')+'</h3><p>'+esc(f.wow[lang])+'</p></div><h4>'+(lang==='vi'?'Nhìn kỹ':'Look closely')+'</h4><p>'+esc(observations[cardId][lang])+'</p><div class="study-links">'+(instance?.inspectLandmark?actionButton('study','compass',lang==='vi'?'Xoay mô hình':'Rotate the model','ink-button'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(observations[cardId].url)+'">'+(lang==='vi'?'Xem tư liệu gốc':'View the reference')+' ↗</a></div>'+(['ba-dinh','thap-rua','pho-duong-tau'].includes(cardId)?'<p class="scene-note">'+(lang==='vi'?({'ba-dinh':'Pháo hoa là hiệu ứng của trò chơi.','thap-rua':'Cảnh rùa ngậm gươm minh họa truyền thuyết.','pho-duong-tau':'Cơ cấu nâng hạ tàu là chi tiết tưởng tượng của sa bàn.'}[cardId]):({'ba-dinh':'The fireworks are a game effect.','thap-rua':'The turtle carrying a sword illustrates the legend.','pho-duong-tau':'The train lifts are an imagined diorama mechanism.'}[cardId]))+'</p>':'')+'<h4>'+t('source')+'</h4><div class="sources">'+[...sources.values()].map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.publisher)+' ↗</a>').join('')+'</div>';
  }
  if(modalType==='help'){title=t('help');cap=t('scene');content='<p>'+t('guideHelp')+'</p><p>'+t('tip')+'</p>'+actionButton('explore','compass',t('dismiss'))}
  if(modalType==='credits'){title=t('credits');cap='Nếp Giấy';content='<p>'+t('paperNote')+'</p><div class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Shikhar · papercraft ↗</a><a href="https://fonts.google.com" target="_blank" rel="noopener">Playfair Display · Source Sans 3 ↗</a></div>'}
  if(modalType==='complete'){title=t('complete');cap=t('passport');content=stampPlate('thap-rua',true)+'<p>'+t('finishDetail')+'</p>'+actionButton('passport','book',t('passport'))}
  const tabs:[string,string,keyof typeof vi][]=[['journal','leaf','fieldbook'],['list','list','all'],['map','map','openMap'],['passport','stamp','passport'],['options','sun','options'],['help','help','help']];
  const contents=tabs.map(([key,sym,label])=>'<button class="chapter" data-nav="'+key+'" data-act="'+key+'" aria-current="'+(key===modalType?'page':'false')+'">'+icon(sym,17)+'<span>'+t(label)+'</span></button>').join('');
- $('.dialogbody').innerHTML='<div class="folio-left"><div class="book-imprint">Nếp Giấy</div><div class="cover-title">'+t('title')+'<br><em>'+t('season')+'</em></div><div class="cover-art">'+illustration('thap-rua')+'</div><nav class="chapters" aria-label="'+t('journal')+'">'+contents+'</nav><div class="book-progress">'+icon('stamp',14)+stamps.size+' / '+world.landmarks.length+' '+t('stamps')+'</div></div><div class="folio-page"><button data-act="close" class="dialog-close" aria-label="'+t('close')+'">'+icon('close',18)+'</button><div class="cap">'+esc(cap)+'</div><h2 id="dialogtitle">'+esc(title)+'</h2><div class="folio-content">'+content+'</div><div class="sprig" aria-hidden="true">'+leafSprig+'</div></div>';
+ $('.dialogbody').innerHTML='<div class="folio-left"><div class="book-imprint">Nếp Giấy</div><div class="cover-title">'+t('title')+'<br><em>'+t('season')+'</em></div><div class="cover-art">'+illustration('thap-rua')+'</div><nav class="chapters" aria-label="'+t('journal')+'">'+contents+'</nav><div class="book-progress">'+icon('stamp',14)+stamps.size+' / '+world.landmarks.length+' '+t('stamps')+'</div></div><div class="folio-page"><button data-act="close" class="dialog-close" aria-label="'+t('close')+'">'+icon('close',18)+'</button><div class="cap">'+esc(cap)+'</div><h2 id="dialogtitle">'+esc(title)+'</h2><div class="folio-content'+(modalType==='fact'?' landmark-reading':'')+'">'+content+'</div><div class="sprig" aria-hidden="true">'+leafSprig+'</div></div>';
 
 }
 function changeLang(value:Lang){manualLang=true;save('language',value);lang=value;if(validLang(urlLang)){const u=new URL(location.href);u.searchParams.set('lang',value);history.replaceState(null,'',u)}paintLabels()}
@@ -382,26 +383,36 @@ function tick(now:number){
    moved=!waiting&&walker.advanceWaypoints(speed*dt*testRate,guide);
    if(!waiting&&(!moved||!guide.length)){auto=false;if(streetRide())endRide();updateProgress(true)}
   }
-  if(now>=nextSpeech&&!ride){
+  if(!speaking&&now>=nextSpeech&&!ride){
    nextSpeech=now+350;
    const speaker=instance.nearbySpeaker?.(walker.pos);
    if(speaker){
     const line=nextBanter(speaker.kind,lang);
-    speaking=speaker.anchor;speechUntil=now+readingTime(line);
-    nextSpeech=speechUntil+450+Math.random()*650;
-    $('#npc-line').textContent=line;
+    speaking=speaker.anchor;
+    speechUntil=now+readingTime(line)+(reduce.matches?0:speechFadeMs);
+    npcBubble.textContent=line;
    }
   }
   if(moved){phase++;if(!hasMoved){performance.mark('first-movement');hasMoved=true;$('#place-title').hidden=true;}instance.setHero(walker.pos,walker.heading,'walk');instance.setCameraTarget(walker.pos);if(auto&&target&&now-lastUi>=200)instance.showGuide([walker.pos,...guide],'both');updateProgress()}
   else if(phase>0){instance.setHero(walker.pos,walker.heading,'idle');phase=0;updateProgress(true)}
  }
- if(modalType||studyId||ride||now>=speechUntil)speaking=null;
- const bubble=$('#npc-line'),pin=speaking?.(walker.pos);
- bubble.hidden=!pin;if(pin){bubble.style.left=pin.x+'px';bubble.style.top=pin.z+'px';}
- else if(speaking){speaking=null;nextSpeech=now+350;}
+ if(modalType||studyId||ride)speaking=null;
+ const pin=speaking?.(walker.pos);
+ const visible=!!pin&&now<speechUntil;
+ if(pin){
+  npcBubble.style.left=pin.x+'px';npcBubble.style.top=pin.z+'px';
+ }
+ if(npcBubble.ariaHidden!==String(!visible)){
+  npcBubble.ariaHidden=String(!visible);
+  if(!visible)nextSpeech=now+(reduce.matches?0:speechFadeMs)+2000+Math.random()*1500;
+ }
+ // Keep tracking the speaker through the fade, including when the camera moves.
+ if(!pin||now>=speechUntil+speechFadeMs)speaking=null;
  positionReadPrompt();requestAnimationFrame(tick);
 }
 initShell();paintLabels();
+const npcBubble=$('#npc-line');
+npcBubble.style.setProperty('--speech-fade',speechFadeMs+'ms');
 const drawing=$('#scene');
 drawing.addEventListener('pointerdown',e=>{if(!studyId)return;drag={x:e.clientX,y:e.clientY};drawing.setPointerCapture(e.pointerId);});
 drawing.addEventListener('pointermove',e=>{if(!studyId||!drag)return;orbit-=(e.clientX-drag.x)*.011;elevation=Math.max(.04,Math.min(1.23,elevation+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};poseStudy();});

@@ -5,17 +5,17 @@
     "en": "Ô Quan Chưởng Gate"
   },
   "coords": {
-    "lat": 21.0373333,
-    "lon": 105.8521111,
-    "coordsSource": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong"
+    "lat": 21.03733,
+    "lon": 105.8522,
+    "coordsSource": "https://mapcarta.com/W700627452"
   },
   "tagline": {
     "vi": "Dưới vọng lâu của một cửa ô",
     "en": "Beneath the gatehouse"
   },
   "body": {
-    "vi": "Ở đầu Hàng Chiếu, người qua phố vẫn đi dưới những vòm cổng của Đông Hà Môn. Vọng lâu phía trên từng dùng để canh gác. Một tấm bia do Tổng đốc Hoàng Diệu cho lập còn ghi lệnh cấm lính cửa ô sách nhiễu dân qua lại.",
-    "en": "At the end of Hàng Chiếu, people still pass beneath the arches of Đông Hà Gate. A watchtower looks down on the crossing. A surviving stele commissioned by Governor Hoàng Diệu records an order forbidding guards to harass people passing through."
+    "vi": "Ở đầu Hàng Chiếu, người qua phố vẫn đi dưới những vòm của Đông Hà Môn. Phía trên là vọng lâu dùng để canh gác. Trên mặt tường quay về Hàng Chiếu còn tấm bia ghi lệnh cấm sách nhiễu dân buôn bán trên sông, dưới chợ.",
+    "en": "At the end of Hàng Chiếu, people still pass beneath the arches of Đông Hà Gate. A watch pavilion rises above them. On the wall facing Hàng Chiếu, a stone inscription forbids officials to harass people trading on the river or at the market."
   },
   "wow": {
     "vi": "Nhìn lên cổng vòm, bạn sẽ thấy tên cũ của cửa ô là Đông Hà Môn.",
@@ -30,16 +30,15 @@
       ],
       "sources": [
         {
-          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
-          "title": "Trưng bày online: Hà Nội và những cửa ô - Trưng bày online Hoàng Thành Thăng Long - Online exhibition of The Imperial Citadel of Thang Long",
-          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/2736/",
+          "title": "Cửa ô Quan Chưởng",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
           "tier": 1,
-          "accessed": "2026-11-30",
-          "evidence": "Triển lãm ghi vị trí, cửa chính và hai cửa phụ dưới vọng lâu.",
+          "accessed": "2026-12-02",
+          "evidence": "Cục Du lịch ghi vị trí, cửa chính và hai cửa phụ dưới vọng lâu.",
           "matchTerms": [
-            "Hàng Chiếu",
-            "02 cửa phụ",
-            "vọng lâu"
+            "vọng lâu",
+            "hai cửa phụ"
           ]
         }
       ]
@@ -52,15 +51,15 @@
       ],
       "sources": [
         {
-          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
-          "title": "Trưng bày online: Hà Nội và những cửa ô - Trưng bày online Hoàng Thành Thăng Long - Online exhibition of The Imperial Citadel of Thang Long",
-          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/2736/",
+          "title": "Cửa ô Quan Chưởng",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
           "tier": 1,
-          "accessed": "2026-11-30",
+          "accessed": "2026-12-02",
           "evidence": "Tên Đông Hà Môn nằm trên cổng vòm.",
           "matchTerms": [
             "Đông Hà Môn",
-            "cổng vòm"
+            "ba chữ Hán"
           ]
         }
       ]
@@ -70,17 +69,19 @@
       "appearsIn": [
         "body"
       ],
-      "text_en": "At the end of Hàng Chiếu, people still pass beneath the arches of Đông Hà Gate. A watchtower looks down on the crossing. A surviving stele commissioned by Governor Hoàng Diệu records an order forbidding guards to harass people passing through.",
+      "text_en": "At the end of Hàng Chiếu, people still pass beneath the arches of Đông Hà Gate. A watch pavilion rises above them. On the wall facing Hàng Chiếu, a stone inscription forbids officials to harass people trading on the river or at the market.",
       "sources": [
         {
-          "publisher": "Trung tâm Bảo tồn di sản Thăng Long – Hà Nội",
-          "title": "Trưng bày online: Hà Nội và những cửa ô - Trưng bày online Hoàng Thành Thăng Long - Online exhibition of The Imperial Citadel of Thang Long",
-          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "url": "https://hoankiem360.tourism.vn/chi_tiet_di_tich_lich_su/cong-o-quan-chuong.html",
+          "title": "Cổng Ô Quan Chưởng",
+          "publisher": "Du lịch Hoàn Kiếm",
           "tier": 1,
-          "accessed": "2026-12-01",
-          "evidence": "Ở đầu Hàng Chiếu, người qua phố vẫn đi dưới những vòm cổng của Đông Hà Môn. Vọng lâu phía trên từng dùng để canh gác. Một tấm bia do Tổng đốc Hoàng Diệu cho lập còn ghi lệnh cấm lính cửa ô sách nhiễu dân qua lại.",
+          "accessed": "2026-12-02",
+          "evidence": "Ở đầu Hàng Chiếu, người qua phố vẫn đi dưới những vòm của Đông Hà Môn. Phía trên là vọng lâu dùng để canh gác. Trên mặt tường quay về Hàng Chiếu còn tấm bia ghi lệnh cấm sách nhiễu dân buôn bán trên sông, dưới chợ.",
           "matchTerms": [
-            "Hoàng Diệu"
+            "Hàng Chiếu",
+            "Thân cấm khư tệ",
+            "trên sông"
           ]
         }
       ]
@@ -93,11 +94,11 @@
       ],
       "sources": [
         {
-          "title": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội · Ô Quan Chưởng",
-          "publisher": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội",
-          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/2736/",
+          "title": "Cửa ô Quan Chưởng",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
           "tier": 1,
-          "accessed": "2026-12-01",
+          "accessed": "2026-12-02",
           "evidence": "1749 · Cửa ô được xây năm Cảnh Hưng thứ mười, ở phía đông thành Thăng Long.",
           "matchTerms": [
             "1749",
@@ -108,21 +109,44 @@
     },
     {
       "id": "o-quan-chuong-event-1",
-      "text_en": "1882 · Governor Hoàng Diệu ordered a stone inscription forbidding guards to harass people passing through the gate. The stele survives here.",
+      "text_en": "1881 · The inscription on the Hàng Chiếu side records an order by Hoàng Diệu and Hoàng Văn Xứng forbidding harassment of marketgoers and river traders.",
       "appearsIn": [
         "history"
       ],
       "sources": [
         {
-          "title": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội · Ô Quan Chưởng",
-          "publisher": "Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội",
-          "url": "https://trungbayonline.hoangthanhthanglong.vn/TLCO/QuanChuong",
+          "url": "https://hoankiem360.tourism.vn/chi_tiet_di_tich_lich_su/cong-o-quan-chuong.html",
+          "title": "Cổng Ô Quan Chưởng",
+          "publisher": "Du lịch Hoàn Kiếm",
           "tier": 1,
-          "accessed": "2026-12-01",
-          "evidence": "1882 · Tổng đốc Hoàng Diệu cho khắc bia cấm lính gác sách nhiễu người qua cửa ô. Tấm bia còn được lưu giữ tại đây.",
+          "accessed": "2026-12-02",
+          "evidence": "Theo bản ghi tấm bia phía Hàng Chiếu, Hoàng Diệu và Hoàng Văn Xứng ra lệnh cấm gây khó dễ cho người đi chợ và người buôn bán trên sông.",
           "matchTerms": [
-            "1882",
-            "Hoàng Diệu"
+            "1881",
+            "Hoàng Văn Xứng",
+            "trên sông"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "o-quan-chuong-background",
+      "text_en": "The gate faced the Red River wharves, with Hàng Chiếu at its back. Boats brought woven sedge mats here from Ninh Bình, Thái Bình and Nam Định. The street’s name, Mat Street, still marks the city end of that river journey.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "url": "https://vietnamtourism.vn/index.php/tourism/items/2736/",
+          "title": "Cửa ô Quan Chưởng",
+          "publisher": "Cục Du lịch Quốc gia Việt Nam",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Mặt trước cửa ô trông ra phía bến sông Hồng, mặt sau nối với Hàng Chiếu. Chiếu cói từ Ninh Bình, Thái Bình, Nam Định từng theo thuyền lên bán ở đây. Một cái tên phố còn ghi dấu cả đường đi của món hàng.",
+          "matchTerms": [
+            "chiếu cói",
+            "Thái Bình",
+            "đường sông"
           ]
         }
       ]
@@ -142,10 +166,14 @@
       "claim": "o-quan-chuong-date"
     },
     {
-      "date": "1882",
-      "vi": "Tổng đốc Hoàng Diệu cho khắc bia cấm lính gác sách nhiễu người qua cửa ô. Tấm bia còn được lưu giữ tại đây.",
-      "en": "Governor Hoàng Diệu ordered a stone inscription forbidding guards to harass people passing through the gate. The stele survives here.",
+      "date": "1881",
+      "vi": "Theo bản ghi tấm bia phía Hàng Chiếu, Hoàng Diệu và Hoàng Văn Xứng ra lệnh cấm gây khó dễ cho người đi chợ và người buôn bán trên sông.",
+      "en": "The inscription on the Hàng Chiếu side records an order by Hoàng Diệu and Hoàng Văn Xứng forbidding harassment of marketgoers and river traders.",
       "claim": "o-quan-chuong-event-1"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Mặt trước cửa ô trông ra phía bến sông Hồng, mặt sau nối với Hàng Chiếu. Chiếu cói từ Ninh Bình, Thái Bình, Nam Định từng theo thuyền lên bán ở đây. Một cái tên phố còn ghi dấu cả đường đi của món hàng.",
+    "en": "The gate faced the Red River wharves, with Hàng Chiếu at its back. Boats brought woven sedge mats here from Ninh Bình, Thái Bình and Nam Định. The street’s name, Mat Street, still marks the city end of that river journey."
+  }
 }

@@ -146,6 +146,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "nha-hat-lon-background",
+      "text_en": "Architects Harlay and Broyer looked to the Opéra Garnier in Paris when designing the theatre at the end of Tràng Tiền. From the square in Hà Nội, step back far enough to take in the domes and sculpted reliefs above the colonnade together.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Nhà hát Lớn Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Hai kiến trúc sư Harlay và Broyer tham khảo nhà hát Opéra Garnier ở Paris khi thiết kế công trình đầu phố Tràng Tiền. Ở Hà Nội, chính khoảng trống trước hàng cột cho phép bạn lùi đủ xa để nhìn mái vòm và phù điêu trong cùng một khung hình.",
+          "matchTerms": [
+            "Harlay",
+            "Broyer",
+            "Garnier"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nha-hat-lon-milestone-19-08-1945",
+      "text_en": "19.08.1945 · People gathered in the square and then marched to take control of the city’s institutions during the August uprising in Hà Nội.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "publisher": "Cổng du lịch Hà Nội",
+          "title": "Nhà hát Lớn Hà Nội",
+          "url": "https://hanoigo.hanoi.gov.vn/destination/nha-hat-lon-ha-noi",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Từ cuộc mít tinh trước nhà hát, đoàn người tỏa đi giành chính quyền trong cuộc khởi nghĩa tháng Tám ở Hà Nội.",
+          "matchTerms": [
+            "19/8/1945",
+            "giành chính quyền"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -162,6 +205,12 @@
       "claim": "nha-hat-lon-date"
     },
     {
+      "date": "19.08.1945",
+      "vi": "Từ cuộc mít tinh trước nhà hát, đoàn người tỏa đi giành chính quyền trong cuộc khởi nghĩa tháng Tám ở Hà Nội.",
+      "en": "People gathered in the square and then marched to take control of the city’s institutions during the August uprising in Hà Nội.",
+      "claim": "nha-hat-lon-milestone-19-08-1945"
+    },
+    {
       "date": "02.03.1946",
       "vi": "Các đại biểu Quốc hội khóa I họp kỳ đầu tiên ngay trong nhà hát.",
       "en": "The first National Assembly of Vietnam convened its opening session inside the theatre.",
@@ -173,5 +222,9 @@
       "en": "The theatre underwent a major restoration more than eight decades after its completion.",
       "claim": "nha-hat-lon-event-2"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Hai kiến trúc sư Harlay và Broyer tham khảo nhà hát Opéra Garnier ở Paris khi thiết kế công trình đầu phố Tràng Tiền. Ở Hà Nội, chính khoảng trống trước hàng cột cho phép bạn lùi đủ xa để nhìn mái vòm và phù điêu trong cùng một khung hình.",
+    "en": "Architects Harlay and Broyer looked to the Opéra Garnier in Paris when designing the theatre at the end of Tràng Tiền. From the square in Hà Nội, step back far enough to take in the domes and sculpted reliefs above the colonnade together."
+  }
 }

@@ -148,6 +148,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "tran-quoc-background",
+      "text_en": "Each arched niche in the stupa holds a figure of Amitābha Buddha. Follow the rows upward and the figures give way to a stone lotus at the summit. Its silhouette changes from one tier to the next.",
+      "appearsIn": [
+        "background"
+      ],
+      "sources": [
+        {
+          "title": "Chùa Trấn Quốc",
+          "publisher": "Bảo tàng Lịch sử quốc gia",
+          "url": "https://baotanglichsu.vn/vi/Articles/3096/6463/chua-tran-quoc-ngoi-chua-co-nhat-thang-long.html",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Nhìn gần bảo tháp sẽ thấy các ô vòm đều có tượng Phật A Di Đà. Đưa mắt từ chân lên đỉnh, những hàng tượng nhường chỗ cho đài sen bằng đá. Bảo tháp vì thế có thể đọc theo từng tầng, từ hình người đến hình hoa.",
+          "matchTerms": [
+            "Phật A Di Đà",
+            "cửu phẩm liên hoa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tran-quoc-milestone-1959",
+      "text_en": "1959 · During a visit to Hà Nội, the president of India presented the pagoda with a bodhi tree. The tree in the grounds recalls a diplomatic encounter between the two countries.",
+      "appearsIn": [
+        "history"
+      ],
+      "sources": [
+        {
+          "publisher": "HanoiGo · Thành phố Hà Nội",
+          "title": "West Lake — Hà Nội Go",
+          "url": "https://hanoigo.hanoi.gov.vn/en/place/ho-tay-ctv-cta905",
+          "tier": 1,
+          "accessed": "2026-12-02",
+          "evidence": "Trong chuyến thăm Hà Nội, Tổng thống Ấn Độ tặng chùa cây bồ đề. Cây trong sân lưu lại một cuộc gặp ngoại giao giữa hai nước.",
+          "matchTerms": [
+            "bodhi tree",
+            "1959"
+          ]
+        }
+      ]
     }
   ],
   "reviewed": true,
@@ -164,10 +206,20 @@
       "claim": "tran-quoc-event-1"
     },
     {
+      "date": "1959",
+      "vi": "Trong chuyến thăm Hà Nội, Tổng thống Ấn Độ tặng chùa cây bồ đề. Cây trong sân lưu lại một cuộc gặp ngoại giao giữa hai nước.",
+      "en": "During a visit to Hà Nội, the president of India presented the pagoda with a bodhi tree. The tree in the grounds recalls a diplomatic encounter between the two countries.",
+      "claim": "tran-quoc-milestone-1959"
+    },
+    {
       "date": "1998",
       "vi": "Bảo tháp Lục độ đài sen được xây trong khuôn viên chùa. Mốc này ghi tuổi của bảo tháp, còn lịch sử chùa lâu đời hơn nhiều.",
       "en": "The lotus stupa was built in the pagoda grounds. This date belongs to the tower, while the pagoda itself is much older.",
       "claim": "tran-quoc-date"
     }
-  ]
+  ],
+  "background": {
+    "vi": "Nhìn gần bảo tháp sẽ thấy các ô vòm đều có tượng Phật A Di Đà. Đưa mắt từ chân lên đỉnh, những hàng tượng nhường chỗ cho đài sen bằng đá. Bảo tháp vì thế có thể đọc theo từng tầng, từ hình người đến hình hoa.",
+    "en": "Each arched niche in the stupa holds a figure of Amitābha Buddha. Follow the rows upward and the figures give way to a stone lotus at the summit. Its silhouette changes from one tier to the next."
+  }
 }
