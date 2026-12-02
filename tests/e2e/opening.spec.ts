@@ -25,11 +25,15 @@ test('portrait admission uses a quiet dissolve and the first tap opens the guide
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
  try{
   const page=await context.newPage();
+  await page.addInitScript(()=>document.addEventListener('animationstart',e=>{
+   if(e.animationName==='print-dissolve')document.body.dataset.dissolved='true';
+  }));
   await page.goto(baseURL+'/?lang=en&style=swap-test');
   await page.getByRole('button',{name:'Play in portrait'}).tap();
   await expect(page.locator('body')).toHaveAttribute('data-style','swap-test');
   const loader=page.locator('#loading');
   await expect(loader).toHaveAttribute('data-reveal','dissolve');
+  await expect(page.locator('body')).toHaveAttribute('data-dissolved','true');
   await page.locator('#manual').tap();
   await expect(page.locator('#dlg')).toBeVisible();
   await expect(loader).toBeHidden();await expect(page.locator('.opening-map')).toHaveCount(0);
