@@ -329,10 +329,15 @@ function wafer(outline:Pt[]) {
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();return geo;
 }
 const clustered=wafer(clusterOut),palmate=wafer(palmateOut);
+const sauLeaf=wafer([[0,0],[-.19,.28],[-.17,.61],[.02,.93],[.15,.54],[.14,.23]]);
+const bangLeaf=wafer([[0,0],[-.21,.25],[-.36,.61],[-.28,.85],[0,.96],[.28,.84],[.34,.61],[.17,.23]]);
 export function tree(seed:number){
  const m=new Card(),r=rng(8218+seed),height=1.57+r()*.30;
  const palettes=[['#8f993e','#d7b84c','#dac151','#9b9e43'],['#ae8533','#d8a03a','#e9ae46','#c48533'],['#957234','#d38530','#ed993b','#e4aa45'],['#556c36','#8b9846','#acaa52','#a7953d'],['#967736','#cb9b3d','#eac256','#cd9f45']];
- const pal=palettes[seed%palettes.length],wood=['#694b34','#745539','#775a39'][seed%3];
+ const sau=seed%5===0,bang=seed%5===3;
+ const pal=sau?['#496d4b','#668955','#87994f','#739554']:bang?['#596f40','#96a154','#bd9951','#9a6b43']:palettes[seed%palettes.length];
+ const leaf=sau?sauLeaf:bang?bangLeaf:palmate,leafCount=sau||bang?22:28;
+ const wood=['#694b34','#745539','#775a39'][seed%3];
  const scale=height/1.65,V=(x:number,y:number,z:number)=>new T.Vector3(x*scale,y*scale,z*scale);
  const foot=V(0,.02,0),bent=V(-.105,.58,.04),fork=V(.08,1.03,-.025);
  m.branch(foot,bent,.134,.11,wood);m.branch(bent,fork,.109,.078,wood);
@@ -340,7 +345,9 @@ export function tree(seed:number){
    m.branch(V(0,.22,0),V(.235*Math.cos(a),.02,.235*Math.sin(a)),.082,.022,wood);}
  for(let arm=0;arm<9;arm++){const a=arm*2.40+r()*.19,rad=.62+r()*.22;
    const start=arm%2?bent:fork,elbow=V(Math.cos(a)*rad*.52,1.19+r()*.28,Math.sin(a)*rad*.52);
-   const tip=V(Math.cos(a)*rad,(arm<6?1.7:2.09)+r()*.38,Math.sin(a)*rad);
+   const reach=bang?rad*(arm<6?1.11:.65):rad;
+   const crownHeight=bang?(arm<6?1.64:2.12)+r()*.12:(arm<6?1.7:2.09)+r()*.38;
+   const tip=V(Math.cos(a)*reach,crownHeight,Math.sin(a)*reach);
    m.branch(start,elbow,arm%2?.070:.088,.052,wood);m.branch(elbow,tip,.054,.020,wood);
    const twig=tip.clone().add(V(Math.cos(a+.82)*.29,.17,Math.sin(a+.82)*.29));m.branch(tip,twig,.028,.009,wood);
    const yaw=-a+Math.PI/2,span=.63+r()*.17;
@@ -349,10 +356,10 @@ export function tree(seed:number){
     const turn=yaw+tier*2.13,puff=span*(1.20-.14*tier);
     m.add(clustered,tip.x+.10*Math.cos(turn),tip.y+.08*tier,tip.z+.12*Math.sin(turn),puff*1.43,puff,1,pal[tier],skin.leaf,-.91+.11*tier,turn,.22);
    }
-   for(let j=0;j<28;j++){const theta=j*2.399+r()*.41,rad=Math.sqrt((j+.35)/28)*span*.79,dx=Math.cos(theta)*rad,dz=Math.sin(theta)*rad;
+   for(let j=0;j<leafCount;j++){const theta=j*2.399+r()*.41,rad=Math.sqrt((j+.35)/leafCount)*span*.79,dx=Math.cos(theta)*rad,dz=Math.sin(theta)*rad;
      const x=tip.x+dx,y=tip.y+.30*(1-rad/span)+(r()-.5)*.15,z=tip.z+dz,sz=.14+r()*.17;
      const rot=-theta+Math.PI/2,rz=(r()-.5)*1.05;
-     m.add(palmate,x,y,z,sz*.95,sz,1,pal[1+Math.floor(r()*3)],skin.leaf,-.48-r()*.82,rot,rz);
+     m.add(leaf,x,y,z,sz*(sau?.74:1),sz*(bang?1.15:1),1,pal[1+Math.floor(r()*3)],skin.leaf,-.48-r()*.82,rot,rz);
      if(j%11===0)m.beam([x,y,z],[x+.044*Math.cos(theta),y+.073,z+.044*Math.sin(theta)],.009,pal[0]);
    }
  }

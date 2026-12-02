@@ -166,7 +166,7 @@ export class WalkSurface {
       this.gardenZones=this.plots.filter(s=>['ho-guom','pho-co','pho-phap','di-san'].includes(s.district))
         .map(s=>({center:s,radius:s.district==='di-san'?14:21}));
       this.outerBoundary=this.plots.find(s=>s.id==='long-bien');
-      for(const o of this.placements.filter(o=>o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall'))){
+      for(const o of this.placements.filter(o=>o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall')||o.key==='sanitation')){
         const margin=o.size*1.65;
         for(let x=Math.floor((o.x-margin)/8);x<=Math.floor((o.x+margin)/8);x++)
          for(let z=Math.floor((o.z-margin)/8);z<=Math.floor((o.z+margin)/8);z++){
@@ -242,7 +242,12 @@ export class WalkSurface {
   contains(p:Point){
     if(!Number.isFinite(p.x)||!Number.isFinite(p.z))return false;
     const cell=Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE);
-    if((this.solidLots.get(cell)??[]).some(l=>l.key.startsWith('tree')&&length(l,p)<rootRadius(l.size)))return false;
+    if((this.solidLots.get(cell)??[]).some(l=>{
+      if(l.key.startsWith('tree'))return length(l,p)<rootRadius(l.size);
+      if(l.key!=='sanitation'&&l.key!=='stall1'&&l.key!=='stall4')return false;
+      const x=p.x-l.x,z=p.z-l.z,c=Math.cos(l.rot),sn=Math.sin(l.rot);
+      return Math.abs(x*c-z*sn)<.57*l.size+.08&&Math.abs(x*sn+z*c)<.32*l.size+.08;
+    }))return false;
     if(this.fixtures.some(q=>length(q,p)<q.radius)||this.monuments.some(q=>length(q,p)<q.radius))return false;
     for(const s of this.plots){
       if(!onParcel(s,p))continue;

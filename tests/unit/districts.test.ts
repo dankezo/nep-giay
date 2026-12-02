@@ -7,6 +7,20 @@ import {streetHouse} from '../../styles/papercraft-autumn/townhouses';
 
 const world=composeDistricts(raw),streets=new Streets(world),survey=new Streets(raw);
 describe('Mặt bằng các khu phố',()=>{
+ it('đặt xe hàng trên đất khô, giữ điểm đứng trước quầy và tách xe gom rác khỏi đồ ăn',()=>{
+  const s=streets.surface,lots=s.placements;
+  const food=lots.filter(l=>l.key==='stall1'||l.key==='stall4'),bins=lots.filter(l=>l.key==='sanitation');
+  expect(new Set(lots.filter(l=>l.key.startsWith('garden')).map(l=>l.key)).size).toBe(9);
+  for(const key of ['stall1','stall4'])expect(food.filter(l=>l.key===key).length).toBeGreaterThan(3);
+  expect(bins.length).toBeGreaterThan(0);
+  for(const l of [...food,...bins]){
+   expect(s.isWater(l)).toBe(false);
+   expect(s.travel(l)).toBeNull();
+   const front={x:l.x+1.12*Math.sin(l.rot),z:l.z+1.12*Math.cos(l.rot)};
+   expect(s.travel(front),l.key+' '+l.x+', '+l.z).toBe('foot');
+  }
+  for(const bin of bins)for(const f of food)expect(Math.hypot(bin.x-f.x,bin.z-f.z)).toBeGreaterThanOrEqual(6);
+ });
  it('đặt mọi mẫu nhà mới lên lô có thật và giữ mặt tiền trong khoảng chừa cho hè',()=>{
   const lots=new Set(streets.surface.placements.map(p=>p.key));
   for(const type of Object.values(townhouse)){

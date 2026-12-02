@@ -1,4 +1,4 @@
-import {plantTrees} from './green-spaces';
+import {clearsWays,plantTrees,rootRadius} from './green-spaces';
 import {alleyRow,cathedralRow,lakeRow,railwayRow,silkRow,streetRow,townhouse as h} from './house-frontages';
 import type {Point,World,StreetSurface} from './contract';
 import type {Site} from './contract';
@@ -138,9 +138,9 @@ export function districtPlacements(world:World,street:StreetSurface){
    const r=rng(((ix+u)*79831^(iz+v)*19289)>>>0),p={x:(ix+u)*4+(r()-.5)*1.3,z:(iz+v)*4+(r()-.5)*1.3};
    if(!landmarkClear(p)||street.isWater(p)||margin(p)<1.22||street.alleys.some(a=>dist(p,projection(p,a.a,a.b))<a.radius+1.12)||homes.some(q=>dist(q.p,p)<q.r+1.14))continue;
    const i=Math.floor(r()*10);
-   if(i<7)place('garden'+i%5,p,r()*6.28,1.18);
+   if(i<7)place('garden'+i%9,p,r()*6.28,1.18);
    if(i<5)place('tree'+i,p,r()*6.28,1.03+r()*.46);
-   else if(i>=7)place('garden'+i%5,p,r()*6.28,1.26);
+   else if(i>=7)place('garden'+i%9,p,r()*6.28,1.26);
   }
  }
  const dao=features.find(s=>s.id==='hang-dao');
@@ -161,7 +161,7 @@ export function districtPlacements(world:World,street:StreetSurface){
   if(s.kind!=='court'&&s.kind!=='shore')continue;
   for(const side of [-1,1])for(let j=0;j<3;j++){
    const p=groundCoordinates(s,side*(s.halfWidth+.73),s.halfDepth+.45+j*(s.apron-.35)/3);
-   if(!street.contains(p)&&!street.isWater(p))place('garden'+((i+j)%5),p,s.angle+.7*j,.92);
+   if(!street.contains(p)&&!street.isWater(p))place('garden'+[5,1,7,8,6][(i+j)%5],p,s.angle+.7*j,.92);
    if(j===0 && !street.isWater(p))place('tree'+((i+3*side+10)%10),groundCoordinates(s,side*(s.halfWidth+1.15),-.4*s.halfDepth),s.angle,1.23);
   }
  }
@@ -210,24 +210,24 @@ export function districtPlacements(world:World,street:StreetSurface){
    if(used.has(key)||!landmarkClear(p)||street.isWater(p)||margin(p)<1||street.alleys.some(l=>dist(p,projection(p,l.a,l.b))<l.radius+.8)||lots.some(l=>(l.key.startsWith('house')||l.key.startsWith('tree')||l.key.startsWith('garden'))&&dist(l,p)<1.55*l.size))continue;
    used.add(key);
    const rot=Math.atan2(dz*side,-dx*side),variant=Math.floor(r()*9);
-   if(setback>8&&r()<.47)place('garden'+variant%5,p,rot,1.28+r()*.22);
-   else {place('garden'+variant%5,p,r()*6,.8+r()*.48);if(r()<.36)place('tree'+variant,p,r()*6,1+r()*.38);}
+   if(setback>8&&r()<.47)place('garden'+variant,p,rot,1.28+r()*.22);
+   else {place('garden'+variant,p,r()*6,.8+r()*.48);if(r()<.36)place('tree'+variant,p,r()*6,1+r()*.38);}
   }
  }
  // Counters face the sidewalk. The open side is kept clear of the road and the front door.
- const stallSpots:Point[]=[];
+ const stallSpots:Point[]=[],menu=[0,1,2,3,0,4,2,3];
  for(const [index,building] of lots.filter(p=>p.key.startsWith('house')).entries()){
   if(index%4!==0&&dist(building,spawn)>13)continue;
   const depth=building.size*1.05+.45,front={x:building.x+Math.sin(building.rot)*depth,z:building.z+Math.cos(building.rot)*depth};
   if(street.isWater(front)||!landmarkClear(front)||stallSpots.some(p=>dist(p,front)<4.4)||margin(front)<-1.0)continue;
-  place('stall'+(stallSpots.length%4),front,building.rot,.94);stallSpots.push(front);
+  place('stall'+menu[stallSpots.length%menu.length],front,building.rot,.94);stallSpots.push(front);
  }
  // Plant beds alongside the backs of frontages. Keep entrances and landmark squares open.
  for(const h of lots.filter(o=>o.key.startsWith('house')).filter((_,i)=>i%3===0)){
   const cos=Math.cos(h.rot),sin=Math.sin(h.rot);
   for(const side of [-1,1]){const p={x:h.x-sin*(h.size+1.1)+side*cos*.67,z:h.z-cos*(h.size+1.1)-side*sin*.67};
    if(street.contains(p)||street.isWater(p)||!landmarkClear(p)||homes.some(q=>dist(p,q.p)<q.r+.31))continue;
-   place('garden'+(Math.round(Math.abs(h.x+h.z))%5),p,h.rot,1.12);}
+   place('garden'+(Math.round(Math.abs(h.x+h.z))%9),p,h.rot,1.12);}
  }
  // Street lamps follow the outer pavement, clear of intersections and entrances.
  const lampLots=lots.filter(p=>p.key==='lamp');
@@ -240,5 +240,62 @@ export function districtPlacements(world:World,street:StreetSurface){
    const lamp={...p,key:'lamp',size:.96,rot:0,y:.056};lots.push(lamp);lampLots.push(lamp);
   }
  }
- return plantTrees(world,street,lots);
+ // The outer edge of a named sidewalk can host a cart where a gap opens
+ // between frontages. Keep the inner walking strip and the approaches free.
+ const plantedLots=plantTrees(world,street,lots);
+ const trunks=plantedLots.filter(l=>l.key.startsWith('tree'));
+ const planted=plantedLots.filter(l=>{
+  if(l.key!=='stall1'&&l.key!=='stall4')return true;
+  const customer={x:l.x+1.12*Math.sin(l.rot),z:l.z+1.12*Math.cos(l.rot)};
+  return clearsWays(street,l,.36)&&street.contains(customer)&&!street.isWater(customer)
+    &&!trunks.some(t=>dist(t,customer)<rootRadius(t.size)+.18);
+ });
+ const cartStops=[
+  ['stall4','thap-rua'],['stall1','hang-dao'],['stall4','dong-xuan'],
+  ['stall1','nha-tho-lon'],['stall4','van-mieu'],['stall1','tran-quoc'],
+  ['sanitation','dong-xuan'],['sanitation','hoa-lo'],['sanitation','tran-quoc']
+ ] as const;
+ const edges=lines.filter(s=>s.name&&!s.bridge&&!s.promenade&&!s.crossing&&s.sidewalkWidth>.38);
+ for(const [key,near] of cartStops){
+  const landmark=features.find(s=>s.id===near);if(!landmark)continue;
+  let best:Placement|undefined,bestDistance=27;
+  for(const s of edges){
+   if(dist(landmark,projection(landmark,s.a,s.b))>bestDistance+3)continue;
+   const length=dist(s.a,s.b),dx=(s.b.x-s.a.x)/length,dz=(s.b.z-s.a.z)/length;
+   for(let at=1.5;at<length-1.5;at+=1.25)for(const side of [-1,1]){
+    const offset=side*(s.radius+.41);
+    const p={x:s.a.x+at*dx-dz*offset,z:s.a.z+at*dz+dx*offset};
+    const proximity=dist(p,landmark);
+    if(proximity>=bestDistance||margin(p)<.31||!landmarkClear(p)||street.isWater(p))continue;
+    if(street.alleys.some(a=>dist(p,projection(p,a.a,a.b))<a.radius+.72))continue;
+    const rot=Math.atan2(dz*side,-dx*side);
+    const cornerWet=[-1,1].some(i=>[-1,1].some(j=>street.isWater({x:p.x+dx*i*.59-dz*j*.34,z:p.z+dz*i*.59+dx*j*.34})));
+    if(cornerWet)continue;
+    const occupied=planted.some(l=>{
+     const distance=dist(p,l);
+     if(l.key==='sanitation'||l.key.startsWith('stall'))return distance<(key==='sanitation'||l.key==='sanitation'?6:3.9);
+     if(l.key.startsWith('house')){
+      if(distance>2.7)return false;
+      const x=p.x-l.x,z=p.z-l.z,c=Math.cos(l.rot),sn=Math.sin(l.rot);
+      return Math.abs(x*c-z*sn)<l.size*.85+.65&&Math.abs(x*sn+z*c)<l.size*1.07+.55;
+     }
+     return distance<.66+(l.key.startsWith('tree')?.39:.49)*l.size;
+    });
+    if(!occupied){best={...p,key,rot,size:.95};bestDistance=proximity;}
+   }
+  }
+  if(!best)continue;
+  planted.push(best);
+  if(key==='sanitation')continue;
+  const c=Math.cos(best.rot),sn=Math.sin(best.rot);
+  for(const side of [-1,1]){
+   const seller={x:best.x+side*.75*c-.16*sn,z:best.z-side*.75*sn-.16*c};
+   if(street.isWater(seller)||margin(seller)<.17||!landmarkClear(seller)||
+      street.alleys.some(a=>dist(seller,projection(seller,a.a,a.b))<a.radius+.22)||
+      planted.some(l=>l!==best&&dist(l,seller)<.24+(l.key.startsWith('house')?1.30:.55)*l.size))continue;
+   planted.push({...seller,key:key==='stall1'?'person4':'person2',rot:best.rot-side*.80,size:.91});
+   break;
+  }
+ }
+ return planted;
 }

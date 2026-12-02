@@ -3,7 +3,7 @@ import type {Placement} from './streetscape';
 import {FlapSpring} from './vendor/paper-motion.js';
 import {houseSign} from './townhouses';
 
-const shops=['HÀNG LỤA','HIỆU MAY','TRÀ SEN','HÀNG VẢI','TIỆM HOA','TƠ TẰM','HÀNG XÉN','HIỆU SÁCH','TẠP HÓA','VÉ SỐ','XÔI NÓNG','XIÊN NƯỚNG','BÒ BÍA','CÀ PHÊ','SỬA XE','MẮT KÍNH'];
+const shops=['HÀNG LỤA','HIỆU MAY','TRÀ SEN','HÀNG VẢI','TIỆM HOA','TƠ TẰM','HÀNG XÉN','HIỆU SÁCH','TẠP HÓA','VÉ SỐ','XÔI NÓNG','XIÊN NƯỚNG','BÒ BÍA','CÀ PHÊ','SỬA XE','MẮT KÍNH','BÁNH MÌ'];
 const colors=['#724235','#315950','#526348','#99573f','#42685c','#906742','#754737','#415844','#526954'];
 // The reference spring is sampled once. Every panel can resume correctly after streaming out and back.
 const spring=new FlapSpring({size:.36});spring.set(1);
@@ -27,7 +27,7 @@ export function shopSigns(){
  function set(items:Placement[]){for(const batch of pools)batch.count=0;
   houses=items.filter(p=>p.key.startsWith('house')||p.key.startsWith('stall')).flatMap(p=>{
    const stall=p.key.startsWith('stall'),variant=Number(p.key.slice(5));
-   const sign=stall?{shop:9+variant,depth:.375,y:1.23}:houseSign(variant);
+   const sign=stall?{shop:variant===4?16:9+variant,depth:variant===1||variant===4?.323:.375,y:1.23}:houseSign(variant);
    if(!sign)return [];
    const type=sign.shop,batch=pools[type];if(batch.count>=128)return [];
    return [{p,type,stall,depth:sign.depth,y:sign.y,slot:batch.count++,previous:-1,visible:false,key:p.x.toFixed(3)+'/'+p.z.toFixed(3)}];});

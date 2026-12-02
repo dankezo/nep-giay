@@ -27,7 +27,8 @@ export function streetAir(world:World){
   lamps=[...courts,...items.filter(p=>p.key==='lamp').map(p=>({...p,height:(p.y??.068)+1.46*p.size}))];
   stalls=items.filter(p=>p.key==='stall2'||p.key==='stall1'||p.key==='house11'||p.key==='house2').map(p=>{
    const house=p.key.startsWith('house'),depth=house?p.size*1.12:0;
-   return {...p,x:p.x+depth*Math.sin(p.rot),z:p.z+depth*Math.cos(p.rot),height:(house?.55:.80)*p.size+.07};
+   const pot=p.key==='stall1'?-.15*p.size:0;
+   return {...p,x:p.x+depth*Math.sin(p.rot)+pot*Math.cos(p.rot),z:p.z+depth*Math.cos(p.rot)-pot*Math.sin(p.rot),height:(house?.55:.86)*p.size+.07};
   });
  }
  function update(p:Point,camera:T.Camera,night:number,t:number,tea:readonly Point[]){

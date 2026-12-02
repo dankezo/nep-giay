@@ -37,6 +37,7 @@ export const catalog = [
   'wires.overhead',
   'stool.low',
   'cart.vendor',
+  'cart.sanitation',
   'bike',
   'motorbike',
   'cyclo',

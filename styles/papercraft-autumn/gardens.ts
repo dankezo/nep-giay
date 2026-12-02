@@ -27,7 +27,60 @@ function bloom(m:Card,x:number,y:number,z:number,size:number,phase:number,color:
  }
  m.cyl(x,y+.015,z,size*.30,size*.34,.023,'#dda142',7);
 }
+// Four beds with different outlines at walking height: clipped hedge, flowering
+// sprays, a low violet border and loose fans of strap grass.
+function streetBed(variant:number) {
+ const m=new Card(),r=rng(3811+variant);
+ for(let i=0;i<6;i++){
+  const x=(i%3-1)*.27+(r()-.5)*.09,z=(i<3?-.12:.12)+(r()-.5)*.07;
+  paintedFoot(m,x,z,.15,.83,'#8c996c');
+  if(variant===8){
+   for(let j=0;j<14;j++){
+    const a=j*2.40+r()*.5;
+    blade(m,x,.026,z,a,.14+r()*.22,.016+r()*.013,.10+r()*.13,['#396855','#548653','#88a752'][j%3]);
+   }
+   continue;
+  }
+  const height=variant===5?.26:variant===6?.48:.17;
+  const top=height*(.76+r()*.32);
+  m.beam([x,.02,z],[x,top,z+.035],.022,'#706446');
+  if(variant===5){
+   // Chuỗi ngọc: a dark interior, clipped tops and young chartreuse tips.
+   m.cyl(x,top*.57,z,.135,.12,top*.70,'#518044',7,1.13,r());
+   m.cyl(x+.018,top*.84,z,.105,.15,top*.43,'#81a447',7,1.05,r());
+  }
+  for(let j=0;j<11;j++){
+   const a=j*2.40+i,radius=.05+r()*.10;
+   const px=x+Math.sin(a)*radius,pz=z+Math.cos(a)*radius;
+   const h=top*(.48+r()*.50);
+   blade(m,px,h*.62,pz,a,h*.45,variant===6?.046:.024,.075,
+    (variant===5?['#639642','#a6bc53']:variant===6?['#386d4c','#668c50']:['#426f58','#6f985f'])[j%2]);
+  }
+  if(variant===6||variant===7){
+   for(let j=0;j<5;j++){
+    const a=j*2.4+i,dx=Math.sin(a),dz=Math.cos(a);
+    const tip=top*(.48+j*.085);
+    m.beam([x,top*.32,z],[x+dx*.105,tip,z+dz*.105],.012,'#637f4e');
+    blade(m,x+dx*.076,tip*.91,z+dz*.076,a,.085,.038,.084,'#508153');
+    blade(m,x,.024,z,a+.4,.12,.025,.105,'#678751');
+   }
+  }
+  if(variant===6&&i%2===0){
+   const y=top+.035;
+   for(let j=0;j<5;j++){const a=j*Math.PI*2/5;
+    m.leaf(x+Math.sin(a)*.031,y,z+Math.cos(a)*.031,.095,.097,'#cd514b',a,1.03);}
+   m.beam([x,y+.018,z],[x+.048,y+.095,z+.065],.014,'#e2b755');
+  }
+  if(variant===7)for(let j=0;j<3;j++){
+   const px=x+(r()-.5)*.16,pz=z+(r()-.5)*.14;
+   bloom(m,px,top+.018+r()*.055,pz,.029,j*1.38,j%2?'#a67daf':'#c098bd');
+  }
+ }
+ return m;
+}
+
 export function gardenPatch(variant:number){
+ if(variant>=5)return streetBed(variant);
  const m=new Card(),random=rng(1999+variant*389);
  const point=()=>({x:(random()-.5)*.98,z:(random()-.5)*.54});
  if(variant===4){
