@@ -5,7 +5,7 @@ declare global {interface Window {nepTest?:Review}}
 for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, bản đồ thường trực, vùng nhận dấu và âm thanh phố · '+pack,async({page})=>{
  const audioRequests:string[]=[];
  page.on('request',r=>{if(r.resourceType()==='media'||r.url().includes('/music/'))audioRequests.push(r.url());});
- await page.addInitScript(()=>localStorage.setItem('nepgiay.musicOn','true'));
+ await page.addInitScript(()=>localStorage.setItem('nepgiay.piano','false'));
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/Shader Error|WebGLProgram/.test(m.text()))errors.push(m.text());});
  await page.goto('/?lang=vi&capture=motion&style='+pack);
  await expect(page.locator('body')).toHaveAttribute('data-style',pack);
@@ -30,7 +30,7 @@ for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, b
  await expect(page.locator('#zone-pop')).not.toHaveClass('appear',{timeout:5000});
  await page.locator('#manual').click();await page.locator('[data-nav="options"]').click();await page.locator('[data-light="night"]').click();
  await expect(page.locator('body')).toHaveAttribute('data-light','night');
- await expect(page.locator('[data-act="music-toggle"],[data-nav="music"]')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Piano nền'})).toHaveAttribute('aria-pressed','false');
  await expect(page.locator('[data-act="sound"]')).toBeVisible();
  await page.keyboard.press('Escape');
  await page.reload();await expect(page.locator('body')).toHaveAttribute('data-light','night');await expect(page.locator('#mini-chart')).toBeVisible();
