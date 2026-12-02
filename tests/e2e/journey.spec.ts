@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
-const world=JSON.parse(readFileSync(new URL('../../data/world.json',import.meta.url),'utf8')) as {landmarks:{id:string}[]};
+const world=JSON.parse(readFileSync(new URL('../../data/play-world.json',import.meta.url),'utf8')) as {landmarks:{id:string}[]};
 for(const style of ['_placeholder','papercraft-autumn','swap-test'])test(style+' · visit, read, collect, reopen and persist',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));

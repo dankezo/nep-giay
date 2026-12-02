@@ -1,0 +1,75 @@
+{
+  "browser": "158.0.8127.91",
+  "network": "10 Mbps down, 2 Mbps up, latency 45 ms, cold cache",
+  "method": "One cold run per viewport on the same GPU. Ready mark, first opened field guide, then first stamp. Route at ordinary game speed. Mobile viewport uses touch emulation.",
+  "reports": [
+    {
+      "device": "desktop",
+      "width": 1280,
+      "height": 720,
+      "adapter": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "readyMs": 2530,
+      "firstManualMs": 4144,
+      "firstStamp": {
+        "time": 6564,
+        "stamps": [
+          "thap-rua"
+        ]
+      },
+      "from": "hang-dao",
+      "to": "dong-xuan",
+      "walk": {
+        "from": {
+          "x": -2.0309110799392993,
+          "z": -22.068004375866458
+        },
+        "end": {
+          "x": -7,
+          "z": -33
+        },
+        "travelUnits": 12.01,
+        "durationMs": 2677,
+        "arrived": true,
+        "samples": 160,
+        "medianFps": 59.9,
+        "p95FrameMs": 16.8,
+        "p99FrameMs": 17.1
+      },
+      "errors": []
+    },
+    {
+      "device": "mobile-emulation",
+      "width": 844,
+      "height": 390,
+      "adapter": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "readyMs": 2314,
+      "firstManualMs": 2776,
+      "firstStamp": {
+        "time": 4691,
+        "stamps": [
+          "thap-rua"
+        ]
+      },
+      "from": "hang-dao",
+      "to": "dong-xuan",
+      "walk": {
+        "from": {
+          "x": -2.0310972912642353,
+          "z": -22.068414040781317
+        },
+        "end": {
+          "x": -7,
+          "z": -33
+        },
+        "travelUnits": 12.01,
+        "durationMs": 2676,
+        "arrived": true,
+        "samples": 160,
+        "medianFps": 59.9,
+        "p95FrameMs": 17.2,
+        "p99FrameMs": 18.2
+      },
+      "errors": []
+    }
+  ]
+}

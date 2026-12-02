@@ -1,0 +1,2589 @@
+{
+  "world": {
+    "width": 100,
+    "depth": 70,
+    "nodes": 82,
+    "edges": 108,
+    "placements": 1352,
+    "houses": 104,
+    "alleys": 0
+  },
+  "timing": {
+    "walkingUnitsPerSecond": 3.35,
+    "reachable": true,
+    "uniquePairs": 171,
+    "pairsOver40": 0,
+    "median": 16.642,
+    "maximum": 37.139,
+    "worst": {
+      "from": "ba-dinh",
+      "to": "lich-su",
+      "seconds": 37.139
+    },
+    "farthestEdge": {
+      "from": "riverbank",
+      "to": "islandBend",
+      "site": "van-mieu",
+      "point": {
+        "x": 39,
+        "z": -35.792
+      },
+      "seconds": 39.772
+    },
+    "surface": {
+      "step": 1,
+      "drySamples": 3945,
+      "unreachable": [],
+      "over40": [],
+      "farthest": {
+        "x": -49,
+        "z": -53,
+        "site": "lich-su",
+        "seconds": 39.995
+      }
+    }
+  },
+  "blocked": [],
+  "placementConflicts": [],
+  "carriagewayClips": [],
+  "roofBoundsOverlaps": {
+    "count": 0,
+    "examples": []
+  },
+  "sites": 19,
+  "bySite": {
+    "thap-rua": {
+      "arrival": {
+        "x": -5,
+        "z": -0.5
+      },
+      "center": {
+        "x": 2,
+        "z": 1
+      },
+      "kind": "island",
+      "context": "bank",
+      "model": {
+        "w": 5.309,
+        "h": 3.322,
+        "d": 3.612
+      },
+      "angle": -0.262,
+      "apron": 0,
+      "parcel": {
+        "width": 4.508,
+        "depth": 2.999
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": false,
+      "spawnWalkSeconds": 1.045,
+      "housesWithin12": 1,
+      "propsWithin12": 5,
+      "nearbyTypes": [
+        "bench",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "house25",
+        "tree3"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "ngoc-son": {
+      "arrival": {
+        "x": 7.85,
+        "z": -7.9
+      },
+      "center": {
+        "x": 6.275,
+        "z": -7.609
+      },
+      "kind": "island",
+      "context": "island",
+      "model": {
+        "w": 5.461,
+        "h": 2.507,
+        "d": 3.933
+      },
+      "angle": 0.178,
+      "apron": 0,
+      "parcel": {
+        "width": 5.538,
+        "depth": 4.033
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": false,
+      "spawnWalkSeconds": 13.348,
+      "housesWithin12": 1,
+      "propsWithin12": 14,
+      "nearbyTypes": [
+        "bench",
+        "garden6",
+        "garden8",
+        "guidepost-1",
+        "house3",
+        "lamp",
+        "tree3"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "nha-tho-lon": {
+      "arrival": {
+        "x": -23,
+        "z": -1
+      },
+      "center": {
+        "x": -32.414,
+        "z": -1
+      },
+      "kind": "court",
+      "context": "parish",
+      "model": {
+        "w": 5.765,
+        "h": 6.307,
+        "d": 7.558
+      },
+      "angle": 1.571,
+      "apron": 3.1,
+      "parcel": {
+        "width": 6.914,
+        "depth": 12.828
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 6.425,
+      "housesWithin12": 7,
+      "propsWithin12": 19,
+      "nearbyTypes": [
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "house15",
+        "house21",
+        "house22",
+        "house3",
+        "precinct-wicket",
+        "tree1",
+        "tree3"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "nha-hat-lon": {
+      "arrival": {
+        "x": 24,
+        "z": 16
+      },
+      "center": {
+        "x": 25.522,
+        "z": 8.84
+      },
+      "kind": "court",
+      "context": "boulevard",
+      "model": {
+        "w": 6.802,
+        "h": 4.718,
+        "d": 4.659
+      },
+      "angle": -0.209,
+      "apron": 3.4,
+      "parcel": {
+        "width": 7.904,
+        "depth": 8.34
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 10.254,
+      "housesWithin12": 8,
+      "propsWithin12": 17,
+      "nearbyTypes": [
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "house16",
+        "house21",
+        "house22",
+        "house25",
+        "house6",
+        "house7",
+        "lamp",
+        "precinct-wicket",
+        "stall3",
+        "tree1"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "hang-dao": {
+      "arrival": {
+        "x": -2,
+        "z": -22
+      },
+      "center": {
+        "x": -6.4,
+        "z": -22
+      },
+      "kind": "street",
+      "context": "silk",
+      "model": {
+        "w": 2.006,
+        "h": 3.055,
+        "d": 3.252
+      },
+      "angle": 1.571,
+      "apron": 0,
+      "parcel": {
+        "width": 4.317,
+        "depth": 2.128
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": false,
+      "spawnWalkSeconds": 7.581,
+      "housesWithin12": 11,
+      "propsWithin12": 33,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "house1",
+        "house17",
+        "house19",
+        "house2",
+        "house21",
+        "house23",
+        "house24",
+        "house26",
+        "house3",
+        "lamp",
+        "precinct-workshop",
+        "silk0",
+        "silk1",
+        "silk2",
+        "tree1",
+        "tree3",
+        "tree4",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "dong-xuan": {
+      "arrival": {
+        "x": -7,
+        "z": -33
+      },
+      "center": {
+        "x": -7.223,
+        "z": -39.386
+      },
+      "kind": "court",
+      "context": "market",
+      "model": {
+        "w": 7.206,
+        "h": 3.002,
+        "d": 3.657
+      },
+      "angle": 0.035,
+      "apron": 3,
+      "parcel": {
+        "width": 6.984,
+        "depth": 6.88
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 11.188,
+      "housesWithin12": 11,
+      "propsWithin12": 31,
+      "nearbyTypes": [
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "house1",
+        "house18",
+        "house2",
+        "house21",
+        "house23",
+        "house24",
+        "house26",
+        "lamp",
+        "precinct-market",
+        "stall0",
+        "stall2",
+        "tree1",
+        "tree3",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "o-quan-chuong": {
+      "arrival": {
+        "x": 7,
+        "z": -32
+      },
+      "center": {
+        "x": 7,
+        "z": -32
+      },
+      "kind": "gate",
+      "context": "rampart",
+      "model": {
+        "w": 4.533,
+        "h": 3.91,
+        "d": 2.76
+      },
+      "angle": 1.571,
+      "apron": 0,
+      "parcel": {
+        "width": 4.844,
+        "depth": 2.768
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 15.38,
+      "housesWithin12": 16,
+      "propsWithin12": 32,
+      "nearbyTypes": [
+        "garden1",
+        "garden3",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "guidepost-2",
+        "house1",
+        "house15",
+        "house17",
+        "house18",
+        "house19",
+        "house2",
+        "house23",
+        "house24",
+        "house26",
+        "lamp",
+        "precinct-brick",
+        "stall0",
+        "stall2",
+        "tree1",
+        "tree3"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "long-bien": {
+      "arrival": {
+        "x": 28,
+        "z": -40
+      },
+      "center": {
+        "x": 28,
+        "z": -40
+      },
+      "kind": "bridge",
+      "context": "river",
+      "model": {
+        "w": 6.844,
+        "h": 2.622,
+        "d": 1.592
+      },
+      "angle": 0.675,
+      "apron": 0,
+      "parcel": {
+        "width": 6.844,
+        "depth": 1.624
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": false,
+      "spawnWalkSeconds": 21.336,
+      "housesWithin12": 2,
+      "propsWithin12": 10,
+      "nearbyTypes": [
+        "garden0",
+        "garden1",
+        "garden3",
+        "garden4",
+        "garden5",
+        "garden7",
+        "guidepost-3",
+        "house2",
+        "tree1",
+        "tree3",
+        "tree5"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "doan-mon": {
+      "arrival": {
+        "x": -33,
+        "z": -29
+      },
+      "center": {
+        "x": -29.517,
+        "z": -37.621
+      },
+      "kind": "court",
+      "context": "rampart",
+      "model": {
+        "w": 6.919,
+        "h": 4.866,
+        "d": 2.967
+      },
+      "angle": -0.384,
+      "apron": 2.6,
+      "parcel": {
+        "width": 7.031,
+        "depth": 6.097
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 17.037,
+      "housesWithin12": 2,
+      "propsWithin12": 23,
+      "nearbyTypes": [
+        "bench",
+        "garden0",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "guest-rice",
+        "house19",
+        "house22",
+        "lamp",
+        "precinct-brick",
+        "stall1",
+        "tree3",
+        "tree4",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "van-mieu": {
+      "arrival": {
+        "x": -45,
+        "z": 14
+      },
+      "center": {
+        "x": -45.636,
+        "z": 6.729
+      },
+      "kind": "court",
+      "context": "cloister",
+      "model": {
+        "w": 4.109,
+        "h": 5.199,
+        "d": 3.597
+      },
+      "angle": 0.087,
+      "apron": 4,
+      "parcel": {
+        "width": 4.203,
+        "depth": 7.697
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 18.866,
+      "housesWithin12": 11,
+      "propsWithin12": 24,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "guidepost-0",
+        "house15",
+        "house21",
+        "house22",
+        "house23",
+        "house26",
+        "lamp",
+        "precinct-cloister",
+        "precinct-wicket",
+        "tree1",
+        "tree3",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "chua-mot-cot": {
+      "arrival": {
+        "x": -56,
+        "z": -22
+      },
+      "center": {
+        "x": -62.786,
+        "z": -22
+      },
+      "kind": "court",
+      "context": "cloister",
+      "model": {
+        "w": 5.046,
+        "h": 4.227,
+        "d": 5.366
+      },
+      "angle": 1.571,
+      "apron": 2.6,
+      "parcel": {
+        "width": 5.138,
+        "depth": 8.072
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 19.755,
+      "housesWithin12": 2,
+      "propsWithin12": 26,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "house15",
+        "house4",
+        "lamp",
+        "stall1",
+        "tree1",
+        "tree3",
+        "tree4",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "ba-dinh": {
+      "arrival": {
+        "x": -54,
+        "z": -36
+      },
+      "center": {
+        "x": -61.58,
+        "z": -36
+      },
+      "kind": "court",
+      "context": "ceremonial",
+      "model": {
+        "w": 6.826,
+        "h": 4.546,
+        "d": 4.611
+      },
+      "angle": 1.571,
+      "apron": 3.65,
+      "parcel": {
+        "width": 12.296,
+        "depth": 8.611
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 24.017,
+      "housesWithin12": 0,
+      "propsWithin12": 17,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "lamp",
+        "tree3",
+        "tree4",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "hoa-lo": {
+      "arrival": {
+        "x": -17,
+        "z": 14
+      },
+      "center": {
+        "x": -17.948,
+        "z": 19.986
+      },
+      "kind": "court",
+      "context": "prison",
+      "model": {
+        "w": 5.886,
+        "h": 3.04,
+        "d": 2.121
+      },
+      "angle": 2.985,
+      "apron": 1.6,
+      "parcel": {
+        "width": 9.418,
+        "depth": 7.622
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 10.508,
+      "housesWithin12": 4,
+      "propsWithin12": 25,
+      "nearbyTypes": [
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "house15",
+        "house23",
+        "house25",
+        "house26",
+        "lamp",
+        "precinct-prison",
+        "tree1",
+        "tree3",
+        "tree4",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "tran-quoc": {
+      "arrival": {
+        "x": -28,
+        "z": -49
+      },
+      "center": {
+        "x": -26.753,
+        "z": -54.869
+      },
+      "kind": "shore",
+      "context": "island",
+      "model": {
+        "w": 4.174,
+        "h": 5.973,
+        "d": 3.211
+      },
+      "angle": -0.209,
+      "apron": 2.7,
+      "parcel": {
+        "width": 4.322,
+        "depth": 6.104
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 19.378,
+      "housesWithin12": 0,
+      "propsWithin12": 12,
+      "nearbyTypes": [
+        "garden0",
+        "garden1",
+        "garden4",
+        "garden6",
+        "garden7",
+        "lamp",
+        "tree3",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "phu-tay-ho": {
+      "arrival": {
+        "x": -40,
+        "z": -53
+      },
+      "center": {
+        "x": -40,
+        "z": -58.734
+      },
+      "kind": "shore",
+      "context": "cloister",
+      "model": {
+        "w": 5.417,
+        "h": 3.232,
+        "d": 3.611
+      },
+      "angle": 0,
+      "apron": 2.4,
+      "parcel": {
+        "width": 5.589,
+        "depth": 6.168
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 23.696,
+      "housesWithin12": 0,
+      "propsWithin12": 8,
+      "nearbyTypes": [
+        "garden0",
+        "garden4",
+        "garden6",
+        "garden7",
+        "stall1",
+        "stall3",
+        "tree3",
+        "tree5",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "my-thuat": {
+      "arrival": {
+        "x": -44,
+        "z": -1
+      },
+      "center": {
+        "x": -52.446,
+        "z": -4.412
+      },
+      "kind": "court",
+      "context": "boulevard",
+      "model": {
+        "w": 6.524,
+        "h": 3.899,
+        "d": 3.112
+      },
+      "angle": 1.187,
+      "apron": 2.3,
+      "parcel": {
+        "width": 6.706,
+        "depth": 6.018
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 16.911,
+      "housesWithin12": 21,
+      "propsWithin12": 35,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden8",
+        "house15",
+        "house21",
+        "house22",
+        "house23",
+        "house24",
+        "house26",
+        "house4",
+        "lamp",
+        "precinct-cloister",
+        "precinct-wicket",
+        "tree1",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "lich-su": {
+      "arrival": {
+        "x": 33,
+        "z": 14
+      },
+      "center": {
+        "x": 39.632,
+        "z": 14
+      },
+      "kind": "court",
+      "context": "museum",
+      "model": {
+        "w": 7.294,
+        "h": 4.929,
+        "d": 3.728
+      },
+      "angle": -1.571,
+      "apron": 3.2,
+      "parcel": {
+        "width": 7.505,
+        "depth": 7.165
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 13.121,
+      "housesWithin12": 1,
+      "propsWithin12": 15,
+      "nearbyTypes": [
+        "garden5",
+        "garden7",
+        "garden8",
+        "house7",
+        "lamp",
+        "precinct-wicket",
+        "tree1",
+        "tree3",
+        "tree4"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "cot-co": {
+      "arrival": {
+        "x": -32,
+        "z": -16.5
+      },
+      "center": {
+        "x": -35.463,
+        "z": -23.926
+      },
+      "kind": "court",
+      "context": "rampart",
+      "model": {
+        "w": 3.11,
+        "h": 5.653,
+        "d": 3.27
+      },
+      "angle": 0.436,
+      "apron": 2.15,
+      "parcel": {
+        "width": 3.921,
+        "depth": 6.138
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 13.186,
+      "housesWithin12": 0,
+      "propsWithin12": 10,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "lamp",
+        "tree3",
+        "tree4"
+      ],
+      "roofBoundsIntersectParcel": []
+    },
+    "pho-duong-tau": {
+      "arrival": {
+        "x": -24,
+        "z": -14.5
+      },
+      "center": {
+        "x": -18.19,
+        "z": -15.525
+      },
+      "kind": "court",
+      "context": "rail",
+      "model": {
+        "w": 13.96,
+        "h": 3.09,
+        "d": 3.223
+      },
+      "angle": -1.396,
+      "apron": 2.6,
+      "parcel": {
+        "width": 14,
+        "depth": 6.3
+      },
+      "walkable": true,
+      "readable": true,
+      "apronWalkable": true,
+      "spawnWalkSeconds": 10.725,
+      "housesWithin12": 6,
+      "propsWithin12": 24,
+      "nearbyTypes": [
+        "bench",
+        "garden1",
+        "garden4",
+        "garden5",
+        "garden6",
+        "garden7",
+        "garden8",
+        "house1",
+        "house16",
+        "house2",
+        "house25",
+        "house3",
+        "lamp",
+        "precinct-workshop",
+        "silk0",
+        "silk1",
+        "tree1",
+        "tree3",
+        "tree4",
+        "tree8"
+      ],
+      "roofBoundsIntersectParcel": []
+    }
+  },
+  "pacing": {
+    "moments": 90,
+    "maximumGap": {
+      "from": "scholarWest",
+      "to": "westArts",
+      "seconds": 7.663
+    }
+  },
+  "sightlines": [
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "home",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "thap-rua",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "hoa-lo",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "tower",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "thap-rua",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "trong",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "thap-rua",
+        "pho-duong-tau"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-tho-lon",
+        "hang-dao",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "pho-duong-tau"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "church",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "nha-tho-lon",
+        "pho-duong-tau"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "hoa-lo",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "nha-tho-lon",
+        "pho-duong-tau"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "silk",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "hang-dao",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "hang-dao",
+        "dong-xuan",
+        "o-quan-chuong",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "hang-dao",
+        "o-quan-chuong"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "north",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "hang-dao",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "hang-dao"
+      ],
+      "visibleDeclared": [
+        "hang-dao",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "booth",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "ngoc-son",
+        "thap-rua"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "ngoc-son",
+        "thap-rua"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "northEast",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "ngoc-son",
+        "hang-dao"
+      ],
+      "visible": [
+        "ngoc-son",
+        "hang-dao",
+        "o-quan-chuong"
+      ],
+      "visibleDeclared": [
+        "ngoc-son",
+        "hang-dao"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "eastGate",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "ngoc-son",
+        "thap-rua"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon"
+      ],
+      "visibleDeclared": [
+        "ngoc-son",
+        "thap-rua"
+      ]
+    },
+    {
+      "signs": [
+        "guidepost/hang-dao"
+      ],
+      "guideCount": 2,
+      "id": "eastBend",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "ngoc-son",
+        "thap-rua"
+      ],
+      "visible": [
+        "ngoc-son",
+        "hang-dao"
+      ],
+      "visibleDeclared": [
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "islandGate",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "ngoc-son",
+        "thap-rua"
+      ],
+      "visible": [
+        "ngoc-son",
+        "nha-hat-lon",
+        "o-quan-chuong"
+      ],
+      "visibleDeclared": [
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "islandCourt",
+      "role": "gate",
+      "degree": 1,
+      "declared": [
+        "ngoc-son",
+        "thap-rua"
+      ],
+      "visible": [
+        "ngoc-son"
+      ],
+      "visibleDeclared": [
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "eastProm",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "ngoc-son",
+        "thap-rua"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon"
+      ],
+      "visibleDeclared": [
+        "ngoc-son",
+        "thap-rua"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "southEast",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "thap-rua",
+        "nha-hat-lon"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "nha-hat-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "khay",
+      "role": "junction",
+      "degree": 4,
+      "declared": [
+        "thap-rua",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "southWest",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "thap-rua",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "hoa-lo"
+      ],
+      "visibleDeclared": [
+        "thap-rua"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "willows",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "thap-rua",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "market",
+      "role": "gate",
+      "degree": 4,
+      "declared": [
+        "dong-xuan",
+        "hang-dao"
+      ],
+      "visible": [
+        "hang-dao",
+        "dong-xuan",
+        "o-quan-chuong",
+        "doan-mon"
+      ],
+      "visibleDeclared": [
+        "dong-xuan",
+        "hang-dao"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "oquan",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "o-quan-chuong",
+        "dong-xuan"
+      ],
+      "visible": [
+        "o-quan-chuong"
+      ],
+      "visibleDeclared": [
+        "o-quan-chuong"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "gateWest",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "o-quan-chuong",
+        "dong-xuan"
+      ],
+      "visible": [
+        "dong-xuan",
+        "o-quan-chuong"
+      ],
+      "visibleDeclared": [
+        "o-quan-chuong",
+        "dong-xuan"
+      ]
+    },
+    {
+      "signs": [
+        "guidepost/long-bien"
+      ],
+      "guideCount": 2,
+      "id": "gateEast",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "o-quan-chuong",
+        "dong-xuan"
+      ],
+      "visible": [
+        "o-quan-chuong"
+      ],
+      "visibleDeclared": [
+        "o-quan-chuong"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "wharf",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "o-quan-chuong",
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien",
+        "o-quan-chuong"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "rampCorner",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "o-quan-chuong",
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien",
+        "o-quan-chuong"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "west-ramp",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "span",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [
+        "guidepost/dong-xuan"
+      ],
+      "guideCount": 2,
+      "id": "landing",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "sand",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "riverbank",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "waterfront",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "o-quan-chuong",
+        "long-bien"
+      ],
+      "visible": [
+        "ngoc-son",
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "transfer",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "o-quan-chuong",
+        "ngoc-son"
+      ],
+      "visible": [
+        "ngoc-son",
+        "hang-dao",
+        "o-quan-chuong"
+      ],
+      "visibleDeclared": [
+        "o-quan-chuong",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "phung",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "pho-duong-tau",
+        "dong-xuan"
+      ],
+      "visible": [
+        "dong-xuan",
+        "doan-mon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "pho-duong-tau",
+        "dong-xuan"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "rail",
+      "role": "gate",
+      "degree": 4,
+      "declared": [
+        "pho-duong-tau",
+        "cot-co"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "doan-mon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "pho-duong-tau",
+        "cot-co"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "nthoUpper",
+      "role": "junction",
+      "degree": 4,
+      "declared": [
+        "pho-duong-tau",
+        "nha-tho-lon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "pho-duong-tau",
+        "nha-tho-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "hoa",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "hoa-lo",
+        "nha-tho-lon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "hoa-lo"
+      ],
+      "visibleDeclared": [
+        "hoa-lo",
+        "nha-tho-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "trangtien",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "nha-hat-lon",
+        "thap-rua"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon"
+      ],
+      "visibleDeclared": [
+        "nha-hat-lon",
+        "thap-rua"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "opera",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visible": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visibleDeclared": [
+        "nha-hat-lon",
+        "lich-su"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "museum",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "lich-su",
+        "nha-hat-lon"
+      ],
+      "visible": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visibleDeclared": [
+        "lich-su",
+        "nha-hat-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "museumPark",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visible": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visibleDeclared": [
+        "nha-hat-lon",
+        "lich-su"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "southMuseum",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visible": [
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visibleDeclared": [
+        "nha-hat-lon",
+        "lich-su"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "literature",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "van-mieu",
+        "nha-tho-lon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu",
+        "my-thuat"
+      ],
+      "visibleDeclared": [
+        "van-mieu",
+        "nha-tho-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "arts",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "van-mieu",
+        "my-thuat"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu",
+        "my-thuat"
+      ],
+      "visibleDeclared": [
+        "van-mieu",
+        "my-thuat"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "flag",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "doan-mon",
+        "my-thuat",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "pho-duong-tau"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "doan",
+      "role": "gate",
+      "degree": 4,
+      "declared": [
+        "cot-co",
+        "doan-mon"
+      ],
+      "visible": [
+        "doan-mon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "squareEast",
+      "role": "junction",
+      "degree": 4,
+      "declared": [
+        "doan-mon",
+        "cot-co"
+      ],
+      "visible": [
+        "doan-mon",
+        "chua-mot-cot",
+        "ba-dinh",
+        "phu-tay-ho",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "doan-mon",
+        "cot-co"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "squareWest",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "ba-dinh",
+        "chua-mot-cot"
+      ],
+      "visible": [
+        "chua-mot-cot",
+        "ba-dinh",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "ba-dinh",
+        "chua-mot-cot"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "squareSW",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "ba-dinh",
+        "chua-mot-cot"
+      ],
+      "visible": [
+        "chua-mot-cot",
+        "ba-dinh",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "ba-dinh",
+        "chua-mot-cot"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "squareNW",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "ba-dinh",
+        "phu-tay-ho"
+      ],
+      "visible": [
+        "chua-mot-cot",
+        "ba-dinh",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "ba-dinh",
+        "phu-tay-ho"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "squareSE",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "cot-co",
+        "doan-mon"
+      ],
+      "visible": [
+        "doan-mon",
+        "chua-mot-cot",
+        "ba-dinh",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "squareNE",
+      "role": "junction",
+      "degree": 5,
+      "declared": [
+        "doan-mon",
+        "phu-tay-ho"
+      ],
+      "visible": [
+        "doan-mon",
+        "ba-dinh",
+        "tran-quoc",
+        "phu-tay-ho",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "doan-mon",
+        "phu-tay-ho"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "pagoda",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "chua-mot-cot",
+        "ba-dinh"
+      ],
+      "visible": [
+        "chua-mot-cot",
+        "ba-dinh",
+        "my-thuat",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "chua-mot-cot",
+        "ba-dinh"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "gardenGate",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "cot-co",
+        "chua-mot-cot"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "chua-mot-cot",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "chua-mot-cot"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "truc",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "doan-mon",
+        "tran-quoc"
+      ],
+      "visible": [
+        "doan-mon",
+        "tran-quoc",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "doan-mon",
+        "tran-quoc"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "tran",
+      "role": "gate",
+      "degree": 3,
+      "declared": [
+        "tran-quoc",
+        "doan-mon"
+      ],
+      "visible": [
+        "dong-xuan",
+        "doan-mon",
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "tran-quoc",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "phu",
+      "role": "gate",
+      "degree": 2,
+      "declared": [
+        "phu-tay-ho",
+        "tran-quoc"
+      ],
+      "visible": [
+        "doan-mon",
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "phu-tay-ho",
+        "tran-quoc"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "lotus",
+      "role": "junction",
+      "degree": 4,
+      "declared": [
+        "phu-tay-ho",
+        "ba-dinh"
+      ],
+      "visible": [
+        "doan-mon",
+        "ba-dinh",
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "phu-tay-ho",
+        "ba-dinh"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "embank",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visible": [
+        "doan-mon",
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "tran-quoc",
+        "phu-tay-ho"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "oldShore",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "doan-mon",
+        "phu-tay-ho"
+      ],
+      "visible": [
+        "doan-mon",
+        "tran-quoc",
+        "phu-tay-ho",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "doan-mon",
+        "phu-tay-ho"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "courtFork",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "cot-co",
+        "doan-mon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "doan-mon",
+        "chua-mot-cot",
+        "my-thuat",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "hangkhayW",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "thap-rua",
+        "hoa-lo"
+      ],
+      "visible": [
+        "thap-rua",
+        "hoa-lo"
+      ],
+      "visibleDeclared": [
+        "thap-rua",
+        "hoa-lo"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "nhachung",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "nha-tho-lon",
+        "hoa-lo"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu",
+        "hoa-lo",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "nha-tho-lon",
+        "hoa-lo"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "islandBend",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "long-bien",
+        "o-quan-chuong"
+      ],
+      "visible": [
+        "long-bien"
+      ],
+      "visibleDeclared": [
+        "long-bien"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "scholarCorner",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "van-mieu",
+        "nha-tho-lon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu"
+      ],
+      "visibleDeclared": [
+        "van-mieu",
+        "nha-tho-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "backParish",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "nha-tho-lon",
+        "van-mieu"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "nha-tho-lon",
+        "van-mieu"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "entryFlag",
+      "role": "junction",
+      "degree": 5,
+      "declared": [
+        "nha-tho-lon",
+        "cot-co"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "nha-tho-lon",
+        "cot-co"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "citadelEast",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "doan-mon",
+        "cot-co"
+      ],
+      "visible": [
+        "doan-mon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "doan-mon",
+        "cot-co"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "citadelWest",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "cot-co",
+        "doan-mon"
+      ],
+      "visible": [
+        "doan-mon",
+        "chua-mot-cot",
+        "ba-dinh",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "flagByway",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "cot-co",
+        "nha-tho-lon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "van-mieu",
+        "my-thuat",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "nha-tho-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "colonnade",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "cot-co",
+        "doan-mon"
+      ],
+      "visible": [
+        "hang-dao",
+        "doan-mon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [
+        "guidepost/van-mieu"
+      ],
+      "guideCount": 2,
+      "id": "scholarWest",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "van-mieu",
+        "my-thuat"
+      ],
+      "visible": [
+        "van-mieu"
+      ],
+      "visibleDeclared": [
+        "van-mieu"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "lotusTurn",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "phu-tay-ho",
+        "tran-quoc"
+      ],
+      "visible": [
+        "doan-mon",
+        "ba-dinh",
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "phu-tay-ho",
+        "tran-quoc"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "flagWalk",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "ba-dinh",
+        "chua-mot-cot"
+      ],
+      "visible": [
+        "doan-mon",
+        "chua-mot-cot",
+        "ba-dinh",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "ba-dinh",
+        "chua-mot-cot"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 1,
+      "id": "westArts",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "my-thuat",
+        "chua-mot-cot"
+      ],
+      "visible": [
+        "van-mieu",
+        "my-thuat"
+      ],
+      "visibleDeclared": [
+        "my-thuat"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "citadelTurn",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "cot-co",
+        "doan-mon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "doan-mon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "doan-mon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "lakePass",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "pho-duong-tau",
+        "hang-dao"
+      ],
+      "visible": [
+        "ngoc-son",
+        "nha-tho-lon",
+        "hang-dao",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "pho-duong-tau",
+        "hang-dao"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "westLane",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "pho-duong-tau",
+        "nha-tho-lon"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "pho-duong-tau",
+        "nha-tho-lon"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "chancery",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "cot-co",
+        "chua-mot-cot"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "doan-mon",
+        "chua-mot-cot",
+        "ba-dinh",
+        "my-thuat",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "cot-co",
+        "chua-mot-cot"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "limeJct",
+      "role": "junction",
+      "degree": 3,
+      "declared": [
+        "nha-hat-lon",
+        "thap-rua"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon"
+      ],
+      "visibleDeclared": [
+        "nha-hat-lon",
+        "thap-rua"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "metropole",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "nha-hat-lon",
+        "ngoc-son"
+      ],
+      "visible": [
+        "thap-rua",
+        "ngoc-son",
+        "nha-hat-lon",
+        "lich-su"
+      ],
+      "visibleDeclared": [
+        "nha-hat-lon",
+        "ngoc-son"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "gardenWest",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "chua-mot-cot",
+        "my-thuat"
+      ],
+      "visible": [
+        "chua-mot-cot",
+        "ba-dinh",
+        "my-thuat"
+      ],
+      "visibleDeclared": [
+        "chua-mot-cot",
+        "my-thuat"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "embankReturn",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "phu-tay-ho",
+        "tran-quoc"
+      ],
+      "visible": [
+        "doan-mon",
+        "tran-quoc",
+        "phu-tay-ho"
+      ],
+      "visibleDeclared": [
+        "phu-tay-ho",
+        "tran-quoc"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "turn-backParish-westLane",
+      "role": "junction",
+      "degree": 4,
+      "declared": [
+        "nha-tho-lon",
+        "cot-co"
+      ],
+      "visible": [
+        "nha-tho-lon",
+        "my-thuat",
+        "cot-co",
+        "pho-duong-tau"
+      ],
+      "visibleDeclared": [
+        "nha-tho-lon",
+        "cot-co"
+      ]
+    },
+    {
+      "signs": [],
+      "guideCount": 2,
+      "id": "gardenNorth",
+      "role": "bend",
+      "degree": 2,
+      "declared": [
+        "phu-tay-ho",
+        "doan-mon"
+      ],
+      "visible": [
+        "doan-mon",
+        "ba-dinh",
+        "tran-quoc",
+        "phu-tay-ho",
+        "cot-co"
+      ],
+      "visibleDeclared": [
+        "phu-tay-ho",
+        "doan-mon"
+      ]
+    }
+  ],
+  "cellStats": {
+    "cellSize": 8,
+    "eligible": 149,
+    "counts": {
+      "furnished": 141,
+      "intent": 8,
+      "route": 0,
+      "flag": 0
+    },
+    "flagged": []
+  }
+}

@@ -1,5 +1,8 @@
 import {expect,test} from '@playwright/test';
-import type {Point} from '../../render/contract';
+import {readFileSync} from 'node:fs';
+import type {Point,World} from '../../render/contract';
+const world:World=JSON.parse(readFileSync(new URL('../../data/play-world.json',import.meta.url),'utf8'));
+const tower=world.landmarks.find(l=>l.id==='thap-rua')!;
 type Review={view:(id:string)=>Promise<void>;state:()=>{pos:Point;travel:string;arrival:string|null;daylight:string};stand:(p:Point)=>boolean;project:(p:Point)=>Point};
 declare global {interface Window {nepTest?:Review}}
 for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, bản đồ thường trực, vùng nhận dấu và âm thanh phố · '+pack,async({page})=>{
@@ -13,18 +16,15 @@ for(const pack of ['papercraft-autumn','swap-test','_placeholder'])test('hồ, b
  await expect(page.locator('#mini-chart svg')).toBeVisible();
  await page.evaluate(()=>window.nepTest!.view('thap-rua'));
  const bank=await page.evaluate(()=>window.nepTest!.state().pos);
- const near=await page.evaluate(p=>window.nepTest!.stand({x:p.x,z:p.z+1.65}),bank);
+ const home=world.nodes.find(n=>n.id===world.spawn)!,towardHome=Math.hypot(home.x-bank.x,home.z-bank.z);
+ const near=await page.evaluate(p=>window.nepTest!.stand(p),{x:bank.x+(home.x-bank.x)*1.65/towardHome,z:bank.z+(home.z-bank.z)*1.65/towardHome});
  expect(near).toBe(true);
  await page.keyboard.press('i');await expect(page.locator('.factwow')).toBeVisible();await page.keyboard.press('Escape');
- await page.evaluate(()=>window.nepTest!.stand({x:-3,z:.7}));
- await page.keyboard.down('d');await page.waitForTimeout(440);await page.keyboard.up('d');
- const enter=await page.evaluate(()=>{
-  for(const x of [-3.3,-2.9,-2.5,-1.8,1.8])for(const z of [.3,2.0,3.0]){
-   if(window.nepTest!.stand({x,z})&&window.nepTest!.state().travel==='boat')return {x,z};
-  }
-  return null;
- });
- expect(enter).toBeTruthy();
+ // Follow the line of sight between the public viewing point and the tower island.
+ const water={x:bank.x+(tower.x-bank.x)*.55,z:bank.z+(tower.z-bank.z)*.55};
+ expect(await page.evaluate(p=>window.nepTest!.stand(p),water)).toBe(true);
+ expect(await page.evaluate(()=>window.nepTest!.state().travel)).toBe('boat');
+ expect(await page.evaluate(()=>window.nepTest!.state().arrival)).not.toBe('thap-rua');
  await page.evaluate(()=>window.nepTest!.view('pho-duong-tau'));
  await expect(page.locator('#zone-pop')).toHaveText('Phố đường tàu');
  await expect(page.locator('#zone-pop')).not.toHaveClass('appear',{timeout:5000});

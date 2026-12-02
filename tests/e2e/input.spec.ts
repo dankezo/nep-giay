@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test';import AxeBuilder from '@axe-core/playwright';import {readFileSync} from 'node:fs';
-const world=JSON.parse(readFileSync(new URL('../../data/world.json',import.meta.url),'utf8')) as {landmarks:{id:string}[]};
+const world=JSON.parse(readFileSync(new URL('../../data/play-world.json',import.meta.url),'utf8')) as {landmarks:{id:string}[]};
 async function tabTo(page:Page,selector:string){for(let i=0;i<80;i++){if(await page.locator(selector).evaluate(e=>e===document.activeElement))return;await page.keyboard.press('Tab')}throw Error('No keyboard focus: '+selector)}
 for(const pack of ['swap-test','papercraft-autumn'])for(const touch of [false,true])test(pack+' · '+(touch?'touch':'keyboard')+' completes the passport and navigates the list',async({browser})=>{
  const ctx=await browser.newContext({hasTouch:touch,isMobile:touch,viewport:touch?{width:844,height:390}:{width:1366,height:900},reducedMotion:'reduce'});try{

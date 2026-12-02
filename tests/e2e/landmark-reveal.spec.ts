@@ -1,8 +1,6 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
-import {composeDistricts} from '../../render/site-layout';
-import {Streets} from '../../core/navigation';
-import type {Point} from '../../render/contract';
+import type {Point,World} from '../../render/contract';
 
 type ObservedMesh={isMesh:boolean;userData:{id?:string};visible:boolean;scale:{y:number}};
 type Scene={isScene:boolean;children:ObservedMesh[]};
@@ -24,20 +22,12 @@ test('công trình đã dựng xong từ phố dẫn vào, trước vùng nhận
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('/?capture=motion&lang=vi');
  await page.waitForSelector('body[data-style="papercraft-autumn"]');
- const world=composeDistricts(JSON.parse(readFileSync(new URL('../../data/world.json',import.meta.url),'utf8')));
- const streets=new Streets(world);
+ const world:World=JSON.parse(readFileSync(new URL('../../data/play-world.json',import.meta.url),'utf8'));
  for(const id of ['nha-tho-lon','dong-xuan','nha-hat-lon','lich-su']){
   const site=world.sites!.find(s=>s.id===id)!;
-  const route=streets.route(world.spawn,site.arrival).ids.reverse().map(n=>streets.at(n));
-  let remaining=19,point:Point|undefined;
-  for(let i=1;i<route.length;i++){
-   const a=route[i-1],b=route[i],length=Math.hypot(b.x-a.x,b.z-a.z);
-   if(length>=remaining){
-    point={x:a.x+(b.x-a.x)*remaining/length,z:a.z+(b.z-a.z)*remaining/length};
-    break;
-   }
-   remaining-=length;
-  }
+  const fromBuilding=(p:Point)=>Math.hypot(p.x-site.x,p.z-site.z);
+  const point=world.nodes.filter(n=>n.cues?.includes(id)&&n.id!==site.arrival&&fromBuilding(n)<=24)
+   .sort((a,b)=>fromBuilding(b)-fromBuilding(a))[0];
   expect(point).toBeDefined();
   expect(Math.hypot(point!.x-site.x,point!.z-site.z)).toBeGreaterThan(13.5);
   expect(await page.evaluate(p=>(window as ReviewWindow).atlasReview.stand(p),point!)).toBe(true);

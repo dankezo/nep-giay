@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
-const world = JSON.parse(readFileSync(new URL('../../data/world.json', import.meta.url), 'utf8'));
+const world = JSON.parse(readFileSync(new URL('../../data/play-world.json', import.meta.url), 'utf8'));
 const ids = world.landmarks.map((site: {id: string}) => site.id) as string[];
 
 for (const lang of ['vi', 'en']) {

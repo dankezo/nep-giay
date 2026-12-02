@@ -28,6 +28,9 @@ jobs:
         run: |
           node tools/build_world.mjs "$RUNNER_TEMP/world.json"
           cmp data/world.json "$RUNNER_TEMP/world.json"
+          node tools/build-play-map.mjs "$RUNNER_TEMP/play-world.json"
+          cmp data/play-world.json "$RUNNER_TEMP/play-world.json"
+      - run: npm run check:map -- "$RUNNER_TEMP/level-review"
       - name: Package the public game for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
@@ -57,7 +60,7 @@ jobs:
   publish:
     name: Publish the game to GitHub Pages
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: check
+    needs: [check, browser]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
