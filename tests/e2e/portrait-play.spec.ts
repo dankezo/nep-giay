@@ -23,10 +23,17 @@ for(const [lang,width,height] of [['vi',320,568],['en',390,844]] as const){
    await page.locator('#mini').tap();await page.locator('.bigmap [data-pick="thap-rua"]').tap();
    const follow=page.locator('#routeAction [data-act="follow"]');if(await follow.count())await follow.tap();
    await page.locator('#head-read').tap({timeout:35000});await expect(page.locator('.landmark-reading')).toBeVisible();
+   const reader=page.locator('.landmark-reading');
+   const size=page.getByRole('button',{name:lang==='vi'?'Chữ lớn trong cẩm nang':'Large text in the field guide'});
+   await expect(reader.locator(':scope > p').first()).toHaveCSS('font-size','18px');
+   await size.tap();await expect(size).toHaveAttribute('aria-pressed','true');
+   await expect(reader.locator(':scope > p').first()).toHaveCSS('font-size','22px');
+   expect(await reader.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
    await page.setViewportSize({width:height,height:width});await expect(page.locator('.landmark-reading')).toBeVisible();
    await page.setViewportSize({width,height});await expect(enter).toHaveCount(0);await expect(page.locator('.landmark-reading')).toBeVisible();
    await page.reload();await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expect(enter).toHaveCount(0);
    await manual.tap();await page.locator('[data-nav="options"]').tap();
+   await expect(size).toHaveAttribute('aria-pressed','true');
    await page.locator('[data-act="portrait-play"]').tap();await expect(enter).toBeVisible();
    await enter.tap();await expect(enter).toHaveCount(0);
    await expect(page.locator('[data-act="portrait-play"]')).toHaveAttribute('aria-pressed','true');
