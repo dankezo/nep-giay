@@ -3,6 +3,7 @@ import type {Point,StreetSurface,World} from './contract';
 import {corner,corners,overlaps,parcel,touchesPolygon,touchesWay,type Parcel} from './parcel-footprints';
 import type {Placement} from './settlement';
 import {streetCustomers} from './street-customers';
+import {jadeAxis} from './site-layout';
 
 type District=keyof typeof grammar.districts;
 type Context=keyof typeof grammar.rims;
@@ -12,12 +13,14 @@ type Use='home'|'tree'|'bed'|'furniture';
 // The visual envelope includes the eaves, balcony and shopfront. All fronts face local +Z.
 const houseWidths=[.80,.83,.85,.72,.75,.78,.80,.83,.86,.72,.75,.78,.81,.83,.70,.68,.96,.68,.70,.74,.72,.66,.77,.68,.76,.71,.66];
 const houseDepths=[1.22,1.32,1.33,1.30,1.22,1.23,1.20,1.31,1.32,1.29,1.21,1.22,1.37,1.29,1.30,1.14,1.08,1.06,1.04,1.05,1.05,1.14,1.09,1.08,1.02,1.11,1.04];
-const bedWidths=[1.10,.60,.67,1.11,.44,.47,.51,.47,.50],bedDepths=[.74,.37,.43,.70,.33,.33,.37,.35,.38];
+const bedWidths=[1.10,.60,.67,1.11,.44,.47,.51,.47,.50,.94,.94,1.05],bedDepths=[.74,.37,.43,.70,.33,.33,.37,.35,.38,.64,.64,.77];
 function dimensions(key:string):[number,number,Use]{
  const index=Number(key.match(/\d+$/)?.[0]??0);
  if(key.startsWith('house'))return [houseWidths[index]+.015,houseDepths[index]+.015,'home'];
  if(key.startsWith('tree'))return [.40,.40,'tree'];
  if(key.startsWith('garden'))return [bedWidths[index],bedDepths[index],'bed'];
+ if(key.startsWith('eatery-'))return [1.34,.77,'furniture'];
+ if(key.startsWith('guest-'))return [.25,.25,'furniture'];
  if(key==='precinct-market'||key==='precinct-workshop')return [.90,.53,'furniture'];
  if(key.startsWith('precinct-'))return [.91,.16,'furniture'];
  if(key.startsWith('stall'))return [.60,.39,'furniture'];
@@ -60,6 +63,11 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
   return {...rect,...corner(rect,0,site.apron/2)};
  });
  const clearways=(surface.entranceWalks??[]).map(w=>parcel(w.center,w.angle??0,w.halfWidth+.08,w.halfDepth+.08));
+ const jade=jadeAxis(world);
+ if(jade){
+  protectedPlots.push(parcel(jade.tower,jade.angle,.94,.94));
+  for(const p of jade.arch)protectedPlots.push(parcel(p,jade.angle,.23,.23));
+ }
  const arrived=sites.map(s=>nodes.get(s.arrival)).filter(p=>p!==undefined);
  const wave=(q:Parcel)=>surface.isWater(q)||corners(q).some(c=>surface.isWater(c));
  const inSpace=(q:Parcel,use:Use)=>spaces.some(s=>{
@@ -84,6 +92,14 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
   lots.push({...p,key,rot,size,y,anchor,footprint:{halfWidth:foot.halfWidth,halfDepth:foot.halfDepth}});
   occupied.push(foot);if(crown)crowns.push(crown);if(use==='home')walls.push(foot);
   return true;
+ }
+ if(jade){
+  const beds=['garden10','garden6','garden9','garden11'];
+  for(const side of [-1,1])for(let i=0;i<9;i++){
+   const along=jade.shore+.47+(i%3)*.77,cross=side*(1.09+Math.floor(i/3)*.82);
+   const p={x:jade.gate.x+jade.dx*along-jade.dz*cross,z:jade.gate.z+jade.dz*along+jade.dx*cross};
+   place(beds[(i+(side>0?2:0))%beds.length],p,jade.angle+i*.73,.65+.045*(i%3),'site/ngoc-son/bank');
+  }
  }
  // Turn a sign blade along the next connected street. Both faces carry the destination.
  for(const [i,sign] of (world.directions??[]).entries()){
@@ -119,6 +135,31 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
    place(key,corner(frame,-site.halfWidth+(i+.5)*site.halfWidth*2/bays,-site.halfDepth-(key.startsWith('tree')?1.6:.71)),site.angle,.92,anchor);
   }
  }
+ // Reserve frontage for each programmed business while the bays are still available.
+ for(const [name,menu] of Object.entries(grammar.foodStreets)){
+  const key=menu.startsWith('stall')?menu:'eatery-'+menu;
+  const streets=land.filter(s=>s.name===name&&s.carriageway).sort((a,b)=>distance(b.a,b.b)-distance(a.a,a.b));
+  let opened=false;
+  for(const s of streets){
+   for(const along of [.50,.28,.72,.38,.62]){
+    for(const side of [-1,1]){
+     const f=frame(s,side),size=.94,depth=dimensions(key)[1]*size+.10;
+     const p=f.at(along*f.length,depth);
+     if(lots.some(l=>(l.key.startsWith('eatery-')||l.key.startsWith('stall'))&&distance(l,p)<3.8))continue;
+     if(!place(key,p,f.angle,size,'kitchen/'+name))continue;
+     if(key==='stall1'||key==='stall2'){
+      for(const shift of [1.02,-1.02]){
+       const guest=f.at(along*f.length+shift,.42);
+       if(place(key==='stall1'?'guest-rice':'guest-order',guest,Math.atan2(p.x-guest.x,p.z-guest.z),.93,'queue/'+name))break;
+      }
+     }
+     opened=true;break;
+    }
+    if(opened)break;
+   }
+   if(opened)break;
+  }
+ }
  // Plant the outer side of the lake walk first. The water side stays open at the stamp.
  for(const s of land.filter(s=>s.district==='ho-guom'&&s.promenade)){
   for(const side of [-1,1]){
@@ -127,7 +168,8 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
    for(let t=2.4;t<f.length-.6;t+=5.1){
     const at=f.at(t,1.5);
     if(distance(at,nodes.get(world.spawn)!)<2.9)continue;
-    if(place('tree3',at,f.angle,1.15,'lakeshore/'+streetKey(s))){
+    const random=noise(streetKey(s)+'/bank/'+side+'/'+t);
+    if(place('tree'+pick(grammar.districts['ho-guom'].trees,random),at,f.angle,1.01+random()*.21,'lakeshore/'+streetKey(s))){
      place('bench',f.at(t+.96,.36),f.angle,.95,'lakeshore/'+streetKey(s));
     }
    }
@@ -176,11 +218,16 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
    }
   }
  }
+ // Reserve the customers' standing room before groundcover claims these bays.
+ for(const guest of streetCustomers(lots,surface,nodes.get(world.spawn)!,p=>rootSafe(parcel(p,0,.30,.30)))){
+  const box=parcel(guest,guest.rot,.25,.25);if(occupied.some(p=>overlaps(p,box)))continue;
+  lots.push({...guest,y:surface.isSidewalk?.(guest)?.045:-.01,anchor:'customer',footprint:{halfWidth:.25,halfDepth:.25}});occupied.push(box);
+ }
  // A small Poisson cluster per planted bay: candidates remain attached to a garden/backyard,
  // and canopies, roots and individual beds each retain their own minimum clearance.
  for(const pocket of pockets){
   const g=grammar.districts[pocket.district],random=noise(pocket.anchor+'/soil');
-  const count=pocket.district==='pho-co'?2:4;
+  const count=pocket.district==='pho-co'?3:6;
   for(let i=0;i<count;i++){
    const angle=random()*Math.PI*2,r=.45+random()*1.70;
    const p={x:pocket.p.x+r*Math.cos(angle),z:pocket.p.z+r*Math.sin(angle)};
@@ -197,7 +244,7 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
    for(let i=0;i<bays;i++){
     const anchor='yard/'+address+'/'+side+'/'+i,random=noise(anchor);
     const along=(i+.30+random()*.4)*f.length/bays;
-    for(const depth of [4.7,9.0,13.0]){
+    for(const depth of [4.7,8.4,12.0,15.6]){
      const center=f.at(along,depth+random()*.8),kind=pick(g.trees,random);
      if(!crowns.some(t=>distance(t,center)<2.65)&&
         !land.some(s=>s!==street&&touchesWay(parcel(center,0,.4,.4),s.a,s.b,s.radius+1.4))){
@@ -223,10 +270,18 @@ export function playPlacements(world:World,surface:StreetSurface):Placement[]{
    place(i%2===0&&j%2===0?(river?'tree5':'tree8'):(river?'garden3':'garden7'),p,angle,.88+rand()*.16,'plot/'+space.id);
   }
  }
- const spawn=nodes.get(world.spawn)!;
- for(const guest of streetCustomers(lots,surface,spawn,p=>rootSafe(parcel(p,0,.30,.30)))){
-  const box=parcel(guest,guest.rot,.25,.25);if(occupied.some(p=>overlaps(p,box)))continue;
-  lots.push({...guest,y:surface.isSidewalk?.(guest)?.045:-.01,anchor:'customer',footprint:{halfWidth:.25,halfDepth:.25}});occupied.push(box);
+ // An understory follows the drip line instead of scattering isolated flowers in the street.
+ // Keep gaps between groups and leave the public lawn panels open.
+ for(const tree of lots.filter(l=>l.key.startsWith('tree'))){
+  const random=noise(tree.anchor+'/understory/'+tree.x.toFixed(2));
+  if(random()<.22)continue;
+  const angle=random()*Math.PI*2,fern=random()<.45;
+  for(let i=0;i<3;i++){
+   const a=angle+i*.55,r=tree.size*(.94+random()*.56);
+   const p={x:tree.x+Math.cos(a)*r,z:tree.z+Math.sin(a)*r};
+   const key=i===1?(fern?'garden11':'garden10'):'garden9';
+   place(key,p,a,.48+random()*.26,tree.anchor+'/understory');
+  }
  }
  return lots;
 }

@@ -1,6 +1,30 @@
 import {expect,test,type Page} from '@playwright/test';
 type Position={x:number;z:number};
 type Review={state:()=>{pos:Position;footTarget:Position|null};project:(p:Position)=>Position};
+
+test('chạm vào bụi hoa rồi dùng cần đi xuyên bụi ở vườn Chùa Một Cột',async({browser,baseURL})=>{
+ const bed={x:-47.81145433172522,z:-26.29633482160166};
+ const start={x:bed.x,z:-29};
+ const ctx=await browser.newContext({isMobile:true,hasTouch:true,viewport:{width:844,height:390},reducedMotion:'reduce'});
+ try{
+  const page=await ctx.newPage();
+  await page.goto(baseURL+'/?capture=motion&lang=vi');
+  await expect(page.locator('body')).toHaveAttribute('data-style','papercraft-autumn');
+  const placed=await page.evaluate(p=>(window as unknown as {atlasReview:{stand:(p:Position)=>boolean}}).atlasReview.stand(p),start);
+  expect(placed).toBe(true);
+  await page.waitForTimeout(250);
+  await clickGround(page,bed,true);
+  await expect.poll(async()=>{const p=(await state(page)).pos;return Math.hypot(p.x-bed.x,p.z-bed.z);}).toBeLessThan(.13);
+  const up=await page.evaluate(()=>(window as unknown as {atlasReview:{state:()=>{screenUp:Position}}}).atlasReview.state().screenUp);
+  const dx=start.x-bed.x,dz=start.z-bed.z,length=Math.hypot(dx,dz);
+  const stick=(await page.locator('#stick').boundingBox())!,x=stick.x+stick.width/2,y=stick.y+stick.height/2;
+  const drag=stick.width*.42/length,session=await ctx.newCDPSession(page);
+  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(-up.z*dx+up.x*dz)*drag,y:y-(up.x*dx+up.z*dz)*drag}]});
+  await expect.poll(async()=>{const p=(await state(page)).pos;return ((p.x-bed.x)*dx+(p.z-bed.z)*dz)/length;}).toBeGreaterThan(.8);
+  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ }finally{await ctx.close();}
+});
 async function state(page:Page){return page.evaluate(()=> (window as unknown as {atlasReview:Review}).atlasReview.state());}
 async function clickGround(page:Page,p:Position,touch:boolean){
  const pixel=await page.evaluate(p=>(window as unknown as {atlasReview:Review}).atlasReview.project(p),p);

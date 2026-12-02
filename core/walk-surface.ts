@@ -2,8 +2,9 @@ import {civicGrounds,civicEstates,inCivicGround,groundPoint} from '../render/civ
 import {planGreenSpaces,rootRadius} from '../render/green-spaces';
 import type {GardenScene} from '../render/contract';
 import {playPlacements} from '../render/play-settlement';
+import {landmarkVisitors} from '../render/landmark-visitors';
 import {districtPlacements,type Placement} from '../render/settlement';
-import {cathedralStatue,groundCoordinates,localCoordinates,onParcel} from '../render/site-layout';
+import {cathedralStatue,groundCoordinates,jadeAxis,localCoordinates,onParcel} from '../render/site-layout';
 import type {NodePoint, Point, World, Courtyard, Alley, LaneLot} from '../render/contract';
 
 // Fixed furnishings beside the west-bank path. Both collision and art consume these positions.
@@ -83,6 +84,9 @@ export class WalkSurface {
     const hasPromenade=world.waters.some(l=>l.id==='hoan-kiem');
     const church=world.landmarks.find(l=>l.id==='nha-tho-lon');
     const square=this.plots.find(s=>s.id==='nha-tho-lon');
+    const jade=jadeAxis(world);
+    if(jade)this.monuments.push(jade.tower,...jade.arch);
+    this.monuments.push(...landmarkVisitors(world));
     if(square){const statue=cathedralStatue(square);this.monuments.push({...groundCoordinates(square,0,statue.z),radius:statue.radius});}
     if(church&&!world.sites){const gate=nodes.get(church.arrival)!;this.courtyards.push({center:{x:gate.x-1.42,z:gate.z-1.95},halfWidth:2.1,halfDepth:1.55});}
     for(const s of this.plots)if(s.kind==='court'||s.kind==='shore'){
@@ -195,7 +199,10 @@ export class WalkSurface {
       this.gardenZones=this.plots.filter(s=>world.layoutVersion?s.district!=='long-bien':['ho-guom','pho-co','pho-phap','di-san'].includes(s.district))
         .map(s=>({center:s,radius:s.district==='di-san'?14:21}));
       this.outerBoundary=world.layoutVersion?undefined:this.plots.find(s=>s.id==='long-bien');
-      for(const o of this.placements.filter(o=>o.footprint||o.key.startsWith('house')||o.key.startsWith('tree')||o.key.startsWith('stall')||o.key==='sanitation'||o.key.startsWith('guest-'))){
+      for(const o of this.placements){
+        // Planting envelopes separate meshes during layout. Only pots have a hard pedestrian edge.
+        if(o.key.startsWith('garden')&&o.key!=='garden4')continue;
+        if(!o.footprint&&!/^(house|tree|stall|guest-|sanitation)/.test(o.key))continue;
         const margin=o.footprint?Math.hypot(o.footprint.halfWidth,o.footprint.halfDepth):o.size*1.65;
         for(let x=Math.floor((o.x-margin)/8);x<=Math.floor((o.x+margin)/8);x++)
          for(let z=Math.floor((o.z-margin)/8);z<=Math.floor((o.z+margin)/8);z++){
@@ -309,14 +316,19 @@ export class WalkSurface {
   // pixels behind a continuous courtyard wall becoming phantom walk targets.
   private clearGardenEntry(p:Point){
     const cell=Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE);
+    const solids=this.solidLots.get(cell)??[];
+    if(solids.some(o=>o.key.startsWith('tree')?length(o,p)<rootRadius(o.size):this.intersectsPlacement(o,p)))return false;
     for(const street of this.gardenRoadCells.get(cell)??[]){
       if(street.district==='long-bien')continue;
       const hit=project(p,street.a,street.b);
       if(hit.distance>street.radius+4.5)continue;
+      const to=hit.point;
+      const curb=mix(to,p,Math.min(1,street.radius/(hit.distance||1)));
+      if(!this.gardenZones.some(z=>length(p,z.center)<z.radius&&length(curb,z.center)<z.radius))continue;
       const steps=Math.max(1,Math.ceil(hit.distance/STEP));
       let clear=true;
       for(let i=0;i<=steps;i++){
-        const q=mix(p,hit.point,i/steps),key=Math.floor(q.x/GRID_SIZE)+','+Math.floor(q.z/GRID_SIZE);
+        const q=mix(p,to,i/steps),key=Math.floor(q.x/GRID_SIZE)+','+Math.floor(q.z/GRID_SIZE);
         if(this.isWater(q)||this.plots.some(s=>s.kind!=='bridge'&&onParcel(s,q))||
            this.gardenScenes.some(s=>length(s,q)<s.radius+.12)||this.monuments.some(m=>length(m,q)<m.radius)||
            (this.solidLots.get(key)??[]).some(o=>o.key.startsWith('tree')?length(o,q)<rootRadius(o.size):this.intersectsPlacement(o,q))){
@@ -387,8 +399,15 @@ export class WalkSurface {
     const nearest=this.nearest(p);
     if(!this.designed||!nearest||this.canTravel(p,nearest.point))return nearest;
     const candidates=this.gardenRoadCells.get(Math.floor(p.x/GRID_SIZE)+','+Math.floor(p.z/GRID_SIZE))??[];
-    return candidates.map(segment=>({segment,...project(p,segment.a,segment.b)}))
-      .sort((a,b)=>a.distance-b.distance).find(q=>this.canTravel(p,q.point))??nearest;
+    const exits=candidates.flatMap(segment=>{
+      const hit=project(p,segment.a,segment.b);
+      return [0,1.25,-1.25].map(offset=>{
+        const t=Math.min(1,Math.max(0,hit.t+offset/length(segment.a,segment.b)));
+        const point=mix(segment.a,segment.b,t);
+        return {segment,t,point,distance:length(p,point)};
+      });
+    });
+    return exits.sort((a,b)=>a.distance-b.distance).find(q=>this.canTravel(p,q.point))??nearest;
   }
   /** Also test midpoints between shoreline crossings, including small islands of water within a step. */
   private clearWater(a:Point,b:Point){

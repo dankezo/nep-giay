@@ -331,7 +331,41 @@ function wafer(outline:Pt[]) {
 const clustered=wafer(clusterOut),palmate=wafer(palmateOut);
 const sauLeaf=wafer([[0,0],[-.19,.28],[-.17,.61],[.02,.93],[.15,.54],[.14,.23]]);
 const bangLeaf=wafer([[0,0],[-.21,.25],[-.36,.61],[-.28,.85],[0,.96],[.28,.84],[.34,.61],[.17,.23]]);
+// The silhouette is built into each reusable mesh. A willow has long pendent shoots,
+// hoa sữa has a narrow whorled crown and phượng has a low, spreading canopy.
+function avenueTree(seed:number){
+ const m=new Card(),random=rng(1475+seed),willow=seed===4,milk=seed===8;
+ const bark=willow?'#756148':milk?'#797665':'#695443';
+ const inks=willow?['#617746','#829652','#a9af60']:milk?['#365c4d','#54775a','#78946c']:['#546f45','#789459','#9ba75d'];
+ const trunk=milk?1.71:willow?1.04:.95,arms=milk?10:8;
+ m.branch(new T.Vector3(0,-.015,0),new T.Vector3(.03,trunk,0),.12,.066,bark);
+ for(let i=0;i<arms;i++){
+  const a=i*2.4+random()*.22,t=i/(arms-1),reach=milk?.74-.46*t:willow?.73+.20*random():1.04-.34*t;
+  const dx=Math.cos(a),dz=Math.sin(a),y=milk?1.38+t*1.32:willow?1.92+.30*random():1.52+.43*t;
+  const start=new T.Vector3(.02,milk?.80+1.06*t:trunk*(.74+.24*t),0);
+  const elbow=new T.Vector3(dx*reach*.43,y-.32,dz*reach*.43),tip=new T.Vector3(dx*reach,y,dz*reach);
+  m.branch(start,elbow,.071,.046,bark);m.branch(elbow,tip,.045,.017,bark);
+  for(let j=0;j<4;j++){
+   const theta=a+j*1.82,px=tip.x+Math.cos(theta)*.14,pz=tip.z+Math.sin(theta)*.14;
+   m.add(clustered,px,y+.04*j,pz,milk?.70:.91,willow?.47:milk?.69:.38,1,inks[j%3],skin.leaf,-.86,theta,.12);
+   if(willow){
+    const len=.51+random()*.55,ex=px+.11*dx,ez=pz+.11*dz;
+    m.beam([px,y,pz],[ex,y-len,ez],.012,inks[0]);
+    for(let k=0;k<6;k++){
+     const u=(k+.5)/6;m.add(sauLeaf,px+.11*dx*u,y-len*u,pz+.11*dz*u,.11,.21,1,inks[k%3],skin.leaf,.4,theta+k,2.72);
+    }
+   }else{
+    for(let k=0;k<6;k++){
+     const b=k*1.05+theta;m.add(sauLeaf,px+.14*Math.cos(b),y+.10,pz+.14*Math.sin(b),milk?.27:.17,milk?.31:.22,1,inks[(j+k)%3],skin.leaf,-1.05,b,.27);
+    }
+    if(milk&&j===1)for(let k=0;k<4;k++)m.leaf(px+.06*Math.cos(k*1.57),y+.19,pz+.06*Math.sin(k*1.57),.065,.073,'#e3dfb7',theta+k,.7);
+   }
+  }
+ }
+ return m;
+}
 export function tree(seed:number){
+ if(seed===4||seed===8||seed===9)return avenueTree(seed);
  const m=new Card(),r=rng(8218+seed),height=1.57+r()*.30;
  const palettes=[['#8f993e','#d7b84c','#dac151','#9b9e43'],['#ae8533','#d8a03a','#e9ae46','#c48533'],['#957234','#d38530','#ed993b','#e4aa45'],['#556c36','#8b9846','#acaa52','#a7953d'],['#967736','#cb9b3d','#eac256','#cd9f45']];
  const sau=seed%5===0,bang=seed%5===3;

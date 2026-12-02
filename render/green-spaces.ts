@@ -62,7 +62,8 @@ const programme=[
  ['pets','dong-xuan'],['pets','nha-tho-lon'],['pets','van-mieu'],
  ['reading','thap-rua'],['picnic','nha-hat-lon'],['reading','van-mieu'],['picnic','tran-quoc'],
 ] as const;
-const room={chess:1.13,flowers:1.04,pets:1.26,reading:1.0,picnic:1.38};
+const outings=[['guitar','thap-rua'],['photo','ngoc-son'],['guitar','my-thuat'],['picnic','lich-su'],['pets','tran-quoc'],['photo','phu-tay-ho']] as const;
+const room={chess:1.13,flowers:1.04,pets:1.26,reading:1.0,picnic:1.38,guitar:1.05,photo:1.35};
 export function planGreenSpaces(world:World,surface:StreetSurface){
  const grounds=civicEstates(world);
  const scenes:GardenScene[]=[],trees=surface.placements.filter(p=>p.key.startsWith('tree'));
@@ -71,9 +72,9 @@ export function planGreenSpaces(world:World,surface:StreetSurface){
   const a=tree.rot+i*Math.PI/6;candidates.push({x:tree.x+offset*Math.sin(a),z:tree.z+offset*Math.cos(a)});
  }
  candidates.push(...surface.placements.filter(p=>p.key.startsWith('garden')));
- for(const [kind,id] of programme){
+ for(const [kind,id] of [...programme,...(world.layoutVersion?outings:[])]){
   const site=world.landmarks.find(l=>l.id===id);if(!site)continue;
-  const radius=room[kind],inShade=kind==='reading'||kind==='picnic';
+  const radius=room[kind],inShade=kind==='reading'||kind==='picnic'||kind==='guitar';
   const nearest=candidates.filter(p=>distance(p,site)<38).sort((a,b)=>distance(a,site)-distance(b,site));
   for(const p of nearest){
    if(grounds.some(g=>inCivicGround(g,p,radius))||surface.contains(p)||scenes.some(q=>distance(q,p)<radius+q.radius+2.2)||!clearsWays(surface,p,radius+.16,true))continue;

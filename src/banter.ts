@@ -1,6 +1,20 @@
 import type {SpeakerKind} from '../render/contract';
 type Line=readonly [string,string];
 const voices:Record<SpeakerKind,Line[]>={
+ guard:[
+  ['Cháu cứ thong thả xem. Lối vào ở giữa sân đấy.','Take your time. The entrance is in the middle of the courtyard.'],
+  ['Đứng nép sang bên này ngắm, mình chừa lối cho mọi người nhé.','There’s a good view from this side. Let’s leave the entrance clear.'],
+ ],visitor:[
+  ['Khoan đi đã, mình muốn nhìn kỹ cái mái kia.','Hang on, I want a closer look at that roof.'],
+  ['Hóa ra chi tiết bé nhất lại là cái mình nhớ nhất.','Funny how the smallest detail is the one I’ll remember.'],
+ ],photo:[
+  ['Đứng yên nhé… được rồi, cả chiếc lá cũng vào hình!','Hold still… got it! Even the leaf made it into the frame.'],
+  ['Quay một chút về phía hồ nhé. Ừ, đúng góc đó!','Turn a little towards the lake. Yes, just like that!'],
+  ['Tấm vừa rồi đẹp đấy. Lần này đến lượt em chụp anh.','That one’s lovely. My turn to take your picture.'],
+ ],guitar:[
+  ['Ngồi nghe hết đoạn này nhé, điệp khúc sắp tới rồi.','Stay for this bit. The chorus is coming up.'],
+  ['Hợp âm cuối để dành cho cơn gió vừa qua.','That last chord was for the breeze.'],
+ ],
  tickets:[
   ['Để cô vuốt tờ này cho phẳng. Gió cứ đòi gấp hộ.','Let me smooth that out. The wind keeps folding it.'],
   ['Cô giắt bút sau tai. Cháu thấy nó bên nào?','I tucked my pen behind one ear. Which one?'],

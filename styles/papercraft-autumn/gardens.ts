@@ -80,6 +80,27 @@ function streetBed(variant:number) {
 }
 
 export function gardenPatch(variant:number){
+ if(variant>=9){
+  const m=new Card(),r=rng(8123+variant),gold=variant===10,fern=variant===11;
+  for(let i=0;i<(fern?12:24);i++){
+   const a=i*2.4,spread=Math.sqrt(r()),x=Math.cos(a)*spread*.80,z=Math.sin(a)*spread*.48;
+   if(fern){
+    const dx=Math.cos(a),dz=Math.sin(a);
+    for(let k=1;k<=5;k++){
+     const u=k/6,h=.052+.28*Math.sin(u*2),len=.20*(1-.68*u);
+     for(const s of [-1,1])blade(m,x+dx*u*.23,h,z+dz*u*.23,a+s*.92,len,.026,.10,['#416f53','#698a59','#88a060'][k%3]);
+    }
+    m.beam([x,.013,z],[x+dx*.23,.29,z+dz*.23],.011,'#71854e');
+   }else{
+    for(let j=0;j<4;j++)blade(m,x,.003,z,a+j*1.49,.065+r()*.14,.013+r()*.018,.065+r()*.08,['#5c8053','#91a367','#768c58'][j%3]);
+    if(gold&&i%2===0){
+     const y=.11+r()*.07;
+     for(let j=0;j<4;j++)m.leaf(x+.021*Math.cos(j*1.57),y,z+.021*Math.sin(j*1.57),.049,.054,'#ecc64e',a+j*1.57,.93);
+    }
+   }
+  }
+  return m;
+ }
  if(variant>=5)return streetBed(variant);
  const m=new Card(),random=rng(1999+variant*389);
  const point=()=>({x:(random()-.5)*.98,z:(random()-.5)*.54});

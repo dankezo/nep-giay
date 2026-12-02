@@ -70,7 +70,47 @@ export function jadeAxis(world:World){
  const a=world.nodes.find(n=>n.id===edge.a)!,b=world.nodes.find(n=>n.id===edge.b)!;
  const bank=a.x>b.x?a:b,gate=a.x>b.x?b:a,L=Math.hypot(bank.x-gate.x,bank.z-gate.z);
  const dx=(bank.x-gate.x)/L,dz=(bank.z-gate.z)/L,scale=plans['ngoc-son'][1];
- return {bank,gate,L,dx,dz,scale,center:{x:gate.x-1.95*scale*dx,z:gate.z-1.95*scale*dz},angle:-Math.atan2(dz,dx)};
+ // The graph continues to the junction. Only the part over the lake is timber.
+ const rim=world.waters.find(w=>w.id==='hoan-kiem')?.points??[];
+ let shore=L;
+ for(let i=0;i<rim.length;i++){
+  const p=rim[i],q=rim[(i+1)%rim.length],ex=q.x-p.x,ez=q.z-p.z,det=dx*ez-dz*ex;
+  if(Math.abs(det)<1e-7)continue;
+  const px=p.x-gate.x,pz=p.z-gate.z,u=(px*ez-pz*ex)/det,v=(px*dz-pz*dx)/det;
+  if(u>.05&&u<=L&&v>=0&&v<=1)shore=Math.min(shore,u);
+ }
+ const mound=(u:number,side:number)=>({x:gate.x+dx*(shore+u)-dz*side,z:gate.z+dz*(shore+u)+dx*side,radius:.76});
+ let tower=mound(.97,-1.60);
+ if(!world.layoutVersion){
+  const nodes=new Map(world.nodes.map(n=>[n.id,n]));
+  const roads=world.edges.filter(e=>e!==edge).map(e=>[nodes.get(e.a)!,nodes.get(e.b)!]);
+  const pockets=[1,1.8,2.7,3.6,4.5].flatMap(u=>[-1.6,1.6,-2.5,2.5,-3.4,3.4].map(side=>mound(u,side)));
+  tower=pockets.find(p=>roads.every(([n,q])=>{
+   const x=q.x-n.x,z=q.z-n.z,t=Math.max(0,Math.min(1,((p.x-n.x)*x+(p.z-n.z)*z)/(x*x+z*z||1)));
+   return Math.hypot(p.x-n.x-t*x,p.z-n.z-t*z)>p.radius+.46;
+  }))??tower;
+ }
+ const arch=world.layoutVersion&&L-shore>2?[-1,1].map(sign=>({
+   x:gate.x+dx*(shore+.58)-dz*sign*.79,z:gate.z+dz*(shore+.58)+dx*sign*.79,radius:.17
+ })): [];
+ const adjacent=world.edges.filter(e=>e!==edge&&e.radius&&(e.a===bank.id||e.b===bank.id)).map(e=>({
+  end:world.nodes.find(n=>n.id===(e.a===bank.id?e.b:e.a))!,radius:e.radius!
+ }));
+ // Meet the near edge of the public paving. The route node itself is in the middle of that walk.
+ let paving=L;
+ if(adjacent.length){
+  let lo=shore,hi=L;
+  for(let i=0;i<16;i++){
+   const mid=(lo+hi)/2,x=gate.x+dx*mid-bank.x,z=gate.z+dz*mid-bank.z;
+   const tiled=adjacent.some(({end,radius})=>{
+    const ex=end.x-bank.x,ez=end.z-bank.z,t=Math.max(0,Math.min(1,(x*ex+z*ez)/(ex*ex+ez*ez||1)));
+    return Math.hypot(x-t*ex,z-t*ez)<=radius;
+   });
+   if(tiled)hi=mid;else lo=mid;
+  }
+  paving=Math.min(L,hi+.12);
+ }
+ return {bank,gate,L,shore,paving,tower,arch,dx,dz,scale,center:{x:gate.x-1.95*scale*dx,z:gate.z-1.95*scale*dz},angle:-Math.atan2(dz,dx)};
 }
 const distance=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.z-b.z);
 // Test the open interior; travel along the boundary is allowed.

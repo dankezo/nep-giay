@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {World,Point,StreetSurface} from '../../render/contract';
 import {civicGrounds,groundPoint} from '../../render/civic-grounds';
+import {parcel,touchesWay} from '../../render/parcel-footprints';
 import {Card,rng,skin,nationalFlag} from './paper';
 import {jadeAxis,groundCoordinates} from '../../render/site-layout';
 import {jadeIsland} from './heritage-ground';
@@ -68,7 +69,35 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
     const col=new T.Color(color);grass.colors.push(col.r,col.g,col.b);grass.uvs.push(p.x/5,p.z/5);
    }
   };
-  if(formal){
+  if(formal&&world.layoutVersion){
+   // Fit complete beds inside the actual street envelopes, including the turn around the flagpole.
+   // A single paving sheet also fills the tiny wedges between the lawn and the bordering pavements.
+   for(const i of [0,1,2,0,2,3])point(grounds.corners[i].x,grounds.corners[i].z,.017);
+   const width=dist(grounds.corners[0],grounds.corners[1]),length=dist(grounds.corners[0],grounds.corners[3]);
+   const azimuth=Math.atan2(grounds.corners[0].z-grounds.corners[1].z,grounds.corners[1].x-grounds.corners[0].x);
+   const margin=(from:number,to:number)=>{
+    const p=grounds.corners[from],q=grounds.corners[to],mid={x:(p.x+q.x)/2,z:(p.z+q.z)/2};
+    const edges=street.segments.filter(s=>Math.abs(dist(p,s.a)+dist(s.a,q)-dist(p,q))<.01&&Math.abs(dist(p,s.b)+dist(s.b,q)-dist(p,q))<.01);
+    return Math.max(.5,...edges.filter(e=>dist(e.a,mid)+dist(e.b,mid)<dist(p,q)+.02).map(e=>e.radius))+.22;
+   };
+   const u0=margin(0,3)/width,u1=1-margin(1,2)/width;
+   const rowStep=.1,steps=Math.floor(length/rowStep);
+   let start=-1;
+   const fillBeds=(a:number,b:number)=>{
+    const rows=Math.max(1,Math.round((b-a)*length/1.35)),columns=3;
+    for(let row=0;row<rows;row++)for(let col=0;col<columns;col++){
+     const U=(u1-u0)/columns,V=(b-a)/rows,x=u0+col*U,z=a+row*V;
+     patch(x+.055/width,z+.055/length,x+U-.055/width,z+V-.055/length,.029,(row+col)%3?'#829865':'#879c69');
+    }
+   };
+   for(let i=0;i<=steps;i++){
+    const v=(i+.5)/steps,p=groundPoint(grounds,(u0+u1)/2,v);
+    const strip=parcel(p,azimuth,(u1-u0)*width/2,rowStep/2+.10);
+    const clear=i<steps&&!street.segments.some(s=>touchesWay(strip,s.a,s.b,s.radius+.06));
+    if(clear&&start<0)start=i;
+    if(!clear&&start>=0){if((i-start)*rowStep>.65)fillBeds(start/steps,i/steps);start=-1;}
+   }
+  }else if(formal){
    patch(.085,.045,.91,.955,.014,'#d0cfc1');
    for(const [start,stop] of [[.062,grounds.axis-.023],[grounds.axis+.023,.938]]){
     const rows=Math.max(2,Math.round((stop-start)*20));
@@ -77,15 +106,17 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
      patch(u,v,u+.157,v+(stop-start)/rows-.008,.029,(i+j)%3?'#81945e':'#889965');
     }
    }
-   const pole=groundPoint(grounds,.30,grounds.axis);
-   surface.box(pole.x,.095,pole.z,.52,.15,.52,'#938f84');
-   surface.cyl(pole.x,1.92,pole.z,.030,.055,3.6,'#dddcd3',10);
-   nationalFlag(surface,pole.x+.38,3.49,pole.z,.74);
   }else{
    // Two long panels frame the visitor axis between Kỳ Đài and Đoan Môn.
    const paving=[groundPoint(grounds,.42,.14),groundPoint(grounds,.58,.14),groundPoint(grounds,.58,.88),groundPoint(grounds,.42,.88)];
    for(const i of [0,1,2,0,2,3])point(paving[i].x,paving[i].z,.039);
    for(const [u,U] of [[.08,.42],[.58,.92]])patch(u,.16,U,.83,.022,'#91a076');
+  }
+  if(formal){
+   const pole=groundPoint(grounds,.30,grounds.axis);
+   surface.box(pole.x,.095,pole.z,.52,.15,.52,'#938f84');
+   surface.cyl(pole.x,1.92,pole.z,.030,.055,3.6,'#dddcd3',10);
+   nationalFlag(surface,pole.x+.38,3.49,pole.z,.74);
   }
   add(grass.geometry(),groundPaper);
  }
@@ -174,7 +205,10 @@ export function layout(world:World,material:T.MeshLambertMaterial,street:StreetS
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('normal',new T.Float32BufferAttribute(norm,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));add(geo,paveMat);add(surface.geometry());
  add(edges.geometry());
  const crossing=jadeAxis(world);
- if(crossing)add(jadeIsland(crossing).geometry());
+ if(crossing){
+  const island=new T.Mesh(jadeIsland(crossing).geometry(),material);
+  island.castShadow=island.receiveShadow=true;group.add(island);
+ }
  for(const site of world.sites??[]){
   if(site.kind!=='court'&&site.kind!=='shore')continue;
   const m=new T.Mesh(courtArt(site).geometry(),material);m.position.set(site.x,0,site.z);m.rotation.y=site.angle;

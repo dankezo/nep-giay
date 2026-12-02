@@ -15,7 +15,7 @@ export type ViewMode='street'|'high'|'reverse'|'shoulder'|'first';
 export type StreetRide='taxi'|'motorbike'|'cyclo';
 export type RideMode=StreetRide|'ufo'|null;
 export type Daylight='morning'|'afternoon'|'night';
-export type GardenScene=Point & {kind:'chess'|'flowers'|'pets'|'reading'|'picnic';near:string;radius:number;angle:number};
+export type GardenScene=Point & {kind:'chess'|'flowers'|'pets'|'reading'|'picnic'|'guitar'|'photo';near:string;radius:number;angle:number};
 export interface StreetSurface {
  readonly gardenScenes?:readonly GardenScene[];
  readonly placements:readonly (Point & {key:string;rot:number;size:number;y?:number;footprint?:{halfWidth:number;halfDepth:number}})[];
@@ -56,4 +56,4 @@ export interface StyleInstance {
  heroLabelAnchor?():Point;
  setFootTarget?(position:Point|null):void;
 }
-export type SpeakerKind='chess'|'flowers'|'pets'|'beer'|'fishing'|'reading'|'picnic'|'baskets'|'tickets'|'tea'|'shuttle';
+export type SpeakerKind='chess'|'flowers'|'pets'|'beer'|'fishing'|'reading'|'picnic'|'baskets'|'tickets'|'tea'|'shuttle'|'guitar'|'photo'|'guard'|'visitor';

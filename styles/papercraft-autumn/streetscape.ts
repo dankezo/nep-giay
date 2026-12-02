@@ -34,5 +34,6 @@ export function streetLots(world:World,street:StreetSurface){
   }
  }
  const geometry=wires.geometry();
- return (center:Point)=>({items:lots.filter(p=>Math.abs(p.x-center.x)<19&&Math.abs(p.z-center.z)<19),wires:geometry});
+ // A 6.5-unit streaming stride leaves the complete 16.6-unit folding band resident.
+ return (center:Point)=>({items:lots.filter(p=>Math.abs(p.x-center.x)<25&&Math.abs(p.z-center.z)<25),wires:geometry});
 }

@@ -1,17 +1,17 @@
 import type {Point} from '../../render/contract';
 import {jadeAxis} from '../../render/site-layout';
-import {Card,ink,rng,skin} from './paper';
+import {Card,rng,skin} from './paper';
 
 type Crossing=NonNullable<ReturnType<typeof jadeAxis>>;
 export function bridgeLevel(c:Crossing|null,p:Point){
  if(!c)return .068;
- const dx=p.x-c.gate.x,dz=p.z-c.gate.z,t=(dx*c.dx+dz*c.dz)/c.L,side=Math.abs(dx*c.dz-dz*c.dx);
+ const dx=p.x-c.gate.x,dz=p.z-c.gate.z,t=(dx*c.dx+dz*c.dz)/c.shore,side=Math.abs(dx*c.dz-dz*c.dx);
  if(side>.52||t<-.22||t>1.10)return .068;
  const u=Math.min(1,Math.max(0,t));
  return .485*(1-u)+.085*u+.18*Math.sin(Math.PI*u);
 }
 export function jadeIsland(c:Crossing){
- const m=new Card(),rand=rng(6119),{dx,dz,gate,L,center}=c;
+ const m=new Card(),rand=rng(6119),{dx,dz,gate,shore:L,center}=c;
  const growth=c.scale/1.18;
  const at=(u:number,v:number,y:number):[number,number,number]=>[gate.x+dx*u-dz*v,y,gate.z+dz*u+dx*v];
  const plankAngle=Math.atan2(-dz,dx),red='#aa3f28',sunred='#d15a36',darkred='#783426';
@@ -43,11 +43,62 @@ export function jadeIsland(c:Crossing){
   m.beam([x,y+.05,z],[xx,yy+.28,zz],.021,darkred);
   if(i%2===0)m.box(x,(y-.048)/2,z,.085,y-.048,.11,darkred,skin.wood);
  }
- // Pen Tower on a small stone mound beside the mainland approach.
- const [penX,,penZ]=at(L+.37,-1.02,0);
- for(let i=0;i<11;i++){const a=i*2.4,r=.34*Math.sqrt(i/11);
-  m.cyl(penX+r*Math.cos(a),.13,penZ+r*Math.sin(a),.19,.28,.28+rand()*.12,'#888876',6,.82);}
- for(let j=0;j<5;j++){const w=.31-j*.037;m.box(penX,.42+j*.19,penZ,w,.19,w,'#aba890',skin.brick);m.box(penX,.50+j*.19,penZ,w+.05,.038,w+.05,ink.bone);}
- m.cyl(penX,1.43,penZ,0,.080,.36,'#62584a',6);
+ // The stone threshold crosses the embankment. Beyond it a brick path widens
+ // into the public walk; railings and timber piles stay over the water.
+ const landing=c.paving-L;
+ if(landing>.08){
+  const rows=Math.ceil(landing/.30),step=landing/rows;
+  for(let i=0;i<rows;i++){
+   const u=(i+.5)/rows,width=1.15+.29*u,seams=i%2?[0,.16,.5,.84,1]:[0,.33,.67,1];
+   for(let j=1;j<seams.length;j++){
+    const low=seams[j-1],high=seams[j],[x,,z]=at(L+landing*u,((low+high)/2-.5)*width,0);
+    m.box(x,.044,z,step-.006,.075,(high-low)*width-.006,['#ae8e79','#b49983','#aa8975'][(i+j)%3],skin.brick,0,plankAngle);
+   }
+  }
+  const [x,,z]=at(L,0,0);m.box(x,.083,z,.33,.072,1.18,'#bab7a2',skin.brick,0,plankAngle);
+ }
+ if(c.arch.length){
+  // Đài Nghiên frames the threshold. The masonry voussoirs leave a true open arch.
+  const u=L+.58,white='#dbd7bf',lime='#bdab87',slate='#707c77';
+  for(const pier of c.arch){
+   m.box(pier.x,.59,pier.z,.34,1.12,.29,lime,skin.plaster,0,plankAngle);
+   m.box(pier.x,.12,pier.z,.42,.16,.35,slate,skin.brick,0,plankAngle);
+   m.box(pier.x,1.12,pier.z,.42,.11,.36,white,skin.brick,0,plankAngle);
+  }
+  const [x,,z]=at(u,0,0);
+  for(let i=0;i<13;i++){
+   const a=Math.PI*i/13,b=Math.PI*(i+1)/13;
+   const outline:[number,number][]=[[.64*Math.cos(a),1.10+.55*Math.sin(a)],[.89*Math.cos(a),1.10+.68*Math.sin(a)],
+    [.89*Math.cos(b),1.10+.68*Math.sin(b)],[.64*Math.cos(b),1.10+.55*Math.sin(b)]];
+   m.cut(outline,x+dx*.145,0,z+dz*.145,.29,i%3?white:'#c7c5af',plankAngle-Math.PI/2,skin.brick);
+   m.cut([outline[1],outline[2],[outline[2][0],1.79],[outline[1][0],1.79]],
+    x+dx*.117,0,z+dz*.117,.234,lime,plankAngle-Math.PI/2,skin.plaster);
+  }
+  m.box(x,1.78,z,.36,.10,1.68,white,skin.brick,0,plankAngle);
+  m.box(x,1.87,z,.32,.09,1.23,lime,skin.brick,0,plankAngle);
+  m.cyl(x,1.98,z,.232,.171,.14,slate,9,.81,plankAngle);
+  m.cyl(x,2.053,z,.167,.15,.013,'#515f57',9,.74,plankAngle);
+ }
+ const {x:penX,z:penZ}=c.tower;
+ m.cyl(penX,.085,penZ,.70,.78,.19,'#819260',13,.93);
+ m.cyl(penX,.30,penZ,.45,.66,.47,'#868972',9,.91);
+ for(let i=0;i<13;i++){
+  const a=i*2.4,r=.38+.15*rand(),x=penX+r*Math.cos(a),z=penZ+r*Math.sin(a);
+  m.cyl(x,.22,z,.14,.24,.26+rand()*.25,['#8e907c','#a4a38e','#777d69'][i%3],6,.78,a);
+  if(i%2===0)m.leaf(x,.16,z,.12,.26,'#738a51',a,.6);
+ }
+ const tiers=[.59,.51,.43,.35,.27];let base=.52;
+ for(const [i,w] of tiers.entries()){
+  const h=.62-i*.047;
+  m.box(penX,base+h/2,penZ,w,h,w,'#aba995',skin.plaster,0,c.angle);
+  m.box(penX,base+h-.045,penZ,w+.068,.09,w+.068,'#d9d4b9',skin.brick,0,c.angle);
+  m.box(penX,base+.043,penZ,w+.036,.086,w+.036,'#939580',skin.brick,0,c.angle);
+  const x=penX+dx*(w/2+.005),z=penZ+dz*(w/2+.005);
+  m.box(x,base+h*.52,z,.015,h*.51,w*.24,'#746f62',skin.plain,0,c.angle);
+  base+=h;
+ }
+ m.cyl(penX,base+.065,penZ,.102,.164,.13,'#bab69e',10);
+ m.cyl(penX,base+.185,penZ,.115,.087,.13,'#685c51',9);
+ m.cyl(penX,base+.465,penZ,0,.115,.43,'#403d3a',9);
  return m;
 }

@@ -60,6 +60,14 @@ Tốc độ dùng để quy đổi là 3,35 đơn vị/giây. Các số trong b�
 
 Phép đo dùng Chrome, Radeon 780M, băng thông 10 Mbps, độ trễ 45 ms và máy chủ tĩnh cục bộ. Lần bấm chuột mở cẩm nang trên máy tính vượt mục tiêu 4 giây khoảng 0,14 giây. GPU của hai lượt giống nhau. Chưa có phép đo trên điện thoại vật lý để xác nhận mục tiêu 30 FPS. [Dữ liệu trước](before/browser-metrics.json) · [Dữ liệu sau](after/browser-metrics.json) · [Vị trí chụp trên máy tính](after/frames.json) · [Vị trí chụp trên điện thoại](after/mobile-frames.json)
 
+## Lối vào đền Ngọc Sơn và sinh hoạt ngoài trời
+
+Từ lối dạo bờ đông, người chơi rẽ vào sân gạch, đi dưới vòm Đài Nghiên rồi mới bước lên cầu Thê Húc. Mặt cầu gỗ kết thúc ở giao điểm với đường bờ hồ. Năm tầng Tháp Bút đứng trên gò đá riêng, bên cạnh trục đi bộ. Mô hình nén khoảng cách giữa các hạng mục. [Hồ sơ của Cục Di sản văn hóa](https://dsvh.gov.vn/di-tich-lich-su-va-danh-lam-thang-canh-ho-hoan-kiem-va-den-ngoc-son-2978) · [Ảnh từ lối dạo](outdoors/ngoc-son.jpg)
+
+Bảo vệ trong game đứng bên cửa Hỏa Lò, Đoan Môn, Bảo tàng Lịch sử Quốc gia và Bảo tàng Mỹ thuật. Sân Nhà hát Lớn và Nhà thờ Lớn có người chụp ảnh cho bạn đồng hành. Tia sáng gắn vào đầu đèn trên máy ảnh trong 0,23 giây và tắt khi người chơi chọn giảm chuyển động. Đây là bố trí nhân vật cho trò chơi. [Các cảnh ở tầm mắt người chơi](outdoors/visitors.jpg)
+
+So với bản `1d952f9`, quy hoạch có 276 cây đường phố thay cho 244 cây, 17 quầy nhỏ thay cho 12 và thêm năm quán có bàn ăn. Bộ sinh bố trí 1.060 cụm cây thấp và hoa trước khi dành chỗ cho 17 cảnh sinh hoạt. Kiểm tra mạng đường xác nhận cả 171 cặp địa danh đi bộ được. Kiểm thử cảm ứng tại Chùa Một Cột đi từ hè vào giữa bụi hoa bằng một lần chạm rồi đi ngược ra bằng cần điều khiển.
+
 ## Chạy lại
 
 - `npm run build:map` dựng lại mạng đi bộ từ thiết kế. Quy trình CI đối chiếu từng byte với bản lưu trong kho.

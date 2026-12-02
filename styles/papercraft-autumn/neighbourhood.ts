@@ -1,6 +1,8 @@
 import {portrait,jacketPrint} from './figure-print';
 import * as T from 'three';
-import type {Point,StreetSurface} from '../../render/contract';
+import type {Point,SpeakerKind,StreetSurface,World} from '../../render/contract';
+import {landmarkVisitors} from '../../render/landmark-visitors';
+import {acousticGuitar,flashSocket,visitingFigure,type VisitorRole} from './visitors';
 import {Card,ink,skin} from './paper';
 import {readingBench,seatedVisitor,picnicCloth,paperHeart} from './garden-life';
 import {figure} from './pieces';
@@ -13,10 +15,22 @@ export function pet(species:number,rigged=false){
  const m=new Card(),cat=species===2,fat=species===1,fur=cat?'#777266':fat?'#b8834b':'#ce9b56';
  bead(m,0,.24,0,fat?.24:.16,fat?.22:.165,cat?.23:.31,fur);
  bead(m,0,.44,.22,.145,.145,.14,fur);bead(m,0,.405,.34,.098,.062,.08,cat?'#c8b7a1':'#e9bf83');
- bead(m,0,.43,.41,.035,.024,.024,'#4b4137');
+ bead(m,0,.43,.41,cat?.023:.035,.024,.024,cat?'#a46d68':'#4b4137');
+ bead(m,0,.315,.225,cat?.09:.102,.095,.089,cat?'#d9cbb6':'#e7c995');
+ if(!cat){
+  m.cyl(0,.348,.178,.106,.113,.039,fat?'#567568':'#9f5040',11,.83);
+  bead(m,.025,.318,.278,.017,.025,.010,'#c9a154');
+  if(fat)bead(m,0,.377,.379,.036,.028,.019,'#bf8375');
+ }
  for(const s of [-1,1]){
   m.cyl(.095*s,.565,.22,.009,.068,cat?.14:.17,fur,3,.75);
+  m.cut([[-.031,0],[.030,0],[0,.061]],.095*s,.549,.249,.008,cat?'#c79187':'#9e7050');
   bead(m,.086*s,.474,.318,.019,.019,.013,'#393a33');
+  bead(m,.086*s-.005,.480,.330,.006,.006,.004,'#f3e5cb');
+  if(cat){
+   for(const h of [-.012,.016])m.beam([s*.067,.416+h,.405],[s*.145,.409+2*h,.392],.005,'#e0ceae');
+   for(let k=0;k<3;k++)m.beam([s*.136,.32,-.12+.074*k],[s*.15,.261,-.092+.074*k],.022,'#574f48');
+  }else bead(m,s*.068,.314,.25,.068,.068,.073,'#dfbb84');
   if(!rigged)for(const z of [-.16,.15])m.cyl(s*(fat?.145:.105),.095,z,.057,.048,.16,fur,8);
  }
  if(!rigged)m.beam([0,.25,-.18],[.072,.46,-.35],.065,fur);
@@ -137,18 +151,18 @@ export function saucer(){
  for(let j=0;j<10;j++)bead(m,Math.cos(j*.628)*.64,.095,Math.sin(j*.628)*.64,.042,.04,.041,'#f2d17e');
  return m;
 }
-export function streetScenes(surface:StreetSurface,material:T.Material){
+export function streetScenes(surface:StreetSurface,material:T.Material,world:World){
  const root=new T.Group(),sites=surface.gardenScenes??[];
  const hearts:{mesh:T.Mesh;phase:number}[]=[];
  const add=(c:Card,g:T.Object3D)=>{const m=new T.Mesh(c.geometry(),material);m.castShadow=true;g.add(m);return m;};
  const scenes:T.Group[]=[];
- const voices:{head:T.Object3D;kind:'reading'|'picnic'|'chess'|'flowers'|'pets'}[]=[];
+ const voices:{head:T.Object3D;kind:SpeakerKind;atAddress?:()=>boolean}[]=[];
  function voice(parent:T.Object3D,y:number,kind:typeof voices[number]['kind']){
   const head=new T.Object3D();parent.add(head);head.position.y=y;voices.push({head,kind});
  }
- const sitters:{head:T.Mesh;arm:T.Mesh|null;kind:'read'|'chess'|'picnic';phase:number;scene:T.Object3D}[]=[];
- function sit(kind:'read'|'chess'|'picnic',coat:string,variant:number,scene:T.Object3D,phase:number){
-  const cards=seatedVisitor(kind,coat,variant),body=add(cards.body,scene);
+ const sitters:{head:T.Mesh;arm:T.Mesh|null;kind:'read'|'chess'|'picnic'|'guitar';phase:number;scene:T.Object3D}[]=[];
+ function sit(kind:'read'|'chess'|'picnic'|'guitar',coat:string,variant:number,scene:T.Object3D,phase:number){
+  const cards=seatedVisitor(kind==='guitar'?'picnic':kind,coat,variant),body=add(cards.body,scene);
   const head=add(cards.head,body);head.geometry.translate(0,-.412,0);head.position.y=.412;
   let arm:T.Mesh|null=null;
   if(cards.arm.positions.length){
@@ -157,10 +171,34 @@ export function streetScenes(surface:StreetSurface,material:T.Material){
   voice(head,.28,kind==='read'?'reading':kind);sitters.push({head,arm,kind,phase,scene});return body;
  }
  const animals:{rig:T.Group;body:T.Mesh;feet:T.Group[];tail:T.Mesh;i:number}[]=[];
+ const flashMaterial=new T.MeshBasicMaterial({color:0xfff5d4,side:T.DoubleSide,toneMapped:false});
+ const glint=new Card();
+ glint.cut([[0,.13],[.023,.027],[.091,0],[.022,-.018],[0,-.105],[-.021,-.021],[-.094,0],[-.022,.022]],0,0,0,.002,'#fffbea');
+ const flashShape=glint.geometry(),flashes:{star:T.Mesh;parent:T.Mesh;scene:T.Group;phase:number}[]=[];
+ const localFacing=new T.Quaternion();
+ function visitor(role:VisitorRole,g:T.Group,x:number,z:number,angle:number){
+  const person=add(visitingFigure(role),g);person.position.set(x,0,z);person.rotation.y=angle;
+  voice(person,.99,role==='guard'?'guard':role==='visitor'?'visitor':'photo');
+  if(role==='photographer'){
+   const star=new T.Mesh(flashShape,flashMaterial);star.name='camera-flash';person.add(star);
+   star.position.set(flashSocket.x,flashSocket.y,flashSocket.z);star.visible=false;
+   flashes.push({star,parent:person,scene:g,phase:flashes.length*2.93+1.38});
+  }
+ }
+ for(const spot of landmarkVisitors(world)){
+  const g=new T.Group();g.name=spot.role+'-'+spot.site;g.position.set(spot.x,.072,spot.z);root.add(g);scenes.push(g);
+  visitor(spot.role,g,0,0,spot.angle);
+ }
  let petNumber=0;
  for(const [i,site] of sites.entries()){
   const g=new T.Group();g.name='garden-'+site.kind+'-'+site.near;g.position.set(site.x,.001,site.z);g.rotation.y=site.angle;root.add(g);scenes.push(g);
   const kind=site.kind;
+  if(kind==='guitar'){
+   add(readingBench(),g);
+   const player=sit('guitar','#687784',0,g,i*.82);player.position.set(0,.29,0);
+   const guitar=add(acousticGuitar(),player);guitar.position.set(.02,.223,.145);guitar.rotation.z=.28;
+  }
+  if(kind==='photo'){visitor('photographer',g,-.80,-.10,1.45);visitor('companion',g,.78,.10,-1.69);}
   if(kind==='chess'){
    add(chessTable(),g);
    for(const side of [-1,1]){
@@ -179,25 +217,39 @@ export function streetScenes(surface:StreetSurface,material:T.Material){
    const heart=add(paperHeart(),g);heart.castShadow=false;heart.visible=false;hearts.push({mesh:heart,phase:i*.91});
   }
   if(kind!=='pets')continue;
-  const neighbour=add(figure(0),g);neighbour.position.set(-.83,0,-.34);neighbour.scale.setScalar(.81);neighbour.rotation.y=.93;voice(neighbour,1.02,'pets');
+ const neighbour=add(visitingFigure('owner'),g);neighbour.position.set(-.87,0,-.39);neighbour.rotation.y=1.04;voice(neighbour,1.02,'pets');
   const rig=new T.Group();rig.scale.setScalar(.88);g.add(rig);
   const species=petNumber++%3,fur=['#ce9b56','#b8834b','#777266'][species],body=add(pet(species,true),rig);
   const feet:T.Group[]=[];for(const s of [-1,1])for(const end of [-1,1]){
    const joint=new T.Group();joint.position.set(s*(species===1?.146:.105),.18,end*.16);rig.add(joint);
-   const limb=new Card();limb.beam([0,0,0],[0,-.088,-end*.025],.073,fur);limb.beam([0,-.088,-end*.025],[0,-.143,.012],.057,fur);bead(limb,0,-.154,.029,.046,.03,.065,fur);
+   const limb=new Card();limb.beam([0,0,0],[0,-.088,-end*.025],.073,fur);limb.beam([0,-.088,-end*.025],[0,-.143,.012],.057,fur);bead(limb,0,-.154,.029,.046,.03,.065,species===2?'#d0bfaa':'#ddbc88');
    add(limb,joint);feet.push(joint);
   }
   const plume=new Card();plume.beam([0,0,0],[.038,.10,-.13],.054,fur);plume.beam([.038,.10,-.13],[.06,species===2?.27:.17,-.17],.037,fur);
   const tail=add(plume,rig);tail.position.set(0,.26,-.21);animals.push({rig,body,feet,tail,i});
  }
- function update(time:number,camera:T.Camera,inView:(p:Point,r:number)=>boolean,reduced:boolean){
-  for(const g of scenes)g.visible=inView(g.position,2.2);
+ function update(time:number,camera:T.Camera,inView:(p:Point,r:number)=>boolean,reduced:boolean,hero:Point){
+  for(const g of scenes){
+   const distance=Math.hypot(g.position.x-hero.x,g.position.z-hero.z);
+   const open=reduced?1:T.MathUtils.smoothstep(18-distance,0,3.6);
+   g.visible=open>.002&&inView(g.position,2.2);g.scale.y=Math.max(.001,open);
+  }
+  for(const shot of flashes){
+   const t=(time+shot.phase)%11.7;shot.star.visible=!reduced&&shot.scene.visible&&t<.23;
+   if(shot.star.visible){
+    shot.star.scale.setScalar(.77*Math.sin(Math.PI*t/.23)**.8);
+    shot.parent.getWorldQuaternion(localFacing);shot.star.quaternion.copy(localFacing.invert()).multiply(camera.quaternion);
+   }
+  }
   for(const {head,arm,kind,phase,scene} of sitters){
    if(!scene.visible)continue;
    const t=reduced?0:time+phase;
    const nod=reduced?0:Math.sin(t*1.6),listen=reduced?0:Math.max(0,Math.sin(t*.68))**4;
    if(kind==='read'){
     head.rotation.x=.19+.035*nod;head.rotation.y=.12*Math.sin(t*.63);
+   }else if(kind==='guitar'){
+    head.rotation.x=.14+.05*nod;head.rotation.z=.04*nod;
+    if(arm)arm.rotation.z=.20*Math.sin(t*6.1);
    }else if(kind==='chess'){
     head.rotation.x=.11+.17*listen;head.rotation.y=.12*Math.sin(t*.69);
     if(arm){arm.rotation.x=-.20*listen;arm.rotation.y=.10*listen;}
@@ -221,5 +273,5 @@ export function streetScenes(surface:StreetSurface,material:T.Material){
  function occupiesGarden(p:Point & {key:string;size:number}){
   return p.key.startsWith('garden')&&sites.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<q.radius+1.03*p.size);
  }
- return {root,voices,update,occupiesGarden};
+ return {root,voices,update,occupiesGarden,dispose(){flashMaterial.dispose();}};
 }

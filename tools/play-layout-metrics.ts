@@ -305,7 +305,9 @@ function fieldSamples(world:World,streets:Streets,nodeDistance:Record<string,Rec
       const exits=surface.segments.map(segment=>({segment,...project(p,segment.a,segment.b)}))
         .filter(hit=>hit.span<8).sort((a,b)=>a.span-b.span);
       const hit=exits.find(q=>dryLine(surface,p,q.p));
-      const road=hit?{segment:hit.segment,point:hit.p,distance:hit.span,t:hit.t}:null;
+      const entry=hit?null:surface.routingEntry(p);
+      const road=hit?{segment:hit.segment,point:hit.p,distance:hit.span,t:hit.t}
+        :entry&&dryLine(surface,p,entry.point)?entry:null;
       samples.push({p,road});index.set(ix+','+iz,id);
       for(const [dx,dz] of [[-1,-1],[0,-1],[1,-1],[-1,0]]){
         const other=index.get((ix+dx)+','+(iz+dz));

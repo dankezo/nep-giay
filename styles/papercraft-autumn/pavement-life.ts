@@ -43,7 +43,11 @@ export function pavementLife(world:World,surface:StreetSurface,material:T.Materi
  const geom=(c:Card,g:T.Object3D)=>{const m=new T.Mesh(c.geometry(),material);m.castShadow=true;g.add(m);return m;};
  const place=(a:Address)=>{const g=new T.Group();g.position.set(a.x,.070,a.z);g.rotation.y=a.rot;root.add(g);venues.push(g);return g;};
  const businesses=surface.placements.filter(p=>p.key.startsWith('house'));
- for(const district of ['hang-dao','dong-xuan']){
+ for(const lot of surface.placements.filter(p=>p.key==='eatery-beer')){
+  const g=place(lot),head=new T.Object3D();g.scale.setScalar(lot.size);head.position.set(.81,.64,.40);
+  g.add(head);voices.push({head,kind:'beer'});beer.push(lot);
+ }
+ for(const district of world.layoutVersion?[]:['hang-dao','dong-xuan']){
   const site=world.landmarks.find(l=>l.id===district);if(!site)continue;
   const foodFront=(key:string)=>['house2','house11','house16','house22'].includes(key);
   const facades=businesses.filter(p=>sq(p,site)<240&&foodFront(p.key)).sort((a,b)=>sq(a,site)-sq(b,site));
