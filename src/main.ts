@@ -31,6 +31,8 @@ let lang:Lang=initialLang(urlLang,savedLang,navigator.language),manualLang=false
 const t=(k:keyof typeof vi)=>(lang==='vi'?vi:en)[k];
 let portraitAllowed=read<unknown>('portraitPlay',false)===true;
 const waitingForRotation=()=>phonePortrait.matches&&!portraitAllowed;
+const touchControls=matchMedia('(pointer: coarse)');
+let lowPower=read<unknown>('lowPower',false)===true;
 const sound=new PaperSounds();sound.muted=read('muted',false);sound.pianoEnabled=read('piano',true);
 const streets=new Streets(world),walker=new Walker(streets,world.spawn);
 const landmarks=new Map(world.landmarks.map(l=>[l.id,l])),stamps=cleanStamps(read('stamps',[]),new Set(landmarks.keys()));
@@ -41,6 +43,7 @@ let savedBearing:number|undefined;
 let selected='thap-rua',target:string|null=null,auto=false,routeSteps:string[]=[],guide:Point[]=[],zoom=1,phase=0;
 let instance:StyleInstance|undefined,packName=qs.get('style')||'papercraft-autumn',styleEpoch=0;
 let modalType='',cardId='',listQuery='',activeTrail='',arrivalId:string|null=null,prevFocus:HTMLElement|null=null;
+function syncRenderPause(){instance?.setPaused?.(document.hidden||waitingForRotation()||touchControls.matches&&!!modalType);}
 const reviewEnabled=import.meta.env.DEV||import.meta.env.MODE==='review';
 const capture=reviewEnabled?qs.get('capture'):null;
 const testRate=capture==='test'?80:1;
@@ -89,6 +92,7 @@ function pickGround(p:Point){
  velocity.x=velocity.z=0;instance?.setFootTarget?.(p);sound.unlock();$('#scene').focus();return true;
 }
 let lastUi=0,latestRemaining=Infinity,pendingComplete=false,lastFrame=performance.now(),joystick:Point|null=null;
+let releaseStick:()=>void=()=>{};
 let inputBasis:Point|null=null;
 let cabVisible=false;
 function showCab(value:boolean){cabVisible=value;instance?.setRide?.(value?ride:null);}
@@ -107,7 +111,7 @@ const numberOf=(id:string)=>String(world.landmarks.findIndex(l=>l.id===id)+1).pa
 const routeTo=(id:string)=>walker.route(landmark(id).arrival);
 function actionButton(act:string,ic:string,label:string,cls='primary'){return '<button class="'+cls+'" data-act="'+act+'">'+icon(ic,17)+esc(label)+'</button>'}
 function initShell(){
- $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true">[I]</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><button type="button" id="author-key" data-act="author" aria-haspopup="dialog">'+icon('leaf',15)+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
+ $('#app').innerHTML='<main id="stage" class="stage"><div id="scene" role="group" tabindex="0"></div><button id="head-read" data-act="near-read" hidden><span aria-hidden="true"><b>[I]</b>'+icon('book',17)+'</span></button><div id="zone-pop" aria-live="polite"></div><div id="place-title" aria-hidden="true"></div><button id="manual" data-act="journal" aria-keyshortcuts="B" aria-haspopup="dialog">'+coverMark+'<span></span></button><button type="button" id="author-key" data-act="author" aria-haspopup="dialog">'+icon('leaf',15)+'<span></span></button><div id="mini-dock"><button id="mini" data-act="map" aria-haspopup="dialog">'+compassRose+'<i id="mini-chart"></i><span id="mini-caption"></span></button><button id="home-key" data-act="home"></button></div><div id="street-tools"><button data-act="view"></button><button data-act="phone"></button></div><section id="study-tools" hidden></section><div id="achievement" popover="manual" role="status" aria-live="polite"></div><div id="npc-line" aria-hidden="true"></div><div class="navigator"><div id="routeAction"></div><div id="arrival"></div></div><div class="stick" id="stick"><i></i></div><div id="loading"></div><dialog id="dlg" aria-labelledby="dialogtitle"><div class="binding"><div class="dialogbody"></div></div></dialog></main><div id="announce" aria-live="polite" class="sr"></div>';
 }
 function paintLabels(){
  labelTurnSheet(lang);
@@ -210,12 +214,15 @@ function showDialog(type:string,origin:HTMLElement|null=document.activeElement a
  instance?.setHero(walker.pos,walker.heading,'idle');phase=0;
  speaking=null;modalType=type;keys.clear();joystick=null;velocity.x=velocity.z=0;if(type==='list'){listQuery='';activeTrail=''}
  const d=$<HTMLDialogElement>('#dlg');const opening=!d.open;renderModal();
+ syncRenderPause();
  if(opening){d.showModal();d.dataset.turn='open';sound.play('fold');window.clearTimeout(openingTimer);openingTimer=window.setTimeout(()=>delete d.dataset.turn,480)}
  else {const page=$('.folio-page');if(!reduce.matches)page?.animate([{transform:'perspective(1000px) rotateY(-9deg)',opacity:.82},{transform:'perspective(1000px) rotateY(0)',opacity:1}],{duration:220,easing:'ease-out'});}
- const field=$<HTMLInputElement>('#search');if(type==='list'&&field)field.focus();else d.querySelector<HTMLElement>('.dialog-close')?.focus();
+ releaseStick();
+ const field=$<HTMLInputElement>('#search');if(type==='list'&&field&&!touchControls.matches)field.focus();else d.querySelector<HTMLElement>('.dialog-close')?.focus({preventScroll:true});
 }
 function hideDialog(deferComplete=false){
  const d=$<HTMLDialogElement>('#dlg');if(d.open)d.close();delete d.dataset.turn;modalType='';
+ syncRenderPause();
  const restored=prevFocus?.isConnected&&!prevFocus.closest('dialog:not([open])')?prevFocus:prevFocus?.dataset.act?document.querySelector<HTMLElement>('[data-act="'+CSS.escape(prevFocus.dataset.act)+'"]'):null;
  (restored??$<HTMLElement>('#scene')).focus();prevFocus=null;
  if(pendingComplete&&!deferComplete){pendingComplete=false;showDialog('complete')}
@@ -240,12 +247,13 @@ function historyRows(f:ReturnType<typeof fact>){
 }
 function renderModal(){
  let title='',content='',cap='';
- if(modalType==='journal'){title=t('fieldbook');cap=t('journal');content='<div class="journal-feature">'+stampPlate(selected,true)+'<div><strong>'+esc(name(selected))+'</strong><p>'+esc(fact(selected).tagline[lang])+'</p></div></div>'+actionButton('directions','route',t('directions'))+'<button class="unfold-map" data-act="map"><span class="map-slip">'+mapPicture(world,walker.pos,target??selected,stamps,facts,lang,true,guide,streets.surface)+'</span><span>'+icon('map',15)+t('mapTitle')+'</span></button><p class="guide-note">'+t('tip')+'</p>'}
+ if(modalType==='journal'){title=t('fieldbook');cap=t('journal');if(!touchControls.matches)content='<div class="journal-feature">'+stampPlate(selected,true)+'<div><strong>'+esc(name(selected))+'</strong><p>'+esc(fact(selected).tagline[lang])+'</p></div></div>'+actionButton('directions','route',t('directions'))+'<button class="unfold-map" data-act="map"><span class="map-slip">'+mapPicture(world,walker.pos,target??selected,stamps,facts,lang,true,guide,streets.surface)+'</span><span>'+icon('map',15)+t('mapTitle')+'</span></button><p class="guide-note">'+t('tip')+'</p>'}
  if(modalType==='phone'){title=lang==='vi'?'Chọn cách đi':'Choose transport';cap=lang==='vi'?'Điện thoại':'Telephone';content='<div class="cab-select"><fieldset class="travel-options"><legend>'+(lang==='vi'?'Cách di chuyển':'Travel mode')+'</legend>'+Object.entries(travelModes).map(([key,label])=>'<label><input type="radio" name="travel-mode" value="'+key+'" '+(chosenTravel===key?'checked':'')+'><span>'+esc(label[lang])+'</span></label>').join('')+'</fieldset><label for="cab-dest">'+(lang==='vi'?'Chọn nơi muốn đến':'Choose your destination')+'</label><select id="cab-dest">'+world.landmarks.map(l=>'<option value="'+l.id+'" '+(l.id===(target??selected)?'selected':'')+'>'+esc(name(l.id))+'</option>').join('')+'</select>'+actionButton('hail','phone',lang==='vi'?'Khởi hành':'Set off')+'</div>';}
  if(modalType==='options'){title=t('options');cap=t('journal');
   content='<div class="option-row"><strong>'+t('lang')+'</strong><div class="langs">'+(['vi','en'] as const).map(v=>'<button data-lang="'+v+'" aria-pressed="'+(v===lang)+'">'+(v==='vi'?'Tiếng Việt':'English')+'</button>').join('')+'</div></div>'+
   '<div class="option-row"><strong>'+t('sound')+'</strong>'+actionButton('sound',sound.muted?'mute':'volume',t(sound.muted?'unmute':'mute'),'ink-button')+'</div>'+
   '<div class="option-row"><strong>'+t('piano')+'</strong><button class="ink-button" data-act="piano" aria-label="'+t('piano')+'" aria-pressed="'+sound.pianoEnabled+'">'+t(sound.pianoEnabled?'on':'off')+'</button></div>'+
+  (touchControls.matches&&instance?.setLowPower?'<div class="option-row"><strong>'+t('lowPower')+'</strong><button class="ink-button" data-act="low-power" aria-label="'+t('lowPower')+'" aria-pressed="'+lowPower+'">'+t(lowPower?'on':'off')+'</button></div>':'')+
   (matchMedia('(pointer: coarse)').matches?'<div class="option-row"><strong>'+t('portraitMode')+'</strong><button class="ink-button" data-act="portrait-play" aria-label="'+t('portraitMode')+'" aria-pressed="'+portraitAllowed+'">'+t(portraitAllowed?'on':'off')+'</button></div>':'')+
   '<div class="option-row"><strong>'+(lang==='vi'?'Ánh sáng':'Light')+'</strong><div class="time-picks">'+Object.entries(lightsText).map(([id,label])=>'<button data-light="'+id+'" aria-pressed="'+(lightMode===id)+'">'+label[lang]+'</button>').join('')+'</div></div>'+
   '<div class="option-row"><strong>'+t('zoom')+'</strong><div class="zoom-buttons">'+sceneButtons('zoom-out','minus','zoomOut')+'<output>'+Math.round(zoom*100)+'%</output>'+sceneButtons('zoom-in','plus','zoomIn')+'</div></div>'+
@@ -258,11 +266,24 @@ function renderModal(){
   const f=fact(cardId),sources=new Map(f.claims.flatMap(c=>c.sources).map(s=>[s.url,s]));title=f.name[lang];cap=t('card')+' · '+numberOf(cardId);
   content='<div class="factintro">'+stampPlate(cardId,true)+'<strong>'+esc(f.tagline[lang])+'</strong></div><p>'+esc(f.body[lang])+'</p>'+(f.background?'<p>'+esc(f.background[lang])+'</p>':'')+historyRows(f)+'<div class="factwow"><h3>'+icon('sun',17)+t('wow')+'</h3><p>'+esc(f.wow[lang])+'</p></div><h4>'+(lang==='vi'?'Nhìn kỹ':'Look closely')+'</h4><p>'+esc(observations[cardId][lang])+'</p><div class="study-links">'+(instance?.inspectLandmark?actionButton('study','compass',lang==='vi'?'Xoay mô hình':'Rotate the model','ink-button'):'')+'<a target="_blank" rel="noopener noreferrer" href="'+esc(observations[cardId].url)+'">'+(lang==='vi'?'Xem tư liệu gốc':'View the reference')+' ↗</a></div>'+(['ba-dinh','thap-rua','pho-duong-tau'].includes(cardId)?'<p class="scene-note">'+(lang==='vi'?({'ba-dinh':'Pháo hoa là hiệu ứng của trò chơi.','thap-rua':'Cảnh rùa ngậm gươm minh họa truyền thuyết.','pho-duong-tau':'Cơ cấu nâng hạ tàu là chi tiết tưởng tượng của sa bàn.'}[cardId]):({'ba-dinh':'The fireworks are a game effect.','thap-rua':'The turtle carrying a sword illustrates the legend.','pho-duong-tau':'The train lifts are an imagined diorama mechanism.'}[cardId]))+'</p>':'')+'<h4>'+t('source')+'</h4><div class="sources">'+[...sources.values()].map(s=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.publisher)+' ↗</a>').join('')+'</div>';
  }
- if(modalType==='help'){title=t('help');cap=t('scene');content='<p>'+t('guideHelp')+'</p><p>'+t('tip')+'</p>'+actionButton('explore','compass',t('dismiss'))}
+ if(modalType==='help'){title=t('help');cap=t('scene');content='<p>'+t(touchControls.matches?'touchHelp':'guideHelp')+'</p><p>'+t('tip')+'</p>'+actionButton('explore','compass',t('dismiss'))}
  if(modalType==='author'){title='Danny Phan';cap=t('author')+' · Nếp Giấy';content=authorNote(lang)}
  if(modalType==='credits'){title=t('credits');cap='Nếp Giấy';content='<p>'+t('paperNote')+'</p><div class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap ↗</a><a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Shikhar · papercraft ↗</a><a href="https://fonts.google.com" target="_blank" rel="noopener">Playfair Display · Source Sans 3 ↗</a></div>'}
  if(modalType==='complete'){title=t('complete');cap=t('passport');content=stampPlate('thap-rua',true)+'<p>'+t('finishDetail')+'</p>'+actionButton('passport','book',t('passport'))}
  const tabs:[string,string,keyof typeof vi][]=[['journal','leaf','fieldbook'],['list','list','all'],['map','map','openMap'],['passport','stamp','passport'],['options','sun','options'],['help','help','help']];
+ if(touchControls.matches){
+  const index=modalType==='journal',progress=stamps.size+' / '+world.landmarks.length+' '+t('stamps');
+  if(index){
+   const chapters=tabs.slice(1).map(([id,symbol,label])=>'<button class="contents-row" data-nav="'+id+'" data-act="'+id+'">'+icon(symbol,21)+'<strong>'+t(label)+'</strong>'+icon('chevron',14)+'</button>').join('');
+   content='<nav class="contents-list" aria-label="'+t('contents')+'">'+chapters+'</nav>'+
+    '<button class="journal-destination" data-act="directions">'+stampPlate(selected,true)+'<span><small>'+t('selected')+'</small><strong>'+esc(name(selected))+'</strong><em>'+t('directions')+' →</em></span></button>';
+  }
+  const back=index?'<span class="pocket-progress">'+icon('stamp',16)+progress+'</span>':
+   '<button class="contents-back" data-act="journal">'+icon('chevron',15)+t('contents')+'</button>';
+  $('.dialogbody').innerHTML='<div class="pocket-book"><header class="pocket-bar">'+back+'<button data-act="close" class="dialog-close" aria-label="'+t('close')+'">'+icon('close',20)+'</button></header>'+
+   '<div class="folio-page"><h2 id="dialogtitle">'+esc(title)+'</h2><div class="folio-content'+(modalType==='fact'?' landmark-reading':'')+'">'+content+'</div></div></div>';
+  return;
+ }
  const contents=tabs.map(([key,sym,label])=>'<button class="chapter" data-nav="'+key+'" data-act="'+key+'" aria-current="'+(key===modalType?'page':'false')+'">'+icon(sym,17)+'<span>'+t(label)+'</span></button>').join('');
  $('.dialogbody').innerHTML='<div class="folio-left"><div class="book-imprint">Nếp Giấy</div><div class="cover-title">'+t('title')+'<br><em>'+t('season')+'</em></div><div class="cover-art">'+illustration('thap-rua')+'</div><nav class="chapters" aria-label="'+t('journal')+'">'+contents+'</nav><div class="book-progress">'+icon('stamp',14)+stamps.size+' / '+world.landmarks.length+' '+t('stamps')+'</div></div><div class="folio-page"><button data-act="close" class="dialog-close" aria-label="'+t('close')+'">'+icon('close',18)+'</button><div class="cap">'+esc(cap)+'</div><h2 id="dialogtitle">'+esc(title)+'</h2><div class="folio-content'+(modalType==='fact'?' landmark-reading':'')+'">'+content+'</div><div class="sprig" aria-hidden="true">'+leafSprig+'</div></div>';
 
@@ -302,6 +323,8 @@ function act(action:string){
  case 'directions':if(modalType)hideDialog();pin(selected);$('#scene').focus();break;
  case 'follow':cancelFootPath();if(!target)pin(selected);refreshRoute();auto=guide.length>0;renderAction();$('#scene').focus();break;
  case 'stop':endRide();auto=false;renderAction();break;
+ case 'low-power':
+  lowPower=!lowPower;save('lowPower',lowPower);instance?.setLowPower?.(lowPower);renderModal();$<HTMLElement>('[data-act="low-power"]').focus({preventScroll:true});break;
  case 'clear':clearTarget();break;
  case 'portrait-play':
   setPortraitPlay(!portraitAllowed);
@@ -345,10 +368,36 @@ document.addEventListener('keydown',e=>{
  if(k==='m'||k==='l'||k==='b'||k==='g'){e.preventDefault();showDialog(k==='m'?'map':k==='l'?'list':'journal')}
  if(k==='i'||k==='enter'&&!((e.target as HTMLElement).closest('button,a'))){updateProgress(true);if(arrivalId&&!ride){e.preventDefault();openFact(arrivalId);}}
 });
-document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();joystick=null;velocity.x=velocity.z=0});
+document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>{keys.clear();releaseStick();velocity.x=velocity.z=0});
 let speaking:((listener:Point)=>Point|null)|null=null;
-function startStick(){const stick=$('#stick');const move=(e:PointerEvent)=>{const b=stick.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width*.4),z=(e.clientY-b.top-b.height/2)/(b.height*.4),m=Math.max(1,Math.hypot(x,z));joystick={x:x/m,z:z/m};stick.style.setProperty('--jx',joystick.x*14+'px');stick.style.setProperty('--jz',joystick.z*14+'px')};
- stick.addEventListener('pointerdown',e=>{if(ride==='ufo')return;if(streetRide())endRide();sound.unlock();cancelFootPath();auto=false;renderAction();stick.setPointerCapture(e.pointerId);move(e)});stick.addEventListener('pointermove',e=>{if(stick.hasPointerCapture(e.pointerId))move(e)});stick.addEventListener('lostpointercapture',()=>{joystick=null;stick.style.setProperty('--jx','0px');stick.style.setProperty('--jz','0px')});
+function startStick(){
+ const stick=$('#stick');let pointer:number|null=null,bounds:DOMRect;
+ function move(e:PointerEvent){
+  if(e.pointerId!==pointer)return;
+  e.preventDefault();
+  const x=(e.clientX-bounds.left-bounds.width/2)/(bounds.width*.4),z=(e.clientY-bounds.top-bounds.height/2)/(bounds.height*.4);
+  const magnitude=Math.max(1,Math.hypot(x,z));joystick={x:x/magnitude,z:z/magnitude};
+  stick.style.setProperty('--jx',joystick.x*14+'px');stick.style.setProperty('--jz',joystick.z*14+'px');
+ }
+ releaseStick=()=>{
+  const old=pointer;pointer=null;joystick=null;
+  if(old===null)return;
+  if(stick.hasPointerCapture(old))stick.releasePointerCapture(old);
+  stick.style.removeProperty('--jx');stick.style.removeProperty('--jz');
+ };
+ stick.addEventListener('pointerdown',e=>{
+  if(ride==='ufo'||pointer!==null||e.button!==0)return;
+  if(streetRide())endRide();
+  sound.unlock();cancelFootPath();if(auto){auto=false;renderAction();}
+  pointer=e.pointerId;bounds=stick.getBoundingClientRect();stick.setPointerCapture(pointer);move(e);
+ });
+ stick.addEventListener('pointermove',move);
+ for(const type of ['pointerup','pointercancel','lostpointercapture'] as const){
+  stick.addEventListener(type,e=>{if(e.pointerId===pointer)releaseStick();});
+ }
+ // Cancel native panning only on the stick. The notebook keeps its normal scrolling.
+ stick.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+ for(const el of [stick,$('#head-read')])el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 function resize(){const r=$('#scene').getBoundingClientRect();instance?.resize(Math.max(1,r.width),Math.max(1,r.height),Math.min(devicePixelRatio,1.7))}
 async function swap(name:string){
@@ -357,6 +406,7 @@ async function swap(name:string){
   if(epoch!==styleEpoch){view.dispose();layer.remove();return}
   savedBearing=instance?.bearing?.()??savedBearing;instance?.dispose();for(const old of Array.from(scene.children))if(old!==layer)old.remove();
   instance=view;if(!instance.turnView&&[2,3].includes(viewIndex))viewIndex=0;instance.setView?.(views[viewIndex]);instance.setRide?.(streetRide()&&!cabVisible?null:ride);instance.setDaylight?.(activeLight);document.body.dataset.light=activeLight;packName=name;resize();instance.setHero(walker.pos,walker.heading,'idle');instance.setCameraTarget(walker.pos,{snap:true,zoom});if(savedBearing!==undefined)instance.restoreBearing?.(savedBearing);for(const l of world.landmarks)instance.placeMarker(l.id,l.id===target?'target':stamps.has(l.id)?'visited':'landmark');if(target)refreshRoute();if(lastFootPoint)instance.setFootTarget?.(lastFootPoint);
+  instance.setLowPower?.(touchControls.matches&&lowPower);syncRenderPause();
   $('#loading').hidden=true;document.body.dataset.ready='true';document.body.dataset.style=name;performance.mark('scene-ready');
  }catch(err){layer.remove();if(epoch!==styleEpoch)return;console.error(err);if(name!=='_placeholder'){announce(t('fallback'));await swap('_placeholder')}else{$('#loading').textContent=t('loadError')}}
 }
@@ -455,6 +505,25 @@ drawing.addEventListener('pointerdown',e=>{if(!studyId)return;drag={x:e.clientX,
 drawing.addEventListener('pointermove',e=>{if(!studyId||!drag)return;orbit-=(e.clientX-drag.x)*.011;elevation=Math.max(.04,Math.min(1.23,elevation+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};poseStudy();});
 drawing.addEventListener('lostpointercapture',()=>{drag=null;});
 startStick();
+// Some mobile browsers extend a selection across HUD siblings during a long drag.
+// Keep normal caret, selection handles and editing inside the journal search box.
+const editable='input, textarea, [contenteditable="true"]';
+function editing(target:EventTarget|null){return target instanceof Element&&!!target.closest(editable);}
+for(const type of ['selectstart','dragstart','contextmenu']){
+ document.addEventListener(type,e=>{
+  if(!touchControls.matches||editing(e.target))return;
+  if(type==='contextmenu'&&e.target instanceof Element&&e.target.closest('a[href]'))return;
+  e.preventDefault();
+ },true);
+}
+function clearPlaySelection(e?:Event){
+ if(!touchControls.matches||editing(e?.target??null)||editing(document.activeElement))return;
+ const selection=document.getSelection();
+ if(selection?.rangeCount&&!selection.isCollapsed)selection.removeAllRanges();
+}
+document.addEventListener('selectionchange',clearPlaySelection);
+document.addEventListener('pointerdown',clearPlaySelection,{capture:true,passive:true});
+document.addEventListener('pointerup',clearPlaySelection,{capture:true,passive:true});
 const dlg=$<HTMLDialogElement>('#dlg');dlg.addEventListener('cancel',e=>{e.preventDefault();hideDialog()});dlg.addEventListener('click',e=>{if(e.target===dlg)hideDialog()});
 new ResizeObserver(resize).observe($('#scene'));
 let sceneStarted=false,turnedAt:number|null=null;
@@ -463,7 +532,9 @@ function setPortraitPlay(allowed:boolean){
 }
 function syncOrientation(){
  const now=performance.now();
+ releaseStick();
  document.body.toggleAttribute('data-portrait-play',portraitAllowed);
+ syncRenderPause();
  sound.gamePaused=waitingForRotation();sound.syncMusic();
  if(waitingForRotation()){
   if(turnedAt===null)turnedAt=now;
@@ -483,7 +554,7 @@ function syncOrientation(){
 }
 phonePortrait.addEventListener('change',syncOrientation);syncOrientation();
 document.addEventListener('pointerup',()=>{if(!waitingForRotation())sound.unlock();},{passive:true});
-document.addEventListener('visibilitychange',()=>sound.syncMusic());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStick();sound.syncMusic();syncRenderPause()});
 window.addEventListener('pageshow',()=>sound.syncMusic());
 document.addEventListener('change',e=>{const s=e.target as HTMLSelectElement;if(import.meta.env.DEV&&s.id==='dev-style')void swap(s.value)});
 window.setTimeout(()=>{$('#place-title').hidden=true},5200);

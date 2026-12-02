@@ -85,10 +85,14 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const lens=paperLens(renderer,software),cabinet=architectureStudy(tex,world);let studyOpen=false;
  const fill=new T.HemisphereLight(lights.sky,lights.bounce,lights.fill);scene.add(fill);
  const sun=new T.DirectionalLight(lights.key,lights.strength);sun.castShadow=true;sun.shadow.mapSize.set(lights.shadowMap,lights.shadowMap);sun.shadow.camera.left=-17;sun.shadow.camera.right=17;sun.shadow.camera.top=17;sun.shadow.camera.bottom=-17;sun.shadow.camera.near=.5;sun.shadow.camera.far=78;sun.shadow.bias=-.00035;sun.shadow.normalBias=.018;sun.shadow.radius=1.4;scene.add(sun,sun.target);
+ if(phone)sun.shadow.mapSize.setScalar(Math.min(1024,lights.shadowMap));
  const spawn=world.nodes.find(n=>n.id===world.spawn)??world.nodes[0];
  // A painted horizon softens the visible edge of the diorama in the two low views.
  const daylightHorizon=new T.Color('#ecd9b1'),nightHorizon=new T.Color('#687792');
- const lowFog=new T.Fog(daylightHorizon,15,43);
+ // Keep the same material programs for all views. Enabling fog on the first
+ // shoulder frame used to compile a new variant for every visible material.
+ const lowFog=new T.Fog(daylightHorizon,160,200);
+ scene.fog=lowFog;
  const skyMaterial=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,
   uniforms:{night:{value:0}},vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
   fragmentShader:`uniform float night;varying vec3 dir;
@@ -322,6 +326,35 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  const sitesById=new Map((world.sites??[]).map(s=>[s.id,s]));
  const tracking={x:spawn.x,z:spawn.z,y:.64,span:9.25};
  let arrivalFocus:string|null=null,eyeGreeting=false;
+ const cameraAim=new T.Vector3(),previousAim=new T.Vector3(),offset=new T.Vector3();
+ const previousOrbit=new T.Spherical(),nextOrbit=new T.Spherical();
+ let transition=1,previousFov=camera.fov,previousNear=camera.near,previousHaze=0,haze=0,shoulderArm=3.1;
+ const courts=(world.sites??[]).filter(s=>s.kind==='court');
+ function changeView(next:ViewMode){
+  if(next===viewMode)return;
+  previousAim.copy(cameraAim);
+  previousOrbit.setFromVector3(offset.subVectors(camera.position,cameraAim));
+  previousFov=camera.fov;previousNear=camera.near;previousHaze=haze;
+  transition=opts.reducedMotion||rideMode==='ufo'?1:0;
+  viewMode=next;eyeHeading=heroHeading;manualEye=false;avoiding=false;dirty=true;
+ }
+ function clearArm(fx:number,fz:number){
+  let distance=3.1/zoom;
+  for(const c of covers){
+   const dx=heroPos.x-c.p.x,dz=heroPos.z-c.p.z,along=dx*fx+dz*fz;
+   const radius=c.radius+.18,side=dx*fz-dz*fx;
+   if(along+radius<.45||along-radius>distance||Math.abs(side)>=radius)continue;
+   distance=Math.min(distance,Math.max(.45,along-Math.sqrt(radius*radius-side*side)-.08));
+  }
+  for(const site of courts){
+   if(Math.abs(heroPos.x-site.x)>site.halfWidth+site.halfDepth+distance||
+      Math.abs(heroPos.z-site.z)>site.halfWidth+site.halfDepth+distance)continue;
+   for(let reach=.5;reach<distance;reach+=.25){
+    if(onParcel(site,{x:heroPos.x-fx*reach,z:heroPos.z-fz*reach})){distance=Math.max(.45,reach-.25);break;}
+   }
+  }
+  return distance;
+ }
  function aim(dt:number,snap:boolean){
   const at=arrivalFocus?sitesById.get(arrivalFocus):undefined;
   let subject=at&&(dist(entrances.get(at.id)!,heroPos)<8.8||dist(at,heroPos)<at.halfWidth+3.5)?at:undefined;
@@ -374,10 +407,9 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
     const range=viewHeight/(2*Math.tan(T.MathUtils.degToRad(lensSettings.fov/2)));
     const pitch=T.MathUtils.degToRad(viewMode==='high'?58:focus?.id==='lich-su'?40:focus?35:34);
     camera.position.set(lookX+away.x*range*Math.cos(pitch),tracking.y+range*Math.sin(pitch),lookZ+away.y*range*Math.cos(pitch));
-    camera.lookAt(lookX,tracking.y,lookZ);
-    const fov=immersive?(viewMode==='first'?66:54):lensSettings.fov;
-    const nearPlane=immersive?.055:lensSettings.near;
-    if(camera.fov!==fov||camera.near!==nearPlane){camera.fov=fov;camera.near=nearPlane;camera.updateProjectionMatrix();}
+    cameraAim.set(lookX,tracking.y,lookZ);
+    let fov=immersive?(viewMode==='first'?66:54):lensSettings.fov;
+    let nearPlane=immersive?.055:lensSettings.near;
     if(immersive){
      const front=arrivalFocus?sitesById.get(arrivalFocus):undefined;
      if(viewMode==='shoulder'&&front&&['court','shore','gate'].includes(front.kind)&&eyeGreeting&&!manualEye&&!walking){
@@ -389,13 +421,12 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
      if(viewMode==='first'){
       const eye=ground+(rideMode?1.22:1.01);
       camera.position.set(heroPos.x+fx*.12,eye,heroPos.z+fz*.12);
-      camera.lookAt(heroPos.x+fx*7,eye-.16,heroPos.z+fz*7);
+      cameraAim.set(heroPos.x+fx*7,eye-.16,heroPos.z+fz*7);
      }else{
-      let arm=3.1/zoom;
-      for(let reach=.5;reach<arm;reach+=.25){const probe={x:heroPos.x-fx*reach,z:heroPos.z-fz*reach};
-       if(covers.some(c=>Math.hypot(probe.x-c.p.x,probe.z-c.p.z)<c.radius+.18)||(world.sites??[]).some(s=>s.kind==='court'&&onParcel(s,probe))){arm=Math.max(.45,reach-.25);break;}}
-      camera.position.set(heroPos.x-fx*arm,ground+1.04+.32*arm,heroPos.z-fz*arm);
-      camera.lookAt(heroPos.x+fx*1.05,ground+.82,heroPos.z+fz*1.05);
+      const free=clearArm(fx,fz);
+      shoulderArm=free<shoulderArm||snap||opts.reducedMotion?free:T.MathUtils.lerp(shoulderArm,free,1-Math.exp(-5*dt));
+      camera.position.set(heroPos.x-fx*shoulderArm,ground+1.04+.32*shoulderArm,heroPos.z-fz*shoulderArm);
+      cameraAim.set(heroPos.x+fx*1.05,ground+.82,heroPos.z+fz*1.05);
      }
     }
     if(inFlight&&!opts.reducedMotion){
@@ -408,10 +439,25 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
       const target=new T.Vector3(heroPos.x,lookY,heroPos.z);
       // Blend back to the ordinary lakeside composition before giving the controls back.
       camera.position.lerp(eye,1-settle);target.lerp(new T.Vector3(lookX,tracking.y,lookZ),settle);
-      camera.lookAt(target);
+      cameraAim.copy(target);
     }
-    lowSky.visible=immersive;scene.fog=immersive?lowFog:null;
-    if(immersive){lowSky.position.copy(camera.position);skyMaterial.uniforms.night.value=nightFactor;lowFog.color.lerpColors(daylightHorizon,nightHorizon,nightFactor);}
+    transition=snap||inFlight?1:Math.min(1,transition+dt/.46);
+    haze=immersive?1:0;
+    if(transition<1){
+     const t=T.MathUtils.smootherstep(transition,0,1),lerp=T.MathUtils.lerp;
+     nextOrbit.setFromVector3(offset.subVectors(camera.position,cameraAim));
+     nextOrbit.theta=previousOrbit.theta+t*deltaAngle(nextOrbit.theta-previousOrbit.theta);
+     nextOrbit.phi=lerp(previousOrbit.phi,nextOrbit.phi,t);
+     nextOrbit.radius=lerp(previousOrbit.radius,nextOrbit.radius,t);
+     cameraAim.lerp(previousAim,1-t);
+     camera.position.copy(cameraAim).add(offset.setFromSpherical(nextOrbit));
+     fov=lerp(previousFov,fov,t);nearPlane=lerp(previousNear,nearPlane,t);haze=lerp(previousHaze,haze,t);
+    }
+    camera.lookAt(cameraAim);
+    if(camera.fov!==fov||camera.near!==nearPlane){camera.fov=fov;camera.near=nearPlane;camera.updateProjectionMatrix();}
+    lowFog.near=T.MathUtils.lerp(160,15,haze);lowFog.far=T.MathUtils.lerp(200,43,haze);
+    lowSky.visible=haze>.001;
+    if(lowSky.visible){lowSky.position.copy(camera.position);skyMaterial.uniforms.night.value=nightFactor;lowFog.color.lerpColors(daylightHorizon,nightHorizon,nightFactor);}
     camera.updateMatrixWorld();viewFrustum.setFromProjectionMatrix(viewMatrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     if(dist(current,generatedAt)>6.5)populate(current);
     if(dist(current,lastShadow)>2.4){
@@ -429,6 +475,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
     }
  }
  let lastShadowFrame=-Infinity;
+ let lowPower=false,paused=false,screenDpr=1;
  let nominalDpr=1,quality=1,framesInWindow=0,frameTime=0,goodWindows=0;
  function adapt(now:number){
   const elapsed=now-lastT;
@@ -442,8 +489,9 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  }
  function draw(now:number){
    if(closed)return;
+   if(paused&&!dirty){lastT=now;raf=requestAnimationFrame(draw);return;}
    if(studyOpen){if(dirty){cabinet.draw(renderer,width,height);dirty=false;}lastT=now;raf=requestAnimationFrame(draw);return;}
-   adapt(now);const dt=Math.min(.065,(now-lastT)/1000);lastT=now;clock+=dt;
+   adapt(now);const dt=T.MathUtils.clamp((now-lastT)/1000,0,.065);lastT=now;clock+=dt;
    if(!opts.reducedMotion||dirty||dist(current,want)>.02){
      blendLight(dt);updateCamera(false,dt);
      const travelled=dist(heroPos,previousHero);previousHero={...heroPos};
@@ -512,7 +560,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
        arrow.position.set(heroPos.x+dx*reach,level(heroPos)+.57+(opts.reducedMotion?0:.045*Math.sin(clock*3)),heroPos.z+dz*reach);arrow.rotation.y=Math.atan2(-(path[i].x-heroPos.x),-(path[i].z-heroPos.z));arrow.visible=guideMode!=='trail';}
      for(const [id,m] of markers){const p=m.sprite.position,near=dist(heroPos,p);m.sprite.visible=id===selected && near>1.15;m.sprite.scale.setScalar(id===selected?.82:.56);m.sprite.scale.y*=1.18;}
      // Keep moving shadows within one 30 Hz frame on phones. A new light-camera snap is drawn immediately.
-     const updateShadow=!phone||opts.reducedMotion||renderer.shadowMap.needsUpdate||now-lastShadowFrame>=32;
+     const updateShadow=!phone||opts.reducedMotion||renderer.shadowMap.needsUpdate||now-lastShadowFrame>=(lowPower?64:32);
      if(updateShadow)lastShadowFrame=now;
      lens.draw(scene,camera,updateShadow);dirty=false;
    }
@@ -547,12 +595,15 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
  function resize(w:number,h:number,dpr:number){
   if(w<2||h<2)return;
   width=w;height=h;
-  nominalDpr=Math.min(dpr,phone?1.5:lensSettings.maxDpr,software?Math.sqrt(90000/(w*h)):Infinity);
+  screenDpr=dpr;
+  nominalDpr=Math.min(dpr,lowPower?1:phone?1.5:lensSettings.maxDpr,software?Math.sqrt(90000/(w*h)):Infinity);
   renderer.setPixelRatio(nominalDpr*quality);renderer.setSize(w,h,false);lens.size(w,h,renderer.getPixelRatio());
   camera.aspect=w/h;camera.updateProjectionMatrix();updateCamera(true);dirty=true;
  }
  const r=container.getBoundingClientRect();resize(r.width||960,r.height||600,window.devicePixelRatio||1);raf=requestAnimationFrame(draw);
  return {
+   setLowPower(value){if(lowPower===value)return;lowPower=value;resize(width,height,screenDpr);},
+   setPaused(value){if(paused===value)return;paused=value;lastT=performance.now();if(!paused)dirty=true;},
    setHero(pos,heading,state){if(pos.x!==heroPos.x||pos.z!==heroPos.z||heading!==heroHeading||walking!==(state==='walk'))dirty=true;heroPos={...pos};heroHeading=heading;walking=state==='walk';},
    heroLabelAnchor(){
      if(viewMode==='first'&&!rideMode)return {x:width*.5,z:height*.59};
@@ -571,7 +622,7 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
        for(let t=phase;t<drawLength;t+=.49){const len=Math.min(.29,drawLength-t);const px=a.x+(t+len*.5)*dx,pz=a.z+(t+len*.5)*dz;if(count<guide.instanceMatrix.count){d.position.set(px,level({x:px,z:pz})+.028,pz);d.rotation.set(0,Math.atan2(dx,dz),0);d.scale.set(1,1,len);d.updateMatrix();guide.setMatrixAt(count++,d.matrix);}}
        phase=(phase-L)%.49;if(phase<0)phase+=.49;}
        guide.count=count;guide.instanceMatrix.needsUpdate=true;}dirty=true;},
-   clearGuide,resize,setDaylight,inspectLandmark(id,yaw,pitch,z){studyOpen=!!id;cabinet.show(id,yaw,pitch,z);dirty=true;},setArrivalFocus(id){if(arrivalFocus!==id){arrivalFocus=id;eyeGreeting=!!id;avoiding=false;dirty=true;}},setView(v){viewMode=v;eyeHeading=heroHeading;manualEye=false;avoiding=false;dirty=true;},turnView(delta,manual){manualEye=manual;if(delta){eyeGreeting=false;eyeHeading-=delta;dirty=true;}},setRide(k,t=0){rideMode=k;fly=t;dirty=true;},nearbySpeaker(p){
+   clearGuide,resize,setDaylight,inspectLandmark(id,yaw,pitch,z){studyOpen=!!id;cabinet.show(id,yaw,pitch,z);dirty=true;},setArrivalFocus(id){if(arrivalFocus!==id){arrivalFocus=id;eyeGreeting=!!id;avoiding=false;dirty=true;}},setView:changeView,turnView(delta,manual){manualEye=manual;if(delta){eyeGreeting=false;eyeHeading-=delta;dirty=true;}},setRide(k,t=0){rideMode=k;fly=t;dirty=true;},nearbySpeaker(p){
     const worldHead=new T.Vector3(),projected=new T.Vector3();
     function headPosition(head:T.Object3D,listener:Point,radius:number){
      if(closed)return null;

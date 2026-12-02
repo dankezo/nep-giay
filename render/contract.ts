@@ -45,6 +45,8 @@ export interface StyleInstance {
  setRide?(kind:RideMode,progress?:number):void;
  nearbySpeaker?(position:Point):{anchor:(listener:Point)=>Point|null;kind:SpeakerKind}|null;
  setZoom?(value:number):void;
+ setLowPower?(enabled:boolean):void;
+ setPaused?(paused:boolean):void;
  /** World direction for movement towards the top of the screen. Defaults to north. */
  screenUp?():Point;
  bearing?():number; restoreBearing?(radians:number):void;

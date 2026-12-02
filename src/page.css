@@ -169,12 +169,54 @@ body[data-ride="ufo"] #scene::after{content:"";position:absolute;inset:0;backgro
 .turn-stamp svg { width: 85%; height: 95%; }
 .turn-arrow { position: absolute; width: 57px; right: -9px; top: -24px; color: #944934; }
 .turn-imprint { font: 650 13px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #7e533a; }
+#head-read svg { display: none; }
+#head-read b { font-weight: inherit; }
 #turn-title { margin: 6px auto 12px; font: 550 clamp(27px, 8vw, 36px)/1.18 var(--serif); text-wrap: balance; }
 #turn-note { margin: 0 auto; max-width: 28ch; font: 400 16px/1.45 var(--sans); color: #5e5340; }
 @media (pointer: coarse) {
   #head-read { width: 44px; height: 44px; pointer-events: auto; padding: 0; place-items: center; }
-  #head-read span { min-width: 0; padding: 1px 4px; border-radius: 4px; font-size: 11px; box-shadow: 0 1px 2px #3e281f30; }
+  html, body, #stage { overscroll-behavior: none; }
+  body, #stage *, #turn-phone { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #stage :is(input, textarea, [contenteditable="true"]) { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  #scene, #stick, #head-read { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  #stick, #head-read { -webkit-tap-highlight-color: transparent; }
+  #stick { right: max(30px, calc(env(safe-area-inset-right) + 12px)); bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px)); }
+  #stick i, #head-read span { pointer-events: none; }
+  #head-read b { display: none; }
+  #head-read svg { display: block; }
+  #head-read span { display: grid; place-items: center; min-width: 0; width: 25px; height: 22px; padding: 0; border-radius: 6px; color: #38503c; box-shadow: 0 1px 2px #3e281f30; }
   #head-read span::after { bottom: -3px; width: 4px; height: 4px; }
+}
+
+/* A pocket edition: a single sheet, a fixed way out, and one scrolling page. */
+.dialogbody:has(.pocket-book) { display: block; min-height: 0; height: min(710px, 90dvh); }
+.dialogbody:has(.pocket-book)::after { display: none; }
+.pocket-book { display: grid; grid-template-rows: auto minmax(0,1fr); height: 100%; overflow: hidden; border-radius: 1px 9px 9px 1px; }
+.pocket-bar {
+  display: flex; align-items: center; justify-content: space-between; min-height: 44px;
+  padding-inline: 10px 3px; color: #fbefd4; background: #344d40; border-bottom: 3px double #b4a37a;
+}
+.pocket-progress, .contents-back { display: flex; align-items: center; gap: 8px; font: 600 14px var(--sans); }
+.contents-back { min-height: 44px; padding: 0 6px; }
+.contents-back svg { transform: rotate(180deg); }
+.pocket-bar .dialog-close { position: static; width: 44px; height: 44px; display: grid; place-items: center; color: inherit; }
+.pocket-book .folio-page { min-height: 0; padding: 12px clamp(13px, 3vw, 25px) 10px; border-radius: 0; }
+.pocket-book h2 { flex: none; margin: 0 0 7px; padding-bottom: 7px; font-size: clamp(23px, 5vw, 31px); }
+.pocket-book .folio-content { overscroll-behavior: contain; touch-action: pan-y pinch-zoom; padding-right: 2px; }
+.contents-list { display: grid; }
+.contents-row { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 45px; text-align: start; border-bottom: 1px solid #b7a47d80; color: #354d3c; }
+.contents-row strong { flex: 1; font-weight: 600; }
+.contents-row svg:last-child { color: #806a49; }
+.journal-destination { display: flex; align-items: center; gap: 10px; margin: 16px 0 4px; text-align: start; }
+.journal-destination > span:last-child { display: grid; gap: 2px; }
+.journal-destination small { color: #63583e; }
+.journal-destination strong { font: 600 20px var(--serif); }
+.journal-destination em { color: #72442e; font: 600 14px var(--sans); }
+.pocket-book :is(.ink-button,.primary,.round,.site-row,.langs button,.time-picks button,.trailfilters button,.map-directory button) { min-height: 44px; }
+@media (orientation: landscape) and (min-width: 540px) {
+  .pocket-book:has(.contents-list) .folio-content { display: grid; grid-template-columns: 1.5fr 1fr; gap: 22px; }
+  .pocket-book .journal-destination { flex-direction: column; align-self: center; text-align: center; margin: 4px auto; }
+  .journal-destination .postplate { flex-basis: auto; }
 }
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
   .navigator { bottom: max(10px, env(safe-area-inset-bottom)); max-width: calc(100% - 290px); }
