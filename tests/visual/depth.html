@@ -1,0 +1,62 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm tra các mặt trùng độ sâu</title>
+<script type="module">
+import * as T from 'three';
+import {streetHouse} from '/styles/papercraft-autumn/townhouses';
+import {landmark,prop,bicycle,figure} from '/styles/papercraft-autumn/pieces';
+import {kiosk} from '/styles/papercraft-autumn/almanac';
+import {chessTable,flowerCart,hiredVehicle,taxi} from '/styles/papercraft-autumn/neighbourhood';
+import {readingBench,picnicCloth} from '/styles/papercraft-autumn/garden-life';
+import {townhouse} from '/render/house-frontages';
+import world from '/data/world.json';
+
+// A triangle has a unique RGB identity. Reversing submission order must leave
+// the nearest surface unchanged, including faces with identical paint or UVs.
+const size=384,renderer=new T.WebGLRenderer({antialias:false});
+const target=new T.WebGLRenderTarget(size,size,{depthTexture:new T.DepthTexture(size,size,T.UnsignedIntType)});
+const shader=new T.ShaderMaterial({side:T.DoubleSide,
+ vertexShader:'attribute vec3 faceId; varying vec3 ink; void main(){ink=faceId;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 ink; void main(){gl_FragColor=vec4(ink,1.);}'});
+renderer.setRenderTarget(target);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,100);
+const first=new Uint8Array(size*size*4),last=first.slice();
+const idAt=(pixels,i)=>pixels[i]+pixels[i+1]*256+pixels[i+2]*65536;
+const objects=new Map();
+for(let i=0;i<=townhouse.terrace;i++)objects.set('house'+i,()=>streetHouse(i));
+for(const {id} of world.landmarks)objects.set(id,()=>id==='hang-dao'?streetHouse(townhouse.courtyard):landmark(id));
+for(const kind of ['lamp','stool','bench','motorbike','cart','cyclo','lantern','lotus'])objects.set(kind,()=>prop(kind));
+for(let i=0;i<4;i++)objects.set('kiosk'+i,()=>kiosk(i));
+for(let i=0;i<6;i++)objects.set('person'+i,()=>figure(i));
+for(const [key,make] of Object.entries({bicycle,taxi,chessTable,flowerCart,readingBench,picnicCloth,
+ hiredCyclo:()=>hiredVehicle('cyclo'),hiredBike:()=>hiredVehicle('motorbike')}))objects.set(key,make);
+window.models=[...objects.keys()];
+window.checkModel=id=>{
+ const card=objects.get(id)();
+ const g=card.geometry(),vertices=g.attributes.position.count,colors=new Uint8Array(vertices*3),indices=new Uint32Array(vertices);
+ for(let v=0;v<vertices;v++){
+  const key=Math.floor(v/3)+1;
+  colors.set([key&255,key>>8&255,key>>16],v*3);
+  indices[v]=3*(vertices/3-key)+v%3;
+ }
+ g.setAttribute('faceId',new T.BufferAttribute(colors,3,true));
+ g.computeBoundingSphere();
+ const {center,radius}=g.boundingSphere,mesh=new T.Mesh(g,shader);scene.add(mesh);
+ const backwards=new T.BufferAttribute(indices,1),hits=new Map(),views=[];
+ for(const height of [.17,.70])for(let k=0;k<6;k++){
+  const angle=k*Math.PI/3+.16;
+  camera.position.set(Math.sin(angle),height,Math.cos(angle)).normalize().multiplyScalar(radius*3.65).add(center);
+  camera.lookAt(center);camera.near=radius*.14;camera.far=radius*80;camera.updateProjectionMatrix();
+  g.setIndex(null);renderer.render(scene,camera);renderer.readRenderTargetPixels(target,0,0,size,size,first);
+  g.setIndex(backwards);renderer.render(scene,camera);renderer.readRenderTargetPixels(target,0,0,size,size,last);
+  let changed=0,covered=0;
+  for(let i=0;i<first.length;i+=4){
+   const a=idAt(first,i),b=idAt(last,i);if(a)covered++;if(a===b)continue;
+   changed++;const pair=Math.min(a,b)+'/'+Math.max(a,b);hits.set(pair,(hits.get(pair)??0)+1);
+  }
+  if(covered<100)throw Error(id+' rendered fewer than 100 surface pixels');
+  views.push(changed);
+ }
+ const pairs=[...hits].sort((a,b)=>b[1]-a[1]).slice(0,20);
+ g.setIndex(backwards);scene.remove(mesh);g.dispose();
+ return {id,views,peak:Math.max(...views),pairs};
+};
+</script></html>

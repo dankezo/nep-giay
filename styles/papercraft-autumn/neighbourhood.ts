@@ -101,10 +101,12 @@ export function hiredVehicle(kind:'motorbike'|'cyclo',traffic?:{paint:string;coa
   m.box(0,.606,.395,.127,.083,.038,'#ffe2a6');m.box(0,.382,-.518,.121,.047,.035,'#ba4c41');
   // Wheel guards follow the tyres; the faceted front fairing and pillion seat define a step-through scooter.
   for(const [z,r] of [[.48,.246],[-.44,.247]]){
-   for(let i=0;i<6;i++){
-    const a=.16+i*.46,b=a+.46;
-    m.beam([0,.20+r*Math.sin(a),z+r*Math.cos(a)],[0,.20+r*Math.sin(b),z+r*Math.cos(b)],.037,green,.113);
+   const profile:[number,number][]=[];
+   for(const radius of [r+.015,r-.015])for(let i=0;i<=6;i++){
+    const a=.16+(radius>r?i:6-i)*.46;
+    profile.push([-radius*Math.cos(a),radius*Math.sin(a)]);
    }
+   m.cut(profile,-.057,.20,z,.114,green,Math.PI/2);
    m.cyl(0,.20,z,.058,.058,.092,steel,10);
   }
   m.box(0,.464,.31,.259,.25,.139,green,0,-.24);
@@ -120,7 +122,7 @@ export function hiredVehicle(kind:'motorbike'|'cyclo',traffic?:{paint:string;coa
  }else{
   wheel(0,-.51,.25);for(const x of [-.39,.39])wheel(x,.49,.27);
   m.beam([0,.24,-.50],[0,.53,-.09],.05,steel);m.beam([0,.53,-.09],[0,.28,.51],.05,steel);
-  m.box(0,.34,.42,.67,.09,.50,'#774f38');m.box(0,.53,.234,.67,.35,.075,'#a84d42');
+  m.box(0,.34,.42,.67,.09,.50,'#774f38');m.box(0,.545,.234,.64,.32,.075,'#a84d42');
   m.box(0,.40,.48,.61,.069,.36,'#aa5947');m.box(0,.19,.77,.60,.05,.25,steel);
   for(const s of [-1,1]){m.beam([s*.317,.38,.23],[s*.317,1.14,.14],.028,steel);
    m.beam([s*.317,1.14,.14],[s*.317,1.14,.67],.025,steel);}

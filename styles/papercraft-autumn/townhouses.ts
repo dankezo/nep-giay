@@ -1,5 +1,5 @@
 import {townhouse as id} from '../../render/house-frontages';
-import {Card,house,skin} from './paper';
+import {Card,house,pitchedRoof,skin} from './paper';
 
 type Front='timber'|'curve'|'recess'|'screen'|'cage'|'glass'|'slats'|'deco';
 type Roof='tiles'|'tank'|'pergola'|'court'|'tumble'|'drying';
@@ -94,7 +94,7 @@ function upperFloor(m:Card,p:HousePlan,level:number){
  // A deep sill creates real shadow under a balcony when the sun changes direction.
  m.box(0,y+.333,-.14-setback/2,w,.666,p.depth-.28-setback,p.wall,skin.plaster);
  for(const s of [-1,1])m.box(s*(w/2-.04),y+.33,face-.13,.08,.66,.26,p.wall,skin.plaster);
- m.box(0,y-.01,-.005,w+.024,.075,p.depth+.01,concrete,skin.plaster);
+ m.box(0,y-.01,0,w+.024,.075,p.depth+.035,concrete,skin.plaster);
  const glazingZ=face-.244;
  glazing(m,0,y+.34,glazingZ,w*.82,.585,p.joinery,p.front==='glass'?4:3);
  if(p.front==='timber'){
@@ -111,7 +111,7 @@ function upperFloor(m:Card,p:HousePlan,level:number){
   for(let k=1;k<outline.length;k++){
    const [ax,az]=outline[k-1],[bx,bz]=outline[k],dx=(bx-ax)*w,dz=bz-az;
    for(const [h,thick,col] of [[.13,.145,p.wall],[.218,.034,concrete]] as const)
-    m.box((ax+bx)*w/2,y+h,face+(az+bz)/2,Math.hypot(dx,dz)+.008,thick,.052,col,skin.plaster,0,-Math.atan2(dz,dx));
+    m.box((ax+bx)*w/2,y+h,face+(az+bz)/2,Math.hypot(dx,dz),thick,h>.2?.061:.052,col,skin.plaster,0,-Math.atan2(dz,dx));
   }
   // The café has a second elevation. The balcony turns the corner at the
   // return wall, where tall shuttered doors open onto the same landing.
@@ -187,8 +187,8 @@ function top(m:Card,p:HousePlan,y:number){
  if(roof==='tiles'||roof==='court'){
   const spans=roof==='tiles'?[[0,d]]:[[d*.291,d*.41],[-d*.32,d*.34]];
   for(const [cz,depth] of spans){
-   const rise=depth*.22,angle=Math.atan2(rise,depth/2);
-   for(const s of [-1,1])m.box(0,y+rise/2+.034,cz+s*depth*.25,w+.045,.047,Math.hypot(depth/2,rise),'#a86547',skin.tile,s*angle);
+   const rise=depth*.22;
+   pitchedRoof(m,y+.059,w+.045,depth/2,rise,.049,'#a86547',cz);
    m.box(0,y+rise+.057,cz,w+.06,.044,.055,'#bd825b',skin.tile);
   }
   if(roof==='court'){
@@ -215,7 +215,7 @@ function top(m:Card,p:HousePlan,y:number){
    for(const x of [-w2/2,w2/2])for(const zz of [z1,z2])m.box(x,y+.28,zz,.03,.48,.035,p.joinery);
    if(roof==='pergola'){
     for(let i=0;i<7;i++)m.box((i-3)*w2/6,y+.53,(z1+z2)/2,.043,.05,z2-z1+.10,p.joinery,skin.wood);
-    for(const zz of [z1,z2])m.box(0,y+.49,zz,w2+.10,.049,.035,p.joinery);
+    for(const zz of [z1,z2])m.box(0,y+.49,zz,w2+.10,.049,.048,p.joinery);
     planter(m,0,y+.052,z*.66,w*.62);
    }else{
     m.box(0,y+.49,z2,w2,.014,.014,iron);
@@ -224,7 +224,7 @@ function top(m:Card,p:HousePlan,y:number){
   }else{
    m.box(0,y+.19,-z*.44,w*.60,.30,d*.36,p.wall,skin.plaster);
    m.box(0,y+.36,-z*.44,w*.65,.045,d*.41,'#909b90');
-   if(p.front==='deco')for(let k=0;k<3;k++)m.box(0,y+.17+k*.078,z-.01,w*(.72-k*.17),.099,.083,p.wall,skin.plaster);
+   if(p.front==='deco')for(let k=0;k<3;k++)m.box(0,y+.17+k*.078,z-.01,w*(.72-k*.17),.078,.083,p.wall,skin.plaster);
   }
  }
 }
@@ -233,7 +233,8 @@ export function streetHouse(type:number){
  const p=plans[type];if(!p)return house(991+type*439);
  const m=new Card(),w=p.width,d=p.depth,height=firstSlab+(p.floors-1)*storey;
  m.box(0,.025,0,w+.055,.085,d+.075,'#a79e88',skin.brick);
- m.box(0,.47,-.13,w-.09,.89,d-.26,p.wall,skin.plaster);
+ // Fit the occupied rear room between the two side walls of the shop.
+ m.box(0,.47,-.13,w-.204,.89,d-.26,p.wall,skin.plaster);
  shopFloor(m,p);
  for(let i=0;i<p.floors-1;i++)upperFloor(m,p,i);
  if(['silk','cafe','books'].includes(p.shop))foldingShade(m,p);

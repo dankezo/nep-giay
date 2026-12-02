@@ -6,7 +6,7 @@ import {bicycle} from './pieces';
 
 type SceneKind='tickets'|'baskets'|'shuttle'|'tea'|'flowers';
 type Address=Point & {kind:SceneKind;rotation:number;phase:number;stride:number};
-type Activity={kind:SceneKind;group:THREE.Group;animate:(t:number,gait?:number)=>void};
+type Activity={kind:SceneKind;group:THREE.Group;head:THREE.Object3D;animate:(t:number,gait?:number)=>void};
 const PI=Math.PI, TAU=2*PI;
 const dress={tickets:'#8e5260',baskets:'#496c5f',tea:'#5d7284',first:'#c7883e',second:'#528690',flowers:'#ac6d4e'};
 const hair='#443428',face='#cc9875',trouser='#424c52',bamboo='#b08b51';
@@ -256,11 +256,15 @@ export function createStreetLife(world:World,surface:StreetSurface,material:THRE
  }
  function make(kind:SceneKind):Activity{
   const location=new THREE.Group();location.name=kind;group.add(location);
+  const head=new THREE.Object3D();
+  function above(person:THREE.Mesh){
+   person.geometry.computeBoundingBox();head.position.y=person.geometry.boundingBox!.max.y+.09;person.add(head);
+  }
   let animate:(t:number,gait?:number)=>void;
   if(kind==='shuttle'){
    const left=new THREE.Group(),right=new THREE.Group();location.add(left,right);
    left.position.x=-.56;right.position.x=.56;left.rotation.y=PI/2-.14;right.rotation.y=-PI/2+.14;
-   piece(left,'child-gold',()=>schoolchild(false));piece(right,'child-blue',()=>schoolchild(true));
+   above(piece(left,'child-gold',()=>schoolchild(false)));piece(right,'child-blue',()=>schoolchild(true));
    const legL=piece(left,'play-leg',kickingLeg,.049,.257,.005);
    const legR=piece(right,'play-leg',kickingLeg,.049,.257,.005);
    const feather=piece(location,'feather',shuttlecock);
@@ -278,24 +282,24 @@ export function createStreetLife(world:World,surface:StreetSurface,material:THRE
    };
   }else if(kind==='baskets'){
    const person=new THREE.Group();location.add(person);
-   piece(person,'basket-carrier',()=>adult(dress.baskets,'carrier'));
+   above(piece(person,'basket-carrier',()=>adult(dress.baskets,'carrier')));
    const yoke=piece(person,'yoke',shoulderBaskets,0,.709,-.031);
    animate=t=>{person.rotation.y=.13*Math.sin(t*.49);yoke.rotation.z=.048*Math.sin(t*1.02);yoke.position.y=.709+.009*Math.sin(t*1.54);};
   }else if(kind==='tickets'){
-   piece(location,'ticket-seller',()=>adult(dress.tickets,'seller'));
+   above(piece(location,'ticket-seller',()=>adult(dress.tickets,'seller')));
    const arm=piece(location,'ticket-hand',()=>offeringArm('tickets'),.11,.651,0);
    animate=t=>{const reach=.5+.5*Math.sin(t*1.05);arm.rotation.x=-.05-reach*.46;arm.rotation.z=-.09+.15*reach;};
   }else if(kind==='tea'){
    piece(location,'tea-table',teashop);const seller=new THREE.Group();location.add(seller);
    seller.position.set(-.37,0,.03);seller.rotation.y=PI*.42;
-   piece(seller,'tea-seller',()=>adult(dress.tea,'seated'));
+   above(piece(seller,'tea-seller',()=>adult(dress.tea,'seated')));
    const arm=piece(seller,'tea-cup',()=>offeringArm('tea'),.11,.49,.004);
    animate=t=>{arm.rotation.x=-.25-.37*(1+Math.sin(t*.73));};
   }else{
    const bike=piece(location,'bicycle-with-flowers',flowerBicycle,.14,0,-.06);
    bike.rotation.y=-.10;bike.rotation.z=.038;
    const seller=new THREE.Group();location.add(seller);seller.position.set(-.42,0,.12);seller.rotation.y=.64;
-   piece(seller,'florist',()=>adult(dress.flowers,'florist'));
+   above(piece(seller,'florist',()=>adult(dress.flowers,'florist')));
    const arm=piece(seller,'flower-hand',()=>offeringArm('flowers'),.11,.65,0);
    animate=t=>{arm.rotation.x=-.14-.23*(1+Math.cos(t*.82));seller.rotation.y=.66+.079*Math.sin(t*.67);};
   }
@@ -308,11 +312,14 @@ export function createStreetLife(world:World,surface:StreetSurface,material:THRE
    const gesture=animate;
    animate=(t,gait=0)=>{gesture(t);for(const [i,leg] of legs.entries())leg.rotation.x=(i?1:-1)*gait*.41;};
   }
-  return {kind,group:location,animate};
+  return {kind,group:location,head,animate};
  }
  const active=new Map<Address,Activity>(),pools=new Map<SceneKind,Activity[]>();
  const tea:Point[]=[];
- return {group,tea,update(time:number,reduced:boolean,inView:(p:Point,r:number)=>boolean){
+ function speakers(){
+  return Array.from(active,([place,person])=>({head:person.head,kind:place.kind,atAddress:()=>active.get(place)===person}));
+ }
+ return {group,tea,speakers,update(time:number,reduced:boolean,inView:(p:Point,r:number)=>boolean){
   tea.length=0;
   for(const place of places){
    // Keep the same person until the full walking envelope is outside the shot.

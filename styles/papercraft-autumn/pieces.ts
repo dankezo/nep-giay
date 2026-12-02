@@ -2,7 +2,7 @@ import {portrait,jacketPrint} from './figure-print';
 import {civicModels} from './civic-models';
 import {railway} from './almanac';
 import * as THREE from 'three';
-import {Card,ink,skin,shade} from './paper';
+import {Card,ink,pitchedRoof,skin,shade} from './paper';
 import {finishMonument,templeComplex} from './heritage-detail';
 const PI=Math.PI;
 function arcade(m:Card,w:number,h:number,n:number,x:number,y:number,z:number,col:string,rot=0,dep=.11) {
@@ -13,8 +13,8 @@ function arcade(m:Card,w:number,h:number,n:number,x:number,y:number,z:number,col
   p.push([w/2,0],[w/2,h],[-w/2,h]);m.cut(p,x,y,z,dep,col,rot,skin.plaster);
 }
 function roof(m:Card,y:number,w:number,d:number,c:string,rise=.38,ornate=true) {
-  const a=Math.atan2(rise,d/2),length=Math.hypot(d/2,rise);
-  for(const s of [-1,1]){m.box(0,y+rise/2,s*d/4,w,.12,length,c,skin.tile,s*a);
+  pitchedRoof(m,y+.056,w,d/2,rise,.112,c);
+  for(const s of [-1,1]){
     m.box(0,y-.015,s*d/2,w+.10,.07,.10,shade(c,.74));
     if(ornate)for(const v of [-1,1]){
       m.beam([v*(w/2-.15),y,s*d*.49],[v*(w/2+.15),y+.19,s*d*.55],.07,ink.wood);
@@ -29,7 +29,7 @@ function turtle() {
   m.cyl(0,.17,0,1.83,1.93,.10,'#9b9e61',20,.69);
   for(let band=0;band<3;band++)for(let i=0;i<40;i++){if((i+2*band)%8<4)continue;const a=i*Math.PI/20,b=(i+1)*Math.PI/20,rx=2.22+band*.24,rz=1.54+band*.17;m.beam([rx*Math.cos(a),.032,rz*Math.sin(a)],[rx*Math.cos(b),.032,rz*Math.sin(b)],.016,band%2?'#96baae':'#c5d3b3');}
   base(m,2.68,1.64,.19,.15,'#a3a28a');
-  for(let i=0;i<23;i++){const x=Math.sin(i*13.15)*1.21; m.box(x,.29+(i%3)*.025,.831,.11+(i%4)*.022,.02+(i%2)*.018,.016,['#9f9b76','#898c70','#a6a788'][i%3]);}
+  for(let i=0;i<23;i++){const row=i%3,x=(Math.floor(i/3)-3.5)*.294+row*.071; m.box(x,.267+row*.035,.831,.11+(i%4)*.022,.02+(i%2)*.01,.016,['#9f9b76','#898c70','#a6a788'][i%3]);}
   const decks=[[2.43,1.48,.34,.86],[1.87,1.13,1.33,.72],[.93,.67,2.17,.64]];
   for(const [w,d,y,h] of decks){const col=y>2?'#c6b99c':'#c7c6ad';
     arcade(m,w,h,y>2?1:3,0,y,d/2-.065,col);
@@ -40,7 +40,7 @@ function turtle() {
     arcade(m,d,h,y>2?1:2,-w/2+.07,y,0,shade(col,.86),-PI/2);
     arcade(m,d,h,y>2?1:2,w/2-.07,y,0,col,PI/2);
     for(const side of [-1,1])for(const end of [-1,1]){m.box(side*(w/2-.05),y+h*.5,end*(d/2-.05),.13,h,.14,'#b2aa8d',skin.brick);
-      m.box(side*(w/2-.05),y+h*.15,end*(d/2-.05),.18,.22,.19,'#b9a98a');}
+      m.box(side*(w/2-.05),y+h*.15,end*(d/2-.05),.20,.22,.22,'#b9a98a');}
     base(m,w+.14,d+.14,y+h-.04,.11,'#a89c80');base(m,w+.24,d+.24,y+h+.045,.075,'#ddd0a8');
     for(const s of [-1,1])for(let i=-2;i<3;i++)m.box(i*w*.19,y+h-.16,s*(d/2+.032),w*.1,.06,.035,'#afaa8b');}
   roof(m,2.92,1.05,.85,'#827b66',.21);
@@ -183,7 +183,7 @@ function coatAndHead(role:number,loose=true) {
  }
  if(role===0){m.beam([-.48,.71,-.018],[0,.744,-.038],.025,ink.wood);m.beam([0,.744,-.038],[.48,.71,-.018],.025,ink.wood);
    for(const s of [-1,1]){for(const o of [-1,1])m.beam([s*.45,.71,-.018],[s*.46+o*.135,.255,0],.010,ink.umber);
-     bowl(m,s*.46,.217,0,.17,ink.mustard);for(let i=0;i<4;i++)m.cyl(s*.46+(i-1.5)*.057,.282,(i%2-.5)*.054,.048,.052,.059,i%2?ink.gold:ink.orange,8);}}
+     bowl(m,s*.46,.217,0,.17,ink.mustard);for(let i=0;i<4;i++)m.cyl(s*.46+(i-1.5)*.057,.282,(i%2-.5)*.080,.041,.044,.059,i%2?ink.gold:ink.orange,8);}}
  return m;
 }
 function limb(kind:Limb,role:number){
@@ -239,13 +239,18 @@ export function createWalker(material:THREE.Material){
  pose(0,0);return {group,pose};
 }
 
-export function bicycle(){const m=new Card();for(const x of [-.33,.33]){const n=12;for(let i=0;i<n;i++){const a=i*PI*2/n,b=(i+1)*PI*2/n;m.beam([x+Math.cos(a)*.22,.25+Math.sin(a)*.22,0],[x+Math.cos(b)*.22,.25+Math.sin(b)*.22,0],.031,ink.deep);if(i%2===0)m.beam([x,.25,0],[x+Math.cos(a)*.2,.25+Math.sin(a)*.2,0],.013,ink.stone);}}
- for(const [a,b] of [[[-.33,.25,0],[-.11,.52,0]],[[-.11,.52,0],[.02,.23,0]],[[.02,.23,0],[.23,.52,0]],[[.23,.52,0],[.33,.25,0]],[[-.11,.52,0],[.23,.52,0]],[[-.33,.25,0],[.02,.23,0]]] as const)m.beam([...a],[...b],.036,ink.teal);
+export function bicycle(){const m=new Card(),tyre=new THREE.TorusGeometry(.22,.017,5,16);
+ for(const x of [-.33,.33]){
+  m.add(tyre,x,.25,0,1,1,1,ink.deep);
+  for(let i=0;i<6;i++){const a=i*PI/3;m.branch(new THREE.Vector3(x,.25,.014),new THREE.Vector3(x+Math.cos(a)*.209,.25+Math.sin(a)*.209,0),.007,.006,ink.stone);}
+ }
+ tyre.dispose();
+ for(const [a,b] of [[[-.33,.25,0],[-.11,.52,0]],[[-.11,.52,0],[.02,.23,0]],[[.02,.23,0],[.23,.52,0]],[[.23,.52,0],[.33,.25,0]],[[-.11,.52,0],[.23,.52,0]],[[-.33,.25,0],[.02,.23,0]]] as const)m.branch(new THREE.Vector3(...a),new THREE.Vector3(...b),.021,.019,ink.teal);
  m.box(-.11,.56,0,.19,.06,.10,ink.wood);m.box(.23,.58,0,.08,.14,.038,ink.wood);m.box(.22,.66,0,.068,.035,.19,ink.wood);return m;}
 export function prop(kind:string){const m=new Card();
  if(kind==='lamp'){m.cyl(0,.69,0,.029,.052,1.38,ink.teal,7);m.cyl(0,.13,0,.081,.13,.25,ink.teal,7);m.cyl(0,1.46,0,.165,.09,.24,ink.cream,6);m.cyl(0,1.62,0,.02,.185,.13,ink.teal,6);m.cyl(0,1.70,0,0,.038,.09,ink.wood,5);}
- else if(kind==='motorbike'||kind==='cyclo'){const b=bicycle();if(kind==='motorbike'){b.box(0,.38,0,.41,.20,.22,ink.teal);b.box(-.055,.516,0,.32,.08,.15,ink.wood);b.box(.23,.56,0,.16,.20,.13,ink.rust);}else{b.box(.30,.44,0,.4,.12,.39,ink.rust);b.box(.13,.60,0,.064,.34,.39,ink.rust);b.box(.27,.84,0,.49,.062,.49,ink.ochre);for(const side of [-1,1])b.beam([.1,.47,side*.19],[.1,.83,side*.19],.028,ink.wood);}return b;}
- else if(kind==='cart'){m.box(0,.26,0,.48,.32,.32,ink.ochre);for(const s of [-1,1])m.box(s*.21,.48,0,.035,.52,.035,ink.wood);m.box(0,.78,0,.69,.045,.48,ink.rust);for(let i=0;i<4;i++)bowl(m,-.15+i*.1,.44,0,.07,i%2?ink.gold:ink.orange);}
+ else if(kind==='motorbike'||kind==='cyclo'){const b=bicycle();if(kind==='motorbike'){b.box(0,.38,0,.41,.20,.22,ink.teal);b.box(-.055,.516,0,.32,.08,.15,ink.wood);b.box(.23,.56,0,.16,.20,.13,ink.rust);}else{b.box(.30,.44,0,.4,.12,.39,ink.rust);b.box(.13,.637,0,.064,.274,.37,ink.rust);b.box(.27,.84,0,.49,.062,.49,ink.ochre);for(const side of [-1,1])b.beam([.1,.47,side*.19],[.1,.83,side*.19],.028,ink.wood);}return b;}
+ else if(kind==='cart'){m.box(0,.26,0,.48,.32,.32,ink.ochre);for(const s of [-1,1])m.box(s*.21,.48,0,.035,.52,.035,ink.wood);m.box(0,.78,0,.69,.045,.48,ink.rust);for(let i=0;i<4;i++)bowl(m,(i-1.5)*.098,.44,(i%2-.5)*.104,.063,i%2?ink.gold:ink.orange);}
  else if(kind==='lotus'){m.cyl(0,.02,0,.14,.15,.026,ink.moss,9,.75);for(let i=0;i<4;i++)m.leaf(0,.023,0,.055,.085,'#d1af99',i*1.57,.6);}
  else if(kind==='lantern'){m.cyl(0,.59,0,.028,.043,1.18,ink.wood,6);m.beam([0,1.18,0],[.29,1.18,0],.033,ink.wood);m.cyl(.26,.99,0,.11,.12,.22,ink.red,8);m.cyl(.26,.855,0,.032,.02,.09,ink.ochre,6);}
  else if(kind==='bench'){for(const x of [-.29,.29])for(const z of [-.11,.11])m.box(x,.14,z,.045,.28,.045,ink.teal);m.box(0,.29,0,.75,.075,.30,ink.wood);m.box(0,.44,-.13,.77,.17,.055,ink.mustard);}

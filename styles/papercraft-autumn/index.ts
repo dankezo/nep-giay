@@ -556,17 +556,20 @@ function mount(container:HTMLElement,world:World,opts:MountOpts,stock:HTMLImageE
        guide.count=count;guide.instanceMatrix.needsUpdate=true;}dirty=true;},
    clearGuide,resize,setDaylight,inspectLandmark(id,yaw,pitch,z){studyOpen=!!id;cabinet.show(id,yaw,pitch,z);dirty=true;},setArrivalFocus(id){if(arrivalFocus!==id){arrivalFocus=id;eyeGreeting=!!id;avoiding=false;dirty=true;}},setView(v){viewMode=v;eyeHeading=heroHeading;manualEye=false;avoiding=false;dirty=true;},turnView(delta,manual){manualEye=manual;if(delta){eyeGreeting=false;eyeHeading-=delta;dirty=true;}},setRide(k,t=0){rideMode=k;fly=t;dirty=true;},nearbySpeaker(p){
     const worldHead=new T.Vector3(),projected=new T.Vector3();
-    function headPosition(head:T.Object3D,listener:Point){
+    function headPosition(head:T.Object3D,listener:Point,radius:number){
      if(closed)return null;
      for(let parent:T.Object3D|null=head;parent;parent=parent.parent)if(!parent.visible)return null;
-     head.getWorldPosition(worldHead);if(dist(worldHead,listener)>5.4)return null;
+     head.getWorldPosition(worldHead);if(dist(worldHead,listener)>radius)return null;
      projected.copy(worldHead).project(camera);
      if(Math.abs(projected.x)>=1||Math.abs(projected.y)>=1||Math.abs(projected.z)>=1)return null;
      return {x:(projected.x+1)*width/2,z:(1-projected.y)*height/2};
     }
-    const candidates=[...localScenes.voices,...pavement.voices];let closest:typeof candidates[number]|null=null,range=Infinity;
-    for(const v of candidates){if(!headPosition(v.head,p))continue;const r=dist(worldHead,p);if(r<range){range=r;closest=v;}}
-    if(!closest)return null;const {kind,head}=closest;return {kind,anchor:listener=>headPosition(head,listener)};
+    const candidates=[...localScenes.voices,...pavement.voices,...life.speakers()];
+    let closest:typeof candidates[number]|null=null,range=Infinity;
+    for(const v of candidates){if(!headPosition(v.head,p,5.4))continue;const r=dist(worldHead,p);if(r<range){range=r;closest=v;}}
+    if(!closest)return null;
+    const {kind,head}=closest,atAddress='atAddress' in closest?closest.atAddress:null;
+    return {kind,anchor:listener=>atAddress&&!atAddress()?null:headPosition(head,listener,7)};
 },setZoom(value){zoom=Math.max(.55,Math.min(2.2,value));dirty=true;},screenUp(){return up;},bearing(){return yaw;},restoreBearing(value){yaw=holdYaw=value;away.set(Math.sin(yaw),Math.cos(yaw));dirty=true;},
    async screenshotHook(){lens.draw(scene,camera);return await new Promise<Blob>((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG')),'image/png'));},
    dispose(){closed=true;cancelAnimationFrame(raf);canvas.removeEventListener('pointerdown',start);canvas.removeEventListener('pointerup',pick);

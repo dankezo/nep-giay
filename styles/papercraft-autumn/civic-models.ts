@@ -20,7 +20,7 @@ function opera(){
  m.box(0,.11,-.06,3.55,.22,1.92,granite,skin.brick);
  m.box(0,1.01,-.16,3.42,1.62,1.49,wall,skin.plaster);
  m.box(0,.28,-.20,3.49,.17,1.60,'#b79d74',skin.brick);
- m.box(0,1.87,-.16,3.50,.13,1.63,cream);m.box(0,2.005,-.22,2.92,.16,1.26,roof,skin.tile);
+ m.box(0,1.87,-.16,3.53,.13,1.63,cream);m.box(0,2.005,-.22,2.92,.16,1.26,roof,skin.tile);
  for(const side of [-1,1]){
   const x=side*1.40;m.box(x,1.04,.19,.70,1.71,1.51,wall,skin.plaster);
   for(const y of [.70,.78,1.77,1.87])m.box(x,y,.20,.78,.06,1.61,cream);
@@ -38,8 +38,10 @@ function opera(){
  }
  for(let j=-2;j<=2;j++){const x=j*.417;pane(m,x,.48,.605,.26,.37,'#554f42');pane(m,x,1.205,.611,.257,.61,'#646351');}
  for(const y of [.774,1.757])m.box(0,y,.847,2.34,.115,.56,cream);
+ const landing=.034+4*.051+.065/2,soffit=.774-.115/2;
  for(let j=0;j<6;j++){
-  const x=(j-2.5)*.428;m.box(x,.48,1.003,.113,.54,.14,'#c9ad78');frenchColumn(m,x,1.004,.827,.866);
+  const x=(j-2.5)*.428;
+  m.box(x,(landing+soffit)/2,1.003,.113,soffit-landing,.14,'#c9ad78');frenchColumn(m,x,1.004,.827,.866);
  }
  for(let j=0;j<22;j++)m.box((j-10.5)*.097,.89,1.108,.043,.13,.05,cream);
  m.box(0,.99,1.108,2.27,.044,.083,cream);
@@ -49,7 +51,7 @@ function opera(){
  for(let j=0;j<23;j++)m.box((j-11)*.10,1.822,1.155,.044,.046,.052,cream);
  m.box(0,1.857,.94,2.35,.084,.51,lime);
  for(let j=0;j<26;j++)m.box((j-12.5)*.087,1.916,1.10,.044,.074,.05,cream);
- m.box(0,1.978,1.10,2.37,.056,.088,cream);step(m,2.45,1.285,5);
+ m.box(0,1.978,1.10,2.37,.056,.088,cream);step(m,2.45,1.312,5);
  m.cyl(0,2.17,.72,.012,.015,.48,'#897c67',8);nationalFlag(m,.10,2.324,.72,.18);return m;
 }
 function mausoleum(){
@@ -80,7 +82,7 @@ function market(){
    m.box(side*1.724,.966,z,.023,.133,.224,'#5c6a60');
    for(const y of [.94,.982])m.box(side*1.74,y,z,.014,.013,.219,rim);
   }
-  m.box(side*1.753,.757,-.39,.204,.045,1.05,'#b1a78f',skin.tile,0,0,side*.14);
+  m.box(side*1.753,.757,-.39,.204,.045,1.02,'#b1a78f',skin.tile,0,0,side*.14);
  }
  // A shallow raised centre carries the roof letters, behind the three historic bays.
  const skyline:[number,number][]=[[-1.69,0],[-1.69,.09],[-1.18,.21],[-.62,.285],[0,.303],[.62,.285],[1.18,.21],[1.69,.09],[1.69,0]];

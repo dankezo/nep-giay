@@ -73,7 +73,8 @@ function tiledRoof(w:number,d:number,rise:number,color:string):Card{
    for(const [u,v] of tri)vertex(face,u,v);
   }
   // Ribs stop short of the ridge so the crown remains legible from above.
-  for(let i=-5;i<=5;i++){const u=i/5;for(let j=1;j<4;j++){
+  const lastRib=face<2?5:4; // The long pitches already own the shared hip ribs.
+  for(let i=-lastRib;i<=lastRib;i++){const u=i/5;for(let j=1;j<4;j++){
    const a=at(face,u,j/4),b=at(face,u,(j+1)/4);
    if(Math.hypot(a[0]-b[0],a[2]-b[2])>.001)m.beam(a,b,i%5===0?.029:.012,i%5===0?ridgeColor:shade(color,1.07));}}
   for(let j=0;j<8;j++){const a=at(face,j/4-1,1),b=at(face,(j+1)/4-1,1);
@@ -158,7 +159,8 @@ function vanMieu(){
 }
 function lotusPond(m:Card,w:number,d:number){
  m.box(0,.060,0,w,.12,d,gray,skin.brick);m.box(0,.13,0,w-.10,.022,d-.10,'#548679',skin.water);
- for(const s of [-1,1]){m.box(s*(w/2-.034),.152,0,.079,.057,d,lime);m.box(0,.152,s*(d/2-.033),w,.057,.079,lime);}
+ const rim=.079;
+ for(const s of [-1,1]){m.box(s*(w-rim)/2,.152,0,rim,.057,d,lime);m.box(0,.152,s*(d-rim)/2,w-2*rim,.057,rim,lime);}
  for(let i=0;i<26;i++){const x=Math.sin(i*7.71)*w*.42,z=Math.cos(i*4.24)*d*.41;
   if(Math.abs(x)<.60&&z>.22)continue;
   m.cyl(x,.157,z,.062,.064,.014,i%3===0?'#7f9d6c':'#71916a',10,.79,i*.9);
@@ -261,7 +263,7 @@ export function finishMonument(id:string,m:Card){
  case 'o-quan-chuong':
  case 'doan-mon':{
   const w=id==='doan-mon'?3.6:2.5;
-  for(const s of [-1,1]){m.box(s*(w*.5-.15),.52,.18,.30,.98,.92,gray,skin.brick);
+  for(const s of [-1,1]){m.box(s*(w*.5-.15),.52,.18,.328,.98,.944,gray,skin.brick);
    for(let j=0;j<4;j++)m.box(s*(w*.5-.15),.19+j*.23,.657,.35,.033,.045,'#b1aa91');
    steps(m,s*(w*.47-.09),.82,.38,.38,4);}
   for(let j=0;j<Math.round(w*5);j++)m.box(-w*.49+j*.205,1.32,.77,.11,.14,.115,gray,skin.brick);

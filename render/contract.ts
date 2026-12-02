@@ -43,7 +43,7 @@ export interface StyleInstance {
  setView?(view:ViewMode):void;
  turnView?(radians:number,manual:boolean):void;
  setRide?(kind:RideMode,progress?:number):void;
- nearbySpeaker?(position:Point):{anchor:(listener:Point)=>Point|null;kind:'chess'|'flowers'|'pets'|'beer'|'fishing'|'reading'|'picnic'}|null;
+ nearbySpeaker?(position:Point):{anchor:(listener:Point)=>Point|null;kind:SpeakerKind}|null;
  setZoom?(value:number):void;
  /** World direction for movement towards the top of the screen. Defaults to north. */
  screenUp?():Point;
@@ -52,3 +52,4 @@ export interface StyleInstance {
  heroLabelAnchor?():Point;
  setFootTarget?(position:Point|null):void;
 }
+export type SpeakerKind='chess'|'flowers'|'pets'|'beer'|'fishing'|'reading'|'picnic'|'baskets'|'tickets'|'tea'|'shuttle';

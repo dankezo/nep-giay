@@ -1,4 +1,4 @@
-import {nextBanter} from './banter';
+import {nextBanter,readingTime} from './banter';
 import type {RideMode,StreetRide} from '../render/contract';
 import './page.css';
 import {nearPlaces} from '../core/nearby';
@@ -48,7 +48,7 @@ function cancelFootPath(){
 }
 const views=['street','high','shoulder','first','reverse'] as const;
 let viewIndex=0,ride:RideMode=null,flightStart=0,flightFrom:Point={x:0,z:0},speechUntil=0;
-let nextSpeech=5500;
+let nextSpeech=1600;
 function viewLabel(){
  const b=$('#street-tools [data-act="view"]'),names=lang==='vi'?['Sa bàn','Từ trên cao','Sau vai','Góc thứ nhất','Góc đối diện']:['Diorama','Bird’s-eye view','Over the shoulder','First person','Reverse view'];
  b.innerHTML=icon('camera',21)+'<kbd aria-hidden="true">[V]</kbd>';b.setAttribute('aria-keyshortcuts','V');b.title=(lang==='vi'?'Đổi góc nhìn · ':'Change view · ')+names[viewIndex];b.setAttribute('aria-label',b.title+' [V]');b.dataset.viewName=names[viewIndex];
@@ -382,9 +382,15 @@ function tick(now:number){
    moved=!waiting&&walker.advanceWaypoints(speed*dt*testRate,guide);
    if(!waiting&&(!moved||!guide.length)){auto=false;if(streetRide())endRide();updateProgress(true)}
   }
-  if(now>nextSpeech&&!ride){nextSpeech=now+800;const speaker=instance.nearbySpeaker?.(walker.pos);
-   if(speaker){speaking=speaker.anchor;speechUntil=now+3700;nextSpeech=now+6500+Math.random()*3700;
-    $('#npc-line').textContent=nextBanter(speaker.kind,lang);}
+  if(now>=nextSpeech&&!ride){
+   nextSpeech=now+350;
+   const speaker=instance.nearbySpeaker?.(walker.pos);
+   if(speaker){
+    const line=nextBanter(speaker.kind,lang);
+    speaking=speaker.anchor;speechUntil=now+readingTime(line);
+    nextSpeech=speechUntil+450+Math.random()*650;
+    $('#npc-line').textContent=line;
+   }
   }
   if(moved){phase++;if(!hasMoved){performance.mark('first-movement');hasMoved=true;$('#place-title').hidden=true;}instance.setHero(walker.pos,walker.heading,'walk');instance.setCameraTarget(walker.pos);if(auto&&target&&now-lastUi>=200)instance.showGuide([walker.pos,...guide],'both');updateProgress()}
   else if(phase>0){instance.setHero(walker.pos,walker.heading,'idle');phase=0;updateProgress(true)}
@@ -392,6 +398,7 @@ function tick(now:number){
  if(modalType||studyId||ride||now>=speechUntil)speaking=null;
  const bubble=$('#npc-line'),pin=speaking?.(walker.pos);
  bubble.hidden=!pin;if(pin){bubble.style.left=pin.x+'px';bubble.style.top=pin.z+'px';}
+ else if(speaking){speaking=null;nextSpeech=now+350;}
  positionReadPrompt();requestAnimationFrame(tick);
 }
 initShell();paintLabels();

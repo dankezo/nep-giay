@@ -156,6 +156,27 @@ export class Card {
     for(const [label,arr,size] of [['position',this.positions,3],['normal',this.normals,3],['color',this.colors,3],['uv',this.uvs,2]] as const)
       geo.setAttribute(label,new T.Float32BufferAttribute(arr,size));geo.computeBoundingSphere();return geo;}
 }
+/** A folded sheet with a single ridge. The cut ends meet exactly at its crease. */
+export function pitchedRoof(m:Card,y:number,w:number,half:number,rise:number,thickness:number,c:string,z=0){
+ const pos:number[]=[],uv:number[]=[];
+ for(const side of [-1,1]){
+  const quad=(points:number[][])=>{
+   for(const i of (side===1?[0,1,2,0,2,3]:[0,2,1,0,3,2])){
+    pos.push(...points[i]);uv.push(i>=2?1:0,i===0||i===3?1:0);
+   }
+  };
+  const x=w/2,eave=z+side*half,ridge=y+rise,low=y-thickness;
+  quad([[-x,ridge,z],[-x,y,eave],[x,y,eave],[x,ridge,z]]);
+  quad([[x,ridge-thickness,z],[x,low,eave],[-x,low,eave],[-x,ridge-thickness,z]]);
+  quad([[-x,y,eave],[-x,low,eave],[x,low,eave],[x,y,eave]]);
+  quad([[-x,ridge,z],[-x,ridge-thickness,z],[-x,low,eave],[-x,y,eave]]);
+  quad([[x,y,eave],[x,low,eave],[x,ridge-thickness,z],[x,ridge,z]]);
+ }
+ const sheet=new T.BufferGeometry();
+ sheet.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ sheet.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+ sheet.computeVertexNormals();m.add(sheet,0,0,0,1,1,1,c,skin.tile);sheet.dispose();
+}
 export function nationalFlag(card:Card,x:number,y:number,z:number,width:number){
  const h=width*2/3;card.box(x,y,z,width,h,.024,'#ad4032');
  const points:[number,number][]=[];
@@ -249,8 +270,8 @@ export function house(seed:number){
  m.box(0,.414,0,w-.12,.828,d-.14,paint.wall,skin.plaster);
  // Recesses under the lintels are open to the front and back on the lower storey.
  m.box(0,(h+.84)*.5,0,w,h-.84,d,paint.wall,skin.plaster);
- for(const side of [-1,1]){m.box(side*w*.456,.43,0,w*.091,.86,d,paint.wall,skin.plaster);
-   m.box(side*(w*.5-.026),h*.50,0,.064,h,d+.043,paint.trim,skin.plaster);}
+ for(const side of [-1,1]){m.box(side*w*.456,.42,0,w*.091,.84,d,paint.wall,skin.plaster);
+   m.box(side*(w*.5-.026),(h-.018)*.50,0,.064,h-.018,d+.043,paint.trim,skin.plaster);}
  moulding(m,w,d,.079,.133,.064,ink.stone);moulding(m,w,d,.941,.063,.081,paint.trim);
  // The unbleached edge of a folded cornice and its shaded return read in raking light.
  for(const side of [-1,1]){
@@ -258,10 +279,13 @@ export function house(seed:number){
   m.box(0,h-.056,side*(d*.5+.033),w+.075,.026,.046,paint.trim,skin.plaster);
  }
  for(const s of [-1,1])shopfront(m,w,d,h,s,paint,variant+(s<0?1:0));
- const rise=.32,half=d*.51,ang=Math.atan2(rise,half),len=Math.hypot(rise,half);
- for(const side of [-1,1]){m.box(0,h+rise*.5,side*half*.5,w+.13,.064,len+.075,paint.roof,skin.tile,side*ang);
-   m.box(0,h-.013,side*half,w+.17,.046,.072,shade(paint.roof,.72),skin.wood);
-   for(const end of [-1,1])m.beam([end*w*.51,h+.015,side*half],[end*w*.51,h+rise+.033,0],.065,shade(paint.roof,1.30));}
+ const rise=.32,half=d*.51+.033;
+ pitchedRoof(m,h+.023,w+.13,half,rise,.057,paint.roof);
+ for(const side of [-1,1]){
+   // Close the attic where the gable wall meets the underside of the tiles.
+   m.cut([[-d/2,0],[0,rise+.002],[d/2,0]],side*(w/2-.054),h,0,.053,paint.wall,side*Math.PI/2,skin.plaster);
+   m.box(0,h-.031,side*(half-.012),w+.15,.04,.055,shade(paint.roof,.72),skin.wood);
+ }
  m.box(0,h+rise+.048,0,w+.14,.082,.080,shade(paint.roof,1.34),skin.tile);
  if(variant===2||variant===6){
    for(const side of [-1,1]){m.box(side*w*.51,h+.1,0,.076,.29,d+.09,paint.trim,skin.plaster);
@@ -278,10 +302,19 @@ export function house(seed:number){
     const theme=variant%3;
     if(theme===0){m.box(0,h+.34,0,w+.11,.21,d+.08,paint.trim,skin.plaster);for(let j=0;j<5;j++)m.box((j-2)*w*.21,h+.52,d*.50,.13,.23,.14,paint.wall);}
     if(theme===1){for(const s of [-1,1]){m.box(0,h*.74,s*(d*.51+.13),w*1.03,.065,.36,paint.trim);for(let j=0;j<8;j++)m.box((j-3.5)*w*.125,h*.74+.123,s*(d*.51+.30),.027,.23,.035,paint.shutter);m.box(0,h*.74+.25,s*(d*.51+.30),w*.98,.04,.05,paint.shutter);}}
-    if(theme===2){m.cyl(-w*.22,h+.54,-.21,.24,.25,.40,'#92a4a0',14);m.cyl(-w*.22,h+.75,-.21,.20,.26,.044,'#657a78',14);for(const x of [-.45,.45])m.box(w*x,h+.16,d*.51,.11,.34,.11,paint.trim);}
+    if(theme===2){
+     const cx=-w*.22,cz=-.25,platform=h+.385;
+     for(const sx of [-1,1])for(const sz of [-1,1]){
+      const z=cz+sz*.165,foot=h+.023+rise*(1-Math.abs(z)/half);
+      m.box(cx+sx*.16,(foot+platform)/2,z,.031,platform-foot,.031,'#5c655d');
+     }
+     m.box(cx,platform,cz,.445,.034,.44,'#6f7970');
+     m.cyl(cx,platform+.217,cz,.24,.25,.40,'#92a4a0',14);
+     m.cyl(cx,platform+.431,cz,.20,.255,.032,'#657a78',14);
+    }
   }
  // Printed ageing is an irregular veneer within the wall, below the cornice and near the skirting.
- for(let j=0;j<18;j++){const side=j%2===0?1:-1,y=j%3===0?h-.12-r()*.19:.15+r()*.35,z=(r()-.5)*d*.84;
+ for(let j=0;j<18;j++){const side=j%2===0?1:-1,y=j%3===0?h-.12-r()*.19:.15+r()*.35,z=(Math.floor(j/2)-4+(r()-.5)*.12)*d*.09;
    m.box(side*(w*.5+.008),y,z,.011,.018+r()*.033,.035+r()*.12,['#c89459','#cfb98b','#bdac8e'][j%3],skin.plaster);}
  return m;
 }
