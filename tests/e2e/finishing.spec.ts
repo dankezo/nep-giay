@@ -16,8 +16,15 @@ test('điểm đọc, hai góc thấp, bốn cách đi và thành tích',async({
   await page.evaluate(()=>(window as ReviewWindow).atlasReview.view('hang-dao'));
   await page.locator('[data-act="phone"]').click();await expect(page.locator('.travel-options input')).toHaveCount(4);
   await page.locator('input[value="'+type+'"]').check();await page.selectOption('#cab-dest','dong-xuan');await page.locator('[data-act="hail"]').click();
-  if(type!=='foot')await expect(page.locator('body')).toHaveAttribute('data-ride',type);
+  const view=()=>page.evaluate(()=>(window as ReviewWindow).atlasReview.state().view);
+  if(type!=='foot'){
+   await expect(page.locator('body')).toHaveAttribute('data-ride',type);
+   expect(await view()).toBe('shoulder');
+   await page.locator('[data-act="view"]').click();
+  }
+  expect(await view()).toBe('first');
   await expect.poll(()=>page.evaluate(()=>(window as ReviewWindow).atlasReview.state().arrival)).toBe('dong-xuan');
   await expect.poll(()=>page.evaluate(()=>(window as ReviewWindow).atlasReview.state().ride)).toBe(null);
+  expect(await view()).toBe('first');
  }
 });

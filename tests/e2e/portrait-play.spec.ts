@@ -31,7 +31,10 @@ for(const [lang,width,height] of [['vi',320,568],['en',390,844]] as const){
    expect(await reader.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
    await page.setViewportSize({width:height,height:width});await expect(page.locator('.landmark-reading')).toBeVisible();
    await page.setViewportSize({width,height});await expect(enter).toHaveCount(0);await expect(page.locator('.landmark-reading')).toBeVisible();
-   await page.reload();await expect(page.locator('body')).toHaveAttribute('data-ready','true');await expect(enter).toHaveCount(0);
+   await page.evaluate(()=>localStorage.setItem('nepgiay.portraitPlay','true'));
+   await page.reload();await expect(enter).toBeVisible();
+   await expect(page.locator('body')).not.toHaveAttribute('data-ready','true');
+   await enter.tap();await expect(page.locator('body')).toHaveAttribute('data-ready','true');
    await manual.tap();await page.locator('[data-nav="options"]').tap();
    await expect(size).toHaveAttribute('aria-pressed','true');
    await page.locator('[data-act="portrait-play"]').tap();await expect(enter).toBeVisible();

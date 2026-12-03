@@ -35,7 +35,8 @@ const $=<T extends Element=HTMLElement>(q:string)=>document.querySelector<T>(q)!
 const qs=new URLSearchParams(location.search),urlLang=qs.get('lang'),savedLang=read<unknown>('language',null);
 let lang:Lang=initialLang(urlLang,savedLang,navigator.language),manualLang=false;
 const t=(k:keyof typeof vi)=>(lang==='vi'?vi:en)[k];
-let portraitAllowed=read<unknown>('portraitPlay',false)===true;
+// A portrait choice lasts through rotations, until the next page load.
+let portraitAllowed=false;
 const waitingForRotation=()=>phonePortrait.matches&&!portraitAllowed;
 const touchControls=matchMedia('(pointer: coarse)');
 let lowPower=read<unknown>('lowPower',false)===true;
@@ -334,7 +335,16 @@ function act(action:string){
  case 'hail':{const id=$<HTMLSelectElement>('#cab-dest').value;
  const mode=$<HTMLInputElement>('input[name="travel-mode"]:checked').value as keyof typeof travelModes;
  chosenTravel=mode;hideDialog();pin(id);refreshRoute();if(guide.length){auto=true;
- if(mode!=='foot'){ride=mode;document.body.dataset.ride=mode;showCab(roadForCab());pickupUntil=performance.now()+(reduce.matches?100:720);if(mode!=='cyclo')sound.play('horn');}
+ if(mode!=='foot'){
+  ride=mode;document.body.dataset.ride=mode;showCab(roadForCab());
+  // Only set the initial view. Walking transfers and reboarding keep the player's choice.
+  if(instance?.turnView){
+   viewIndex=views.indexOf('shoulder');
+   setGameView();
+  }
+  pickupUntil=performance.now()+(reduce.matches?100:720);
+  if(mode!=='cyclo')sound.play('horn');
+ }
  renderAction();}break;}
  case 'author':showDialog('author',$<HTMLButtonElement>('#author-key'));break;
  case 'phone':case 'journal':case 'options':case 'list':case 'passport':case 'help':case 'credits':case 'map':showDialog(action);break;
@@ -533,7 +543,7 @@ const dlg=$<HTMLDialogElement>('#dlg');dlg.addEventListener('cancel',e=>{e.preve
 new ResizeObserver(resize).observe($('#scene'));
 let sceneStarted=false,turnedAt:number|null=null;
 function setPortraitPlay(allowed:boolean){
- portraitAllowed=allowed;save('portraitPlay',allowed);syncOrientation();
+ portraitAllowed=allowed;syncOrientation();
 }
 function syncOrientation(){
  const now=performance.now();
